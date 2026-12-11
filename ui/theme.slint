@@ -1,0 +1,119 @@
+// Colors and typography, matching the Android app's Material 3 theme (res/values/colors.xml).
+import { Palette } from "std-widgets.slint";
+
+export global T {
+    in property <int> version;
+    pure callback translate(string, int) -> string;
+    pure callback translate-styled(string, int) -> styled-text;
+    public pure function t(key: string) -> string {
+        return translate(key, version);
+    }
+    // Localized string with simple HTML markup (links), as styled text
+    public pure function s(key: string) -> styled-text {
+        return translate-styled(key, version);
+    }
+}
+
+export global Theme {
+    // 0 = system, 1 = light, 2 = dark
+    in property <int> mode: 0;
+    out property <bool> dark: mode == 2 || (mode == 0 && Palette.color-scheme == ColorScheme.dark);
+
+    out property <color> primary: dark ? #84D6C2 : #338574;
+    out property <color> on-primary: dark ? #00382E : #FFFFFF;
+    out property <color> surface: dark ? #121212 : #FFFFFF;
+    out property <color> background: dark ? #121212 : #FFFFFF;
+    out property <color> on-surface: dark ? #E0E0E0 : #171D1B;
+    out property <color> on-surface-variant: dark ? #C0C0C0 : #3F4946;
+    out property <color> surface-variant: dark ? #3F4946 : #E0E0E0;
+    out property <color> surface-container: dark ? #1B2023 : #F0F0F0;
+    out property <color> surface-container-high: dark ? #282F33 : #EEEEEE;
+    out property <color> surface-container-highest: dark ? #333333 : #E0E0E0;
+    out property <color> outline: dark ? #89938F : #6F7976;
+    out property <color> outline-variant: dark ? #3F4946 : #C0C0C0;
+    out property <color> error: dark ? #FFB4AB : #BA1A1A;
+    out property <color> text-primary: dark ? #E0E0E0 : #000000DE;
+    out property <color> text-secondary: dark ? #E0E0E0B3 : #0000008A;
+    out property <color> toolbar: dark ? #1B2023 : #338574;
+    out property <color> on-toolbar: dark ? #E0E0E0 : #FFFFFF;
+    out property <color> detail-background: dark ? #121212 : #EEEEEE;
+    out property <color> card: dark ? #1B2023 : #FFFFFF;
+    out property <color> card-selected: dark ? #282F33 : #E0E0E0;
+    out property <color> item-selected: dark ? #282F33 : #EEEEEE;
+    out property <color> chip: dark ? #2C2C2C : #E8E8E8;
+    out property <color> chip-checked: dark ? #4A4A4A : #BDBDBD;
+    // Pressed / hovered overlays (Material state layers: 12% pressed, 8% hover)
+    out property <color> ripple: dark ? #FFFFFF1F : #0000001F;
+    out property <color> hover: dark ? #FFFFFF14 : #00000014;
+    out property <color> scrim: #00000066;
+    out property <color> dialog: dark ? #2B3230 : #FFFFFF;
+    out property <color> link: primary;
+
+    out property <length> text-small: 14px;
+    out property <length> text-medium: 18px;
+    out property <length> text-large: 22px;
+    out property <length> text-body: 16px;
+    out property <length> text-label: 12px;
+}
+
+export global Icons {
+    out property <image> add: @image-url("icons/add_black_24dp.svg");
+    out property <image> announcement: @image-url("icons/announcement_orange_24dp.svg");
+    out property <image> arrow-back: @image-url("icons/arrow_back_white_24dp.svg");
+    out property <image> bolt: @image-url("icons/bolt_gray_24dp.svg");
+    out property <image> bolt-white: @image-url("icons/bolt_white_24dp.svg");
+    out property <image> cancel: @image-url("icons/cancel_gray_24dp.svg");
+    out property <image> close: @image-url("icons/close_white_24dp.svg");
+    out property <image> copy: @image-url("icons/content_copy_white_24dp.svg");
+    out property <image> create: @image-url("icons/create_white_24dp.svg");
+    out property <image> delete: @image-url("icons/delete_white_20dp.svg");
+    out property <image> drop-down: @image-url("icons/drop_down_gray_24dp.svg");
+    out property <image> drop-up: @image-url("icons/drop_up_gray_24dp.svg");
+    out property <image> error: @image-url("icons/error_red_24dp.svg");
+    out property <image> expand-less: @image-url("icons/expand_less_gray_24dp.svg");
+    out property <image> file-app: @image-url("icons/file_app_gray_24dp.svg");
+    out property <image> file-audio: @image-url("icons/file_audio_purple_24dp.svg");
+    out property <image> file-document: @image-url("icons/file_document_blue_24dp.svg");
+    out property <image> file-image: @image-url("icons/file_image_red_24dp.svg");
+    out property <image> file-video: @image-url("icons/file_video_orange_24dp.svg");
+    out property <image> more-horiz: @image-url("icons/more_horiz_gray_24dp.svg");
+    out property <image> more-vert: @image-url("icons/more_vert_white_24dp.svg");
+    out property <image> notifications: @image-url("icons/notifications_white_24dp.svg");
+    out property <image> notifications-off: @image-url("icons/notifications_off_white_outline_24dp.svg");
+    out property <image> notifications-off-time: @image-url("icons/notifications_off_time_white_outline_24dp.svg");
+    out property <image> notifications-off-gray: @image-url("icons/notifications_off_gray_outline_24dp.svg");
+    out property <image> notifications-off-time-gray: @image-url("icons/notifications_off_time_gray_outline_24dp.svg");
+    out property <image> priority-1: @image-url("icons/priority_1_24dp.svg");
+    out property <image> priority-2: @image-url("icons/priority_2_24dp.svg");
+    out property <image> priority-3: @image-url("icons/priority_3_24dp.svg");
+    out property <image> priority-4: @image-url("icons/priority_4_24dp.svg");
+    out property <image> priority-5: @image-url("icons/priority_5_24dp.svg");
+    out property <image> refresh: @image-url("icons/refresh_white_24dp.svg");
+    out property <image> search: @image-url("icons/search_white_24dp.svg");
+    out property <image> send: @image-url("icons/send_white_24dp.svg");
+    out property <image> sms: @image-url("icons/sms_gray_24dp.svg");
+    out property <image> sms-large: @image-url("icons/sms_gray_48dp.svg");
+    out property <image> warning: @image-url("icons/warning_white_24dp.svg");
+    out property <image> warning-amber: @image-url("icons/warning_amber_24dp.svg");
+    out property <image> wifi-off: @image-url("icons/wifi_off_gray_24dp.svg");
+    out property <image> check: @image-url("icons/check_white_24dp.svg");
+    out property <image> visibility: @image-url("icons/visibility_24dp.svg");
+    out property <image> visibility-off: @image-url("icons/visibility_off_24dp.svg");
+    out property <image> app-icon: @image-url("../assets/ntfy.png");
+
+    public pure function priority(p: int) -> image {
+        if p == 1 { return priority-1; }
+        if p == 2 { return priority-2; }
+        if p == 4 { return priority-4; }
+        if p == 5 { return priority-5; }
+        return priority-3;
+    }
+
+    public pure function file(kind: string) -> image {
+        if kind == "image" { return file-image; }
+        if kind == "video" { return file-video; }
+        if kind == "audio" { return file-audio; }
+        if kind == "app" { return file-app; }
+        return file-document;
+    }
+}

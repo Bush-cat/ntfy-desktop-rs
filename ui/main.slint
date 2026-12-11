@@ -1,0 +1,69 @@
+// Root window and tray icon
+
+import { Theme, Icons, T } from "theme.slint";
+import { AlertDialog, Toast } from "components.slint";
+import { AppState, MainStore, DetailStore, PrefStore, Dialogs, AddStore, PublishStore, ShareStore } from "store.slint";
+import { MainPage } from "main_page.slint";
+import { DetailPage } from "detail_page.slint";
+import { SettingsPage } from "settings_page.slint";
+import { SharePage } from "share_page.slint";
+import { ListDialog, MuteDialog, FormDialog, ConnectionErrorDialog, AddDialog, PublishDialog, ImageViewer } from "dialogs.slint";
+
+import "fonts/Roboto-Regular.ttf";
+import "fonts/Roboto-Medium.ttf";
+import "fonts/Roboto-Bold.ttf";
+import "fonts/Roboto-Italic.ttf";
+
+export { Theme, T, AppState, MainStore, DetailStore, PrefStore, Dialogs, AddStore, PublishStore, ShareStore }
+
+export component MainWindow inherits Window {
+    title: "ntfy";
+    icon: Icons.app-icon;
+    default-font-family: "Roboto";
+    default-font-size: 14px;
+    min-width: 340px;
+    min-height: 420px;
+    preferred-width: 420px;
+    preferred-height: 760px;
+    background: Theme.background;
+    callback close-requested-check() -> bool;
+
+    FocusScope {
+        key-pressed(e) => {
+            if AppState.key-pressed(e.text, e.modifiers.control, e.modifiers.shift) { return accept; }
+            reject
+        }
+
+        if AppState.page == "main": MainPage { }
+        if AppState.page == "detail": DetailPage { }
+        if AppState.page == "settings": SettingsPage { }
+        if AppState.page == "share": SharePage { }
+    }
+
+    if AddStore.visible: AddDialog { }
+    if PublishStore.visible: PublishDialog { }
+    if Dialogs.form-visible: FormDialog { }
+    if Dialogs.conn-visible: ConnectionErrorDialog { }
+    if Dialogs.list-visible: ListDialog { }
+    if Dialogs.mute-visible: MuteDialog { }
+    if Dialogs.alert-visible: AlertDialog {
+        title: Dialogs.alert-title;
+        message: Dialogs.alert-message;
+        confirm-text: Dialogs.alert-confirm;
+        cancel-text: Dialogs.alert-cancel;
+        danger: Dialogs.alert-danger;
+        monospace: Dialogs.alert-mono;
+        confirm => { Dialogs.alert-result(true); }
+        cancel => { Dialogs.alert-result(false); }
+    }
+    if AppState.viewer-visible: ImageViewer { }
+
+    if AppState.toast-visible: Toast {
+        x: (parent.width - self.width) / 2;
+        y: parent.height - self.height - 88px;
+        width: min(parent.width - 32px, 560px);
+        text: AppState.toast-text;
+        action-text: AppState.toast-action;
+        action => { AppState.toast-action-clicked(); }
+    }
+}

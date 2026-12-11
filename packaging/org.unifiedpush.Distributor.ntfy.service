@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.unifiedpush.Distributor.ntfy
+Exec=/usr/bin/ntfy-desktop-rs --minimized

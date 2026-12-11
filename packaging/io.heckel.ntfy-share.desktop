@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Share via ntfy
+Comment=Publish a file to an ntfy topic
+Exec=ntfy-desktop-rs --share-file %f
+Icon=io.heckel.ntfy
+Terminal=false
+NoDisplay=true
+MimeType=image/*;text/*;audio/*;video/*;application/*;

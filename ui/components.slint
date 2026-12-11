@@ -1,0 +1,939 @@
+// Reusable widgets styled after the Android app (Material 3 / AppCompat look).
+
+import { Theme, Icons, T } from "theme.slint";
+import { ScrollView } from "std-widgets.slint";
+
+export component Ripple inherits Rectangle {
+    in property <bool> enabled: true;
+    in property <length> radius: 0px;
+    in property <bool> selected: false;
+    in property <color> selected-color: Theme.item-selected;
+    in property <MouseCursor> cursor: pointer;
+    out property <bool> has-hover: ta.has-hover;
+    out property <bool> pressed: ta.pressed;
+    callback clicked();
+    callback right-clicked(Point);
+    callback double-clicked();
+    border-radius: radius;
+    background: selected ? selected-color : (ta.pressed && enabled ? Theme.ripple : (ta.has-hover && enabled ? Theme.hover : transparent));
+    animate background { duration: 120ms; }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? root.cursor : default;
+        clicked => { root.clicked(); }
+        double-clicked => { root.double-clicked(); }
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
+                root.right-clicked({ x: self.mouse-x, y: self.mouse-y });
+            }
+        }
+    }
+    @children
+}
+
+export component IconButton inherits Rectangle {
+    in property <image> icon;
+    in property <color> tint: Theme.on-toolbar;
+    in property <bool> enabled: true;
+    in property <length> icon-size: 24px;
+    in property <string> tooltip;
+    callback clicked();
+    width: 48px;
+    height: 48px;
+    accessible-role: button;
+    accessible-label: tooltip;
+    accessible-action-default => { clicked(); }
+    r := Ripple {
+        width: 40px;
+        height: 40px;
+        radius: 20px;
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+        Image {
+            source: root.icon;
+            colorize: root.tint;
+            width: root.icon-size;
+            height: root.icon-size;
+            opacity: root.enabled ? 1 : 0.4;
+        }
+    }
+    if r.has-hover && root.tooltip != "": Rectangle {
+        y: root.height + 2px;
+        x: (root.width - self.width) / 2;
+        width: tt.preferred-width + 16px;
+        height: 26px;
+        background: #303030E6;
+        border-radius: 4px;
+        z: 100;
+        tt := Text {
+            text: root.tooltip;
+            color: white;
+            font-size: 12px;
+        }
+    }
+}
+
+export component TextButton inherits Rectangle {
+    in property <string> text;
+    in property <color> text-color: Theme.primary;
+    in property <bool> enabled: true;
+    callback clicked();
+    min-width: max(64px, label.preferred-width + 24px);
+    height: 40px;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-action-default => { clicked(); }
+    Ripple {
+        radius: 20px;
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+        label := Text {
+            text: root.text;
+            color: root.text-color;
+            opacity: root.enabled ? 1 : 0.38;
+            font-size: 14px;
+            font-weight: 500;
+        }
+    }
+}
+
+export component FilledButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> enabled: true;
+    callback clicked();
+    min-width: max(64px, label.preferred-width + 48px);
+    height: 40px;
+    border-radius: 20px;
+    background: enabled ? Theme.primary : Theme.on-surface.with-alpha(0.12);
+    accessible-role: button;
+    accessible-label: text;
+    accessible-action-default => { clicked(); }
+    Ripple {
+        radius: 20px;
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+        label := Text {
+            text: root.text;
+            color: root.enabled ? Theme.on-primary : Theme.on-surface.with-alpha(0.38);
+            font-size: 14px;
+            font-weight: 500;
+        }
+    }
+}
+
+export component Fab inherits Rectangle {
+    in property <image> icon;
+    in property <string> tooltip;
+    in property <length> size: 56px;
+    in property <bool> enabled: true;
+    callback clicked();
+    width: size;
+    height: size;
+    border-radius: size / 3.5;
+    background: Theme.primary;
+    drop-shadow-blur: 6px;
+    drop-shadow-offset-y: 3px;
+    drop-shadow-color: #00000050;
+    accessible-role: button;
+    accessible-label: tooltip;
+    accessible-action-default => { clicked(); }
+    Ripple {
+        radius: root.border-radius;
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+        Image {
+            source: root.icon;
+            colorize: Theme.on-primary;
+            width: 24px;
+            height: 24px;
+            opacity: root.enabled ? 1 : 0.5;
+        }
+    }
+}
+
+export struct MenuEntry {
+    id: string,
+    title: string,
+    icon: image,
+    visible: bool,
+    enabled: bool,
+}
+
+// An action bar like Android's MaterialToolbar
+export component Toolbar inherits Rectangle {
+    in property <string> title;
+    in property <bool> back: false;
+    in property <bool> close: false;
+    in property <color> bg: Theme.toolbar;
+    in property <color> fg: Theme.on-toolbar;
+    in property <[MenuEntry]> actions;
+    in property <[MenuEntry]> overflow;
+    in property <length> title-size: 20px;
+    callback navigate();
+    callback action(string);
+    height: 56px;
+    background: bg;
+    drop-shadow-blur: 4px;
+    drop-shadow-offset-y: 1px;
+    drop-shadow-color: #00000030;
+    z: 5;
+    HorizontalLayout {
+        padding-left: (root.back || root.close) ? 4px : 16px;
+        padding-right: 4px;
+        spacing: 0px;
+        alignment: stretch;
+        if root.back || root.close: IconButton {
+            icon: root.close ? Icons.close : Icons.arrow-back;
+            tint: root.fg;
+            y: (parent.height - self.height) / 2;
+            tooltip: root.close ? T.t("add_dialog_button_cancel") : "";
+            clicked => { root.navigate(); }
+        }
+        if root.back || root.close: Rectangle { width: 16px; }
+        Text {
+            text: root.title;
+            color: root.fg;
+            font-size: root.title-size;
+            font-weight: 500;
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+        @children
+        for a in root.actions: IconButton {
+            visible: a.visible;
+            width: a.visible ? 48px : 0px;
+            icon: a.icon;
+            tint: root.fg;
+            enabled: a.enabled;
+            tooltip: a.title;
+            y: (parent.height - self.height) / 2;
+            clicked => { root.action(a.id); }
+        }
+        if root.overflow.length > 0: IconButton {
+            icon: Icons.more-vert;
+            tint: root.fg;
+            y: (parent.height - self.height) / 2;
+            clicked => { overflow-popup.show(); }
+        }
+    }
+    overflow-popup := PopupWindow {
+        x: root.width - 228px;
+        y: 8px;
+        width: 220px;
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Theme.dialog;
+            border-radius: 4px;
+            drop-shadow-blur: 8px;
+            drop-shadow-offset-y: 2px;
+            drop-shadow-color: #00000040;
+            VerticalLayout {
+                padding-top: 8px;
+                padding-bottom: 8px;
+                for item in root.overflow: Ripple {
+                    visible: item.visible;
+                    height: item.visible ? 48px : 0px;
+                    enabled: item.enabled;
+                    clicked => {
+                        // Run the action before closing: closing destroys this item and its handler
+                        root.action(item.id);
+                        overflow-popup.close();
+                    }
+                    HorizontalLayout {
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        Text {
+                            text: item.title;
+                            color: Theme.on-surface;
+                            opacity: item.enabled ? 1 : 0.38;
+                            font-size: 16px;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Material filled-style text field with floating label (like TextInputLayout)
+export component TextField inherits Rectangle {
+    in property <string> label;
+    in property <string> placeholder;
+    in-out property <string> text;
+    in property <bool> enabled: true;
+    in property <bool> password: false;
+    in property <bool> multiline: false;
+    in property <int> min-lines: 1;
+    in property <string> error;
+    in property <string> helper;
+    in property <bool> read-only: false;
+    in property <image> leading-icon;
+    in property <bool> has-leading-icon: false;
+    in property <image> trailing-icon;
+    in property <bool> has-trailing-icon: false;
+    in property <string> trailing-tooltip;
+    in property <bool> monospace: false;
+    out property <bool> has-focus: input.has-focus;
+    property <bool> reveal: false;
+    callback edited(string);
+    callback accepted(string);
+    callback trailing-clicked();
+    public function focus-input() { input.focus(); }
+    public function select-all() { input.select-all(); }
+    public function set-cursor-end() { input.set-selection-offsets(text.character-count * 4, text.character-count * 4); }
+
+    property <bool> floating: has-focus || text != "" || label == "";
+    property <color> accent: error != "" ? Theme.error : (has-focus ? Theme.primary : Theme.on-surface-variant);
+    min-height: lay.preferred-height;
+    max-height: lay.preferred-height;
+    vertical-stretch: 0;
+    accessible-role: text-input;
+    accessible-label: label;
+    accessible-value: text;
+    lay := VerticalLayout {
+        spacing: 4px;
+        box := Rectangle {
+            background: Theme.surface-container-highest.with-alpha(Theme.dark ? 0.6 : 0.6);
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            min-height: root.multiline ? max(56px, root.min-lines * 22px + 34px) : 56px;
+            preferred-height: root.multiline ? max(self.min-height, input.preferred-height + 34px) : 56px;
+            opacity: root.enabled ? 1 : 0.5;
+            TouchArea {
+                mouse-cursor: MouseCursor.text;
+                clicked => { input.focus(); }
+            }
+            HorizontalLayout {
+                padding-left: root.has-leading-icon ? 12px : 16px;
+                padding-right: root.has-trailing-icon || root.password ? 4px : 16px;
+                spacing: 12px;
+                if root.has-leading-icon: Image {
+                    source: root.leading-icon;
+                    width: 20px;
+                    height: 20px;
+                    y: (parent.height - self.height) / 2;
+                }
+                VerticalLayout {
+                    padding-top: root.label == "" ? 16px : 24px;
+                    padding-bottom: 8px;
+                    horizontal-stretch: 1;
+                    Rectangle {
+                        input := TextInput {
+                            accessible-role: none;
+                            text <=> root.text;
+                            enabled: root.enabled;
+                            read-only: root.read-only;
+                            input-type: root.password && !root.reveal ? InputType.password : InputType.text;
+                            single-line: !root.multiline;
+                            wrap: root.multiline ? word-wrap : no-wrap;
+                            color: Theme.on-surface;
+                            font-size: 16px;
+                            font-family: root.monospace ? "monospace" : "";
+                            selection-background-color: Theme.primary.with-alpha(0.35);
+                            selection-foreground-color: Theme.on-surface;
+                            vertical-alignment: top;
+                            edited => { root.edited(self.text); }
+                            accepted => { root.accepted(self.text); }
+                        }
+                        if root.text == "" && root.floating && root.placeholder != "": Text {
+                            x: 0;
+                            y: 0;
+                            text: root.placeholder;
+                            color: Theme.on-surface-variant.with-alpha(0.6);
+                            font-size: 16px;
+                            overflow: elide;
+                        }
+                    }
+                }
+                if root.password: IconButton {
+                    icon: root.reveal ? Icons.visibility-off : Icons.visibility;
+                    tint: Theme.on-surface-variant;
+                    y: (parent.height - self.height) / 2;
+                    clicked => { root.reveal = !root.reveal; }
+                }
+                if root.has-trailing-icon: IconButton {
+                    icon: root.trailing-icon;
+                    tint: Theme.on-surface-variant;
+                    tooltip: root.trailing-tooltip;
+                    y: (parent.height - self.height) / 2;
+                    clicked => { root.trailing-clicked(); }
+                }
+            }
+            if root.label != "": Text {
+                x: root.has-leading-icon ? 44px : 16px;
+                y: root.floating ? 8px : (root.multiline ? 18px : (parent.height - self.height) / 2);
+                text: root.label;
+                font-size: root.floating ? 12px : 16px;
+                color: root.accent;
+                animate y, font-size { duration: 120ms; easing: ease-out; }
+            }
+            Rectangle {
+                y: parent.height - self.height;
+                height: root.has-focus || root.error != "" ? 2px : 1px;
+                background: root.has-focus || root.error != "" ? root.accent : Theme.on-surface-variant;
+            }
+        }
+        if root.error != "" || root.helper != "": HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            Text {
+                text: root.error != "" ? root.error : root.helper;
+                color: root.error != "" ? Theme.error : Theme.on-surface-variant;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+        }
+    }
+}
+
+export component Switch inherits Rectangle {
+    in-out property <bool> checked;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+    width: 52px;
+    height: 32px;
+    border-radius: 16px;
+    background: checked ? Theme.primary : Theme.surface-container-highest;
+    border-width: checked ? 0px : 2px;
+    border-color: Theme.outline;
+    opacity: enabled ? 1 : 0.38;
+    animate background { duration: 150ms; }
+    accessible-role: switch;
+    accessible-checked: checked;
+    accessible-checkable: true;
+    accessible-action-default => { ta.clicked(); }
+    knob := Rectangle {
+        property <length> size: root.checked ? 24px : 16px;
+        width: size;
+        height: size;
+        border-radius: size / 2;
+        x: root.checked ? root.width - size - 4px : 8px;
+        y: (root.height - size) / 2;
+        background: root.checked ? Theme.on-primary : Theme.outline;
+        animate x, width, height { duration: 150ms; easing: ease-out; }
+        if root.checked: Image {
+            source: Icons.check;
+            colorize: Theme.primary;
+            width: 16px;
+            height: 16px;
+        }
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            root.checked = !root.checked;
+            root.toggled(root.checked);
+        }
+    }
+}
+
+export component CheckBox inherits Rectangle {
+    in-out property <bool> checked;
+    in property <string> text;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+    min-height: 40px;
+    min-width: lay.preferred-width;
+    accessible-role: checkbox;
+    accessible-checked: checked;
+    accessible-checkable: true;
+    accessible-label: text;
+    accessible-action-default => { ta.clicked(); }
+    lay := HorizontalLayout {
+        spacing: 12px;
+        Rectangle {
+            width: 40px;
+            Rectangle {
+                width: 18px;
+                height: 18px;
+                border-radius: 2px;
+                border-width: root.checked ? 0px : 2px;
+                border-color: Theme.on-surface-variant;
+                background: root.checked ? Theme.primary : transparent;
+                opacity: root.enabled ? 1 : 0.38;
+                if root.checked: Image {
+                    source: Icons.check;
+                    colorize: Theme.on-primary;
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+        }
+        Text {
+            text: root.text;
+            color: Theme.on-surface;
+            opacity: root.enabled ? 1 : 0.38;
+            font-size: 16px;
+            vertical-alignment: center;
+            wrap: word-wrap;
+            horizontal-stretch: 1;
+        }
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            root.checked = !root.checked;
+            root.toggled(root.checked);
+        }
+    }
+}
+
+export component RadioButton inherits Rectangle {
+    in property <bool> checked;
+    in property <string> text;
+    callback clicked();
+    height: 48px;
+    accessible-role: radio-button;
+    accessible-checked: checked;
+    accessible-label: text;
+    accessible-action-default => { clicked(); }
+    Ripple {
+        clicked => { root.clicked(); }
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            spacing: 24px;
+            Rectangle {
+                width: 20px;
+                height: 20px;
+                y: (parent.height - self.height) / 2;
+                border-radius: 10px;
+                border-width: 2px;
+                border-color: root.checked ? Theme.primary : Theme.on-surface-variant;
+                if root.checked: Rectangle {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 5px;
+                    background: Theme.primary;
+                }
+            }
+            Text {
+                text: root.text;
+                color: Theme.on-surface;
+                font-size: 16px;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+                overflow: elide;
+            }
+        }
+    }
+}
+
+// Preference category header (like AndroidX PreferenceCategory)
+export component PrefCategory inherits Rectangle {
+    in property <string> title;
+    height: 48px;
+    HorizontalLayout {
+        padding-left: 72px;
+        padding-right: 16px;
+        padding-top: 16px;
+        Text {
+            text: root.title;
+            color: Theme.primary;
+            font-size: 14px;
+            font-weight: 500;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// A preference row: title + summary, optional switch / icon
+export component PrefItem inherits Rectangle {
+    in property <string> title;
+    in property <string> summary;
+    in property <bool> has-switch: false;
+    in property <bool> checked: false;
+    in property <bool> enabled: true;
+    in property <image> icon;
+    in property <bool> has-icon: false;
+    in property <bool> danger: false;
+    callback clicked();
+    callback toggled(bool);
+    min-height: max(64px, lay.preferred-height);
+    accessible-role: button;
+    accessible-label: title;
+    accessible-description: summary;
+    accessible-action-default => { clicked(); }
+    Ripple {
+        enabled: root.enabled;
+        clicked => {
+            if root.has-switch { root.toggled(!root.checked); } else { root.clicked(); }
+        }
+        lay := HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            padding-top: 16px;
+            padding-bottom: 16px;
+            spacing: 16px;
+            Rectangle {
+                width: 40px;
+                if root.has-icon: Image {
+                    source: root.icon;
+                    width: 40px;
+                    height: 40px;
+                    image-fit: contain;
+                }
+            }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: center;
+                spacing: 2px;
+                Text {
+                    text: root.title;
+                    color: root.danger ? Theme.error : Theme.on-surface;
+                    opacity: root.enabled ? 1 : 0.38;
+                    font-size: 16px;
+                    wrap: word-wrap;
+                }
+                if root.summary != "": Text {
+                    text: root.summary;
+                    color: Theme.on-surface-variant;
+                    opacity: root.enabled ? 1 : 0.38;
+                    font-size: 14px;
+                    wrap: word-wrap;
+                }
+            }
+            if root.has-switch: Rectangle {
+                width: 52px;
+                Switch {
+                    y: (parent.height - self.height) / 2;
+                    checked: root.checked;
+                    enabled: root.enabled;
+                    toggled(v) => { root.toggled(v); }
+                }
+            }
+        }
+    }
+}
+
+export component Divider inherits Rectangle {
+    height: 1px;
+    background: Theme.outline-variant;
+}
+
+export component Spinner inherits Rectangle {
+    in property <length> size: 24px;
+    in property <color> stroke-color: Theme.primary;
+    width: size;
+    height: size;
+    property <angle> rot: 0deg;
+    Path {
+        width: root.size;
+        height: root.size;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        stroke: root.stroke-color;
+        stroke-width: 2.5px;
+        commands: "M 12 2.5 A 9.5 9.5 0 1 1 2.5 12";
+        transform-rotation: root.rot;
+    }
+    Timer {
+        interval: 16ms;
+        running: root.visible;
+        triggered => { root.rot = Math.mod(root.rot / 1deg + 6, 360) * 1deg; }
+    }
+}
+
+export component ProgressBar inherits Rectangle {
+    in property <float> progress; // 0..1, negative = indeterminate
+    height: 4px;
+    background: Theme.primary.with-alpha(0.24);
+    clip: true;
+    property <float> phase: 0;
+    Rectangle {
+        x: root.progress < 0 ? (root.phase * 1.5 - 0.5) * root.width : 0;
+        width: root.progress < 0 ? root.width / 2 : root.width * min(1, root.progress);
+        background: Theme.primary;
+        animate width { duration: 150ms; }
+    }
+    Timer {
+        interval: 16ms;
+        running: root.visible && root.progress < 0;
+        triggered => { root.phase = Math.mod(root.phase + 0.012, 1.0); }
+    }
+}
+
+export component ErrorRow inherits HorizontalLayout {
+    in property <string> text;
+    spacing: 8px;
+    padding-top: 5px;
+    Image {
+        source: Icons.error;
+        width: 20px;
+        height: 20px;
+    }
+    Text {
+        text: root.text;
+        color: Theme.error;
+        font-size: 14px;
+        wrap: word-wrap;
+        horizontal-stretch: 1;
+    }
+}
+
+// Full-window modal dialog (Material AlertDialog)
+export component AlertDialog inherits Rectangle {
+    in property <string> title;
+    in property <string> message;
+    in property <string> confirm-text;
+    in property <string> cancel-text;
+    in property <bool> danger: false;
+    in property <bool> monospace: false;
+    callback confirm();
+    callback cancel();
+    background: Theme.scrim;
+    TouchArea { clicked => { root.cancel(); } }
+    FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Escape { root.cancel(); return accept; }
+            if e.text == Key.Return { root.confirm(); return accept; }
+            reject
+        }
+    }
+    Rectangle {
+        width: min(root.width - 48px, 400px);
+        height: lay.preferred-height;
+        background: Theme.dialog;
+        border-radius: 28px;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #00000040;
+        TouchArea { }
+        lay := VerticalLayout {
+            padding: 24px;
+            spacing: 16px;
+            if root.title != "": Text {
+                text: root.title;
+                color: Theme.on-surface;
+                font-size: 22px;
+                wrap: word-wrap;
+            }
+            if root.message != "": ScrollView {
+                min-height: min(msg.preferred-height, 320px);
+                max-height: 320px;
+                msg := Text {
+                    width: parent.width;
+                    text: root.message;
+                    color: Theme.on-surface-variant;
+                    font-size: root.monospace ? 13px : 16px;
+                    font-family: root.monospace ? "monospace" : "";
+                    wrap: word-wrap;
+                }
+            }
+            @children
+            HorizontalLayout {
+                alignment: end;
+                spacing: 8px;
+                if root.cancel-text != "": TextButton {
+                    text: root.cancel-text;
+                    clicked => { root.cancel(); }
+                }
+                if root.confirm-text != "": TextButton {
+                    text: root.confirm-text;
+                    text-color: root.danger ? Theme.error : Theme.primary;
+                    clicked => { root.confirm(); }
+                }
+            }
+        }
+    }
+}
+
+export component Toast inherits Rectangle {
+    in property <string> text;
+    in property <string> action-text;
+    callback action();
+    height: max(48px, lay.preferred-height);
+    background: Theme.dark ? #E0E0E0 : #323232;
+    border-radius: 4px;
+    drop-shadow-blur: 6px;
+    drop-shadow-offset-y: 2px;
+    drop-shadow-color: #00000050;
+    lay := HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 8px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        spacing: 8px;
+        Text {
+            text: root.text;
+            color: Theme.dark ? #121212 : #FFFFFF;
+            font-size: 14px;
+            wrap: word-wrap;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        if root.action-text != "": TextButton {
+            text: root.action-text;
+            text-color: Theme.dark ? #338574 : #84D6C2;
+            clicked => { root.action(); }
+        }
+    }
+}
+
+// Exposed dropdown (Material ExposedDropdownMenu) with editable text and suggestions
+export component ComboField inherits Rectangle {
+    in property <string> label;
+    in property <string> placeholder;
+    in-out property <string> text;
+    in property <[string]> suggestions;
+    in property <bool> enabled: true;
+    in property <bool> editable: true;
+    in property <string> error;
+    callback edited(string);
+    public function focus-input() { field.focus-input(); }
+    property <[string]> filtered: suggestions;
+    min-height: field.min-height;
+    field := TextField {
+        width: 100%;
+        label: root.label;
+        placeholder: root.placeholder;
+        text <=> root.text;
+        enabled: root.enabled;
+        read-only: !root.editable;
+        error: root.error;
+        has-trailing-icon: root.text != "" ? root.editable : root.suggestions.length > 0;
+        trailing-icon: root.text != "" && root.editable ? Icons.cancel : Icons.drop-down;
+        trailing-tooltip: root.text != "" && root.editable ? T.t("add_dialog_base_urls_dropdown_clear") : T.t("add_dialog_base_urls_dropdown_choose");
+        edited(t) => {
+            root.edited(t);
+            if t != "" && root.suggestions.length > 0 { popup.show(); }
+        }
+        trailing-clicked => {
+            if root.text != "" && root.editable {
+                root.text = "";
+                root.edited("");
+            } else {
+                popup.show();
+            }
+        }
+    }
+    if !root.editable: TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { popup.show(); }
+    }
+    popup := PopupWindow {
+        y: 56px;
+        width: root.width;
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Theme.dialog;
+            border-radius: 4px;
+            drop-shadow-blur: 8px;
+            drop-shadow-offset-y: 2px;
+            drop-shadow-color: #00000040;
+            VerticalLayout {
+                padding-top: 4px;
+                padding-bottom: 4px;
+                for s in root.suggestions: Ripple {
+                    height: 44px;
+                    clicked => {
+                        root.text = s;
+                        root.edited(s);
+                        popup.close();
+                    }
+                    HorizontalLayout {
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        Text {
+                            text: s;
+                            color: Theme.on-surface;
+                            font-size: 16px;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component Chip inherits Rectangle {
+    in-out property <bool> checked;
+    in property <string> text;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+    height: 32px;
+    width: lay.preferred-width;
+    border-radius: 8px;
+    background: checked ? Theme.chip-checked : Theme.chip;
+    opacity: enabled ? 1 : 0.5;
+    accessible-role: checkbox;
+    accessible-checked: checked;
+    accessible-label: text;
+    lay := HorizontalLayout {
+        padding-left: checked ? 8px : 16px;
+        padding-right: 16px;
+        spacing: 8px;
+        if root.checked: Image {
+            source: Icons.check;
+            colorize: Theme.on-surface;
+            width: 18px;
+            height: 18px;
+            y: (parent.height - self.height) / 2;
+        }
+        Text {
+            text: root.text;
+            color: Theme.on-surface;
+            font-size: 14px;
+            font-weight: 500;
+            vertical-alignment: center;
+        }
+    }
+    TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            root.checked = !root.checked;
+            root.toggled(root.checked);
+        }
+    }
+}
+
+// A banner card (battery / websocket banners in the main activity)
+export component Banner inherits Rectangle {
+    in property <image> icon;
+    in property <styled-text> text;
+    in property <[string]> buttons;
+    callback button-clicked(int);
+    callback link-clicked(string);
+    background: Theme.card;
+    drop-shadow-blur: 3px;
+    drop-shadow-offset-y: 1px;
+    drop-shadow-color: #00000030;
+    height: lay.preferred-height;
+    lay := VerticalLayout {
+        padding-left: 15px;
+        padding-right: 15px;
+        padding-top: 15px;
+        HorizontalLayout {
+            spacing: 10px;
+            Image {
+                source: root.icon;
+                width: 28px;
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+            }
+            StyledText {
+                text: root.text;
+                default-color: Theme.on-surface-variant;
+                default-font-size: 14px;
+                link-color: Theme.link;
+                horizontal-stretch: 1;
+                link-clicked(l) => { root.link-clicked(l); }
+            }
+        }
+        HorizontalLayout {
+            alignment: end;
+            for b[i] in root.buttons: TextButton {
+                text: b;
+                clicked => { root.button-clicked(i); }
+            }
+        }
+    }
+}

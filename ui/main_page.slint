@@ -1,0 +1,205 @@
+// "Subscribed topics" list, mirroring activity_main.xml / fragment_main_item.xml
+
+import { Theme, Icons, T } from "theme.slint";
+import { Toolbar, Fab, Ripple, Banner, MenuEntry, Spinner, IconButton } from "components.slint";
+import { MainStore, SubscriptionItem, AppState } from "store.slint";
+import { ListView } from "std-widgets.slint";
+
+component SubscriptionRow inherits Rectangle {
+    in property <SubscriptionItem> item;
+    callback clicked();
+    callback long-pressed();
+    min-height: lay.preferred-height;
+    Ripple {
+        selected: root.item.selected;
+        clicked => { root.clicked(); }
+        right-clicked => { root.long-pressed(); }
+        lay := HorizontalLayout {
+            padding-left: 18px;
+            padding-right: 18px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            spacing: 12px;
+            Rectangle {
+                width: 35px;
+                VerticalLayout {
+                    padding-top: 7px;
+                    alignment: start;
+                    Image {
+                        width: 35px;
+                        height: 35px;
+                        source: root.item.has-icon ? root.item.icon : Icons.sms;
+                        image-fit: contain;
+                        horizontal-alignment: left;
+                    }
+                }
+            }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                spacing: 0px;
+                alignment: start;
+                HorizontalLayout {
+                    spacing: 3px;
+                    Text {
+                        text: root.item.name;
+                        font-size: Theme.text-medium;
+                        color: Theme.text-primary;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                        vertical-alignment: center;
+                    }
+                    if root.item.error: Image { source: Icons.warning-amber; width: 20px; height: 20px; y: 3px; }
+                    if root.item.muted-until: Image { source: Icons.notifications-off-time-gray; width: 20px; height: 20px; y: 3px; }
+                    if root.item.muted-forever: Image { source: Icons.notifications-off-gray; width: 20px; height: 20px; y: 3px; }
+                    if root.item.instant: Image { source: Icons.bolt; colorize: Theme.dark ? #CCCCCC : #000000; width: 20px; height: 20px; y: 3px; }
+                    Text {
+                        text: root.item.date;
+                        font-size: Theme.text-small;
+                        color: Theme.text-secondary;
+                        vertical-alignment: center;
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    Text {
+                        text: root.item.status;
+                        font-size: Theme.text-small;
+                        color: Theme.text-secondary;
+                        wrap: word-wrap;
+                        horizontal-stretch: 1;
+                    }
+                    if root.item.new-count != "": Rectangle {
+                        width: 24px;
+                        height: 24px;
+                        y: 3px;
+                        border-radius: 12px;
+                        background: Theme.primary;
+                        Text {
+                            text: root.item.new-count;
+                            color: Theme.on-primary;
+                            font-size: 10px;
+                            font-weight: 700;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component MainPage inherits Rectangle {
+    background: Theme.background;
+    property <bool> selecting: MainStore.selection-count > 0;
+
+    VerticalLayout {
+        if !root.selecting: Toolbar {
+            title: T.t("main_action_bar_title");
+            actions: [
+                { id: "connection_error", title: T.t("main_menu_connection_error"), icon: Icons.warning, visible: MainStore.connection-error, enabled: true },
+                { id: "notifications_enabled", title: T.t("main_menu_notifications_enabled"), icon: Icons.notifications, visible: MainStore.muted-mode == 0, enabled: true },
+                { id: "notifications_disabled_until", title: MainStore.muted-text, icon: Icons.notifications-off-time, visible: MainStore.muted-mode == 2, enabled: true },
+                { id: "notifications_disabled_forever", title: T.t("detail_menu_notifications_disabled_forever"), icon: Icons.notifications-off, visible: MainStore.muted-mode == 1, enabled: true },
+                { id: "refresh", title: T.t("main_menu_refresh"), icon: Icons.refresh, visible: true, enabled: !MainStore.refreshing },
+            ];
+            overflow: MainStore.overflow;
+            action(id) => { MainStore.menu(id); }
+        }
+        if root.selecting: Toolbar {
+            title: MainStore.selection-count;
+            close: true;
+            bg: Theme.primary;
+            fg: Theme.on-primary;
+            actions: [{ id: "delete", title: T.t("main_action_mode_menu_unsubscribe"), icon: Icons.delete, visible: true, enabled: true }];
+            navigate => { MainStore.clear-selection(); }
+            action(id) => { MainStore.delete-selected(); }
+        }
+        if MainStore.show-ws-banner: Banner {
+            icon: Icons.announcement;
+            text: T.s("main_banner_websocket_text");
+            buttons: [T.t("main_banner_websocket_button_remind_later"), T.t("main_banner_websocket_button_dismiss"), T.t("main_banner_websocket_button_enable_now")];
+            button-clicked(i) => { MainStore.banner-button(i); }
+            link-clicked(l) => { AppState.link-clicked(l); }
+        }
+        if MainStore.show-no-network: Rectangle {
+            height: 36px;
+            background: Theme.surface-variant;
+            HorizontalLayout {
+                alignment: center;
+                spacing: 4px;
+                Image { source: Icons.wifi-off; width: 20px; height: 20px; y: (parent.height - self.height) / 2; }
+                Text {
+                    text: T.t("main_banner_no_network_text");
+                    color: Theme.on-surface-variant;
+                    font-size: Theme.text-small;
+                    vertical-alignment: center;
+                }
+            }
+        }
+        if MainStore.refreshing: Rectangle {
+            height: 48px;
+            Rectangle {
+                width: 36px;
+                height: 36px;
+                border-radius: 18px;
+                background: Theme.dialog;
+                drop-shadow-blur: 4px;
+                drop-shadow-color: #00000040;
+                Spinner { size: 22px; }
+            }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            if MainStore.subscriptions.length > 0: ListView {
+                for s in MainStore.subscriptions: SubscriptionRow {
+                    item: s;
+                    clicked => {
+                        if root.selecting { MainStore.toggle-select(s.id); } else { MainStore.open(s.id); }
+                    }
+                    long-pressed => {
+                        if root.selecting { MainStore.toggle-select(s.id); } else { MainStore.begin-select(s.id); }
+                    }
+                }
+            }
+            if MainStore.subscriptions.length == 0: VerticalLayout {
+                alignment: center;
+                padding-bottom: 80px;
+                padding-left: 50px;
+                padding-right: 50px;
+                Image {
+                    source: Icons.sms-large;
+                    height: 48px;
+                    image-fit: contain;
+                }
+                Text {
+                    text: T.t("main_no_subscriptions_text");
+                    font-size: Theme.text-medium;
+                    color: Theme.text-secondary;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+                Rectangle { height: 20px; }
+                Text {
+                    text: T.t("main_how_to_intro");
+                    font-size: Theme.text-small;
+                    color: Theme.text-secondary;
+                    wrap: word-wrap;
+                }
+                Rectangle { height: 7px; }
+                StyledText {
+                    text: MainStore.how-to-link;
+                    default-color: Theme.text-secondary;
+                    default-font-size: Theme.text-small;
+                    link-color: Theme.link;
+                    link-clicked(l) => { AppState.link-clicked(l); }
+                }
+            }
+        }
+    }
+    if !root.selecting: Fab {
+        x: parent.width - self.width - 24px;
+        y: parent.height - self.height - 24px;
+        icon: Icons.add;
+        tooltip: T.t("main_add_button_description");
+        clicked => { MainStore.add(); }
+    }
+}

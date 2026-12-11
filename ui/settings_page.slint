@@ -1,0 +1,42 @@
+// Generic preference screen (used for Settings, subscription settings, users, headers, certificates)
+
+import { Theme, Icons, T } from "theme.slint";
+import { Toolbar, PrefCategory, PrefItem } from "components.slint";
+import { PrefStore, PrefRow } from "store.slint";
+import { ListView } from "std-widgets.slint";
+
+export component SettingsPage inherits Rectangle {
+    background: Theme.background;
+    VerticalLayout {
+        Toolbar {
+            title: PrefStore.title;
+            back: PrefStore.back-visible;
+            navigate => { PrefStore.back(); }
+        }
+        ListView {
+            vertical-stretch: 1;
+            for row in PrefStore.rows: Rectangle {
+                min-height: row.kind == 0 ? cat.min-height : item.min-height;
+                cat := PrefCategory {
+                    visible: row.kind == 0;
+                    title: row.title;
+                    width: parent.width;
+                }
+                item := PrefItem {
+                    visible: row.kind != 0;
+                    width: parent.width;
+                    title: row.title;
+                    summary: row.summary;
+                    has-switch: row.kind == 2;
+                    checked: row.checked;
+                    enabled: row.enabled;
+                    icon: row.icon;
+                    has-icon: row.has-icon;
+                    danger: row.danger;
+                    clicked => { PrefStore.clicked(row.key); }
+                    toggled(v) => { PrefStore.toggled(row.key, v); }
+                }
+            }
+        }
+    }
+}

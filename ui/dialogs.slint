@@ -1,0 +1,694 @@
+// Dialogs: list chooser, alert, mute, form (users/headers/certs/default server), connection error,
+// add subscription and publish.
+
+import { Theme, Icons, T } from "theme.slint";
+import { Toolbar, TextField, RadioButton, AlertDialog, TextButton, CheckBox, ComboField, Chip, ErrorRow, Spinner, ProgressBar, IconButton, Ripple, Divider, MenuEntry } from "components.slint";
+import { Dialogs, AddStore, PublishStore, AppState } from "store.slint";
+import { ScrollView } from "std-widgets.slint";
+
+component Scrim inherits Rectangle {
+    callback dismiss();
+    background: Theme.scrim;
+    TouchArea { clicked => { root.dismiss(); } }
+}
+
+export component ListDialog inherits Scrim {
+    dismiss => { Dialogs.list-cancel(); }
+    FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Escape { Dialogs.list-cancel(); return accept; }
+            reject
+        }
+    }
+    Rectangle {
+        width: min(root.width - 48px, 420px);
+        height: min(root.height - 48px, lay.preferred-height);
+        background: Theme.dialog;
+        border-radius: 28px;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #00000040;
+        TouchArea { }
+        lay := VerticalLayout {
+            padding-top: 24px;
+            padding-bottom: 16px;
+            spacing: 8px;
+            HorizontalLayout {
+                padding-left: 24px;
+                padding-right: 24px;
+                Text {
+                    text: Dialogs.list-title;
+                    color: Theme.on-surface;
+                    font-size: 22px;
+                    wrap: word-wrap;
+                }
+            }
+            ScrollView {
+                min-height: min(list.preferred-height, 420px);
+                vertical-stretch: 1;
+                list := VerticalLayout {
+                    for e[i] in Dialogs.list-entries: RadioButton {
+                        text: e;
+                        checked: i == Dialogs.list-selected;
+                        clicked => { Dialogs.list-chosen(i); }
+                    }
+                }
+            }
+            HorizontalLayout {
+                alignment: end;
+                padding-right: 24px;
+                TextButton {
+                    text: T.t("add_dialog_button_cancel");
+                    clicked => { Dialogs.list-cancel(); }
+                }
+            }
+        }
+    }
+}
+
+export component MuteDialog inherits Scrim {
+    dismiss => { Dialogs.mute-visible = false; }
+    FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Escape { Dialogs.mute-visible = false; return accept; }
+            reject
+        }
+    }
+    Rectangle {
+        width: min(root.width - 48px, 360px);
+        height: lay.preferred-height;
+        background: Theme.dialog;
+        border-radius: 28px;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #00000040;
+        TouchArea { }
+        lay := VerticalLayout {
+            padding-top: 24px;
+            padding-bottom: 16px;
+            HorizontalLayout {
+                padding-left: 24px;
+                Text {
+                    text: T.t("notification_dialog_title");
+                    color: Theme.on-surface;
+                    font-size: 22px;
+                }
+            }
+            Rectangle { height: 8px; }
+            for e[i] in [T.t("notification_dialog_30min"), T.t("notification_dialog_1h"), T.t("notification_dialog_2h"), T.t("notification_dialog_8h"), T.t("notification_dialog_tomorrow"), T.t("notification_dialog_forever")]: RadioButton {
+                text: e;
+                checked: false;
+                clicked => { Dialogs.mute-chosen(i); }
+            }
+        }
+    }
+}
+
+// Full-screen dialog with toolbar (Theme.AppState.FullScreenDialog)
+component FullScreenDialog inherits Rectangle {
+    in property <string> title;
+    in property <[MenuEntry]> actions;
+    in property <[MenuEntry]> overflow;
+    in property <bool> back-arrow: false;
+    callback close();
+    callback action(string);
+    background: Theme.scrim;
+    TouchArea { }
+    FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Escape { root.close(); return accept; }
+            reject
+        }
+    }
+    panel := Rectangle {
+        width: min(root.width, 560px);
+        height: root.width > 600px ? min(root.height - 48px, 720px) : root.height;
+        background: Theme.surface;
+        border-radius: root.width > 600px ? 12px : 0px;
+        clip: true;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #00000040;
+        VerticalLayout {
+            Toolbar {
+                title: root.title;
+                bg: Theme.surface;
+                fg: Theme.on-surface;
+                close: !root.back-arrow;
+                back: root.back-arrow;
+                drop-shadow-blur: 0px;
+                navigate => { root.close(); }
+                overflow: root.overflow;
+                action(id) => { root.action(id); }
+                for a in root.actions: TextButton {
+                    visible: a.visible;
+                    width: a.visible ? self.min-width : 0px;
+                    y: (parent.height - self.height) / 2;
+                    text: a.title;
+                    enabled: a.enabled;
+                    clicked => { root.action(a.id); }
+                }
+                Rectangle { width: 8px; }
+            }
+            @children
+        }
+    }
+}
+
+export component FormDialog inherits FullScreenDialog {
+    title: Dialogs.form-title;
+    actions: Dialogs.form-actions;
+    overflow: Dialogs.form-overflow;
+    back-arrow: Dialogs.form-back-arrow;
+    close => { Dialogs.form-close(); }
+    action(id) => { Dialogs.form-action(id); }
+    ScrollView {
+        vertical-stretch: 1;
+        VerticalLayout {
+            alignment: start;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-top: 16px;
+            padding-bottom: 24px;
+            spacing: 12px;
+            if Dialogs.form-banner-title != "": Rectangle {
+                background: Theme.error.with-alpha(0.12);
+                border-radius: 8px;
+                height: banner.preferred-height;
+                banner := VerticalLayout {
+                    padding: 12px;
+                    spacing: 4px;
+                    Text { text: Dialogs.form-banner-title; color: Theme.error; font-weight: 700; font-size: 16px; wrap: word-wrap; }
+                    Text { text: Dialogs.form-banner-text; color: Theme.on-surface; font-size: 14px; wrap: word-wrap; }
+                }
+            }
+            if Dialogs.form-description != "": Text {
+                text: Dialogs.form-description;
+                color: Theme.on-surface-variant;
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+            if Dialogs.form-busy: HorizontalLayout {
+                alignment: end;
+                Spinner { }
+            }
+            for f in Dialogs.form-fields: TextField {
+                label: f.label;
+                placeholder: f.placeholder;
+                text: f.text;
+                password: f.password;
+                error: f.error;
+                enabled: f.enabled && !Dialogs.form-busy;
+                edited(t) => { Dialogs.form-edited(f.key, t); }
+            }
+            if Dialogs.form-warning != "": Text {
+                text: Dialogs.form-warning;
+                color: Theme.error;
+                font-weight: 700;
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+            for info in Dialogs.form-infos: VerticalLayout {
+                spacing: 2px;
+                Text { text: info.label; color: Theme.on-surface-variant; font-size: 12px; }
+                Text {
+                    text: info.value;
+                    color: Theme.on-surface;
+                    font-size: info.mono ? 13px : 15px;
+                    font-family: info.mono ? "monospace" : "";
+                    wrap: word-wrap;
+                }
+            }
+            if Dialogs.form-error != "": ErrorRow { text: Dialogs.form-error; }
+        }
+    }
+}
+
+export component ConnectionErrorDialog inherits FullScreenDialog {
+    title: T.t("connection_error_dialog_title");
+    close => { Dialogs.conn-close(); }
+    actions: [
+        { id: "retry", title: T.t("connection_error_dialog_retry_now"), visible: true, enabled: true },
+        { id: "copy", title: T.t("common_button_copy"), visible: true, enabled: true },
+    ];
+    action(id) => {
+        if id == "retry" { Dialogs.conn-retry(); } else { Dialogs.conn-copy(); }
+    }
+    ScrollView {
+        vertical-stretch: 1;
+        VerticalLayout {
+            alignment: start;
+            padding: 24px;
+            spacing: 12px;
+            if Dialogs.conn-urls.length > 1: ComboField {
+                label: T.t("common_service_url");
+                text: Dialogs.conn-url;
+                suggestions: Dialogs.conn-urls;
+                editable: false;
+                edited(t) => { Dialogs.conn-select(t); }
+            }
+            Text { text: Dialogs.conn-message; color: Theme.on-surface; font-size: 14px; wrap: word-wrap; }
+            if Dialogs.conn-countdown != "": Text { text: Dialogs.conn-countdown; color: Theme.on-surface-variant; font-size: 14px; }
+            if Dialogs.conn-error != "": ErrorRow { text: Dialogs.conn-error; }
+            if Dialogs.conn-stack != "": Rectangle {
+                background: Theme.surface-variant;
+                border-radius: 4px;
+                height: min(300px, stack.preferred-height + 16px);
+                ScrollView {
+                    stack := Text {
+                        x: 8px;
+                        y: 8px;
+                        text: Dialogs.conn-stack;
+                        color: Theme.on-surface;
+                        font-size: 11px;
+                        font-family: "monospace";
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component AddDialog inherits FullScreenDialog {
+    title: AddStore.page == 0 ? T.t("add_dialog_title") : T.t("add_dialog_login_title");
+    back-arrow: false;
+    actions: [{ id: "submit", title: AddStore.page == 0 ? T.t("add_dialog_button_subscribe") : T.t("add_dialog_button_login"), visible: true, enabled: AddStore.can-submit && !AddStore.busy }];
+    close => { AddStore.close(); }
+    action(id) => { AddStore.submit(); }
+    ScrollView {
+        vertical-stretch: 1;
+        if AddStore.page == 0: VerticalLayout {
+            alignment: start;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-top: 16px;
+            padding-bottom: 24px;
+            spacing: 10px;
+            HorizontalLayout {
+                spacing: 8px;
+                Text {
+                    text: T.t("add_dialog_description_below");
+                    color: Theme.on-surface-variant;
+                    font-size: 14px;
+                    wrap: word-wrap;
+                    horizontal-stretch: 1;
+                }
+                if AddStore.busy: Spinner { }
+            }
+            TextField {
+                init => { self.focus-input(); }
+                label: T.t("add_dialog_topic_name_hint");
+                text <=> AddStore.topic;
+                enabled: !AddStore.busy;
+                edited => { AddStore.changed(); }
+                accepted => { if AddStore.can-submit { AddStore.submit(); } }
+            }
+            CheckBox {
+                text: T.t("add_dialog_use_another_server");
+                checked <=> AddStore.use-another;
+                enabled: !AddStore.busy;
+                toggled => { AddStore.changed(); }
+            }
+            if AddStore.use-another: Text {
+                text: T.t("add_dialog_use_another_server_description");
+                color: Theme.on-surface-variant;
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+            if AddStore.use-another: ComboField {
+                label: T.t("common_service_url");
+                placeholder: AddStore.base-url-placeholder;
+                text <=> AddStore.base-url;
+                suggestions: AddStore.base-urls;
+                enabled: !AddStore.busy;
+                edited => { AddStore.changed(); }
+            }
+            if AddStore.instant-visible: HorizontalLayout {
+                spacing: 4px;
+                CheckBox {
+                    text: T.t("add_dialog_instant_delivery");
+                    checked <=> AddStore.instant;
+                    enabled: !AddStore.busy;
+                    toggled => { AddStore.changed(); }
+                }
+                Image { source: Icons.bolt; width: 24px; height: 24px; y: (parent.height - self.height) / 2; }
+            }
+            if AddStore.instant-visible && AddStore.instant: Text {
+                text: T.t("add_dialog_instant_delivery_description");
+                color: Theme.on-surface-variant;
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+            if AddStore.foreground-visible: Text {
+                text: AddStore.foreground-description;
+                color: Theme.on-surface-variant;
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+            if AddStore.error != "": ErrorRow { text: AddStore.error; }
+        }
+        if AddStore.page == 1: VerticalLayout {
+            alignment: start;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-top: 16px;
+            padding-bottom: 24px;
+            spacing: 10px;
+            HorizontalLayout {
+                spacing: 8px;
+                Text {
+                    text: T.t("add_dialog_login_description");
+                    color: Theme.on-surface-variant;
+                    font-size: 14px;
+                    wrap: word-wrap;
+                    horizontal-stretch: 1;
+                }
+                if AddStore.busy: Spinner { }
+            }
+            user-field := TextField {
+                label: T.t("add_dialog_login_username_hint");
+                text <=> AddStore.username;
+                enabled: !AddStore.busy;
+                edited => { AddStore.changed(); }
+                init => { self.focus-input(); }
+            }
+            TextField {
+                label: T.t("add_dialog_login_password_hint");
+                text <=> AddStore.password;
+                password: true;
+                enabled: !AddStore.busy;
+                edited => { AddStore.changed(); }
+                accepted => { if AddStore.can-submit { AddStore.submit(); } }
+            }
+            if AddStore.error != "": ErrorRow { text: AddStore.error; }
+        }
+    }
+}
+
+component PriorityRow inherits Ripple {
+    in property <int> priority;
+    in property <string> label;
+    height: 48px;
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 12px;
+        Image { source: Icons.priority(root.priority); width: 20px; height: 20px; y: (parent.height - self.height) / 2; }
+        Text { text: root.label; color: Theme.on-surface; font-size: 16px; vertical-alignment: center; }
+    }
+}
+
+export component PublishDialog inherits FullScreenDialog {
+    title: PublishStore.title;
+    actions: [{ id: "publish", title: T.t("publish_dialog_button_publish"), visible: true, enabled: !PublishStore.busy }];
+    close => { PublishStore.close(); }
+    action(id) => { PublishStore.submit(); }
+    init => {
+        message-field.focus-input();
+        message-field.set-cursor-end();
+    }
+    property <[string]> priority-names: [T.t("common_priority_min_name"), T.t("common_priority_low_name"), T.t("common_priority_default_name"), T.t("common_priority_high_name"), T.t("common_priority_max_name")];
+    if PublishStore.busy && PublishStore.progress >= 0: ProgressBar { progress: PublishStore.progress; }
+    ScrollView {
+        vertical-stretch: 1;
+        VerticalLayout {
+            alignment: start;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-top: 8px;
+            padding-bottom: 24px;
+            spacing: 10px;
+            if PublishStore.busy && PublishStore.progress-text != "": Text {
+                text: PublishStore.progress-text;
+                color: Theme.primary;
+                font-size: 14px;
+                horizontal-alignment: center;
+            }
+            if PublishStore.chip-title: TextField {
+                label: T.t("publish_dialog_title_hint");
+                placeholder: T.t("publish_dialog_title_placeholder");
+                text <=> PublishStore.msg-title;
+                enabled: !PublishStore.busy;
+                init => { self.focus-input(); }
+            }
+            message-field := TextField {
+                label: T.t("publish_dialog_message_hint");
+                placeholder: T.t("message_bar_hint");
+                text <=> PublishStore.message;
+                multiline: true;
+                min-lines: 3;
+                enabled: !PublishStore.busy;
+            }
+            if PublishStore.chip-tags: TextField {
+                label: T.t("publish_dialog_tags_hint");
+                placeholder: T.t("publish_dialog_tags_placeholder");
+                text <=> PublishStore.tags;
+                enabled: !PublishStore.busy;
+                init => { self.focus-input(); }
+            }
+            if PublishStore.chip-priority: Rectangle {
+                height: 56px;
+                Rectangle {
+                    border-width: 1px;
+                    border-color: Theme.outline;
+                    border-radius: 4px;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 8px;
+                        spacing: 12px;
+                        Image { source: Icons.priority(PublishStore.priority); width: 20px; height: 20px; y: (parent.height - self.height) / 2; }
+                        Text {
+                            text: root.priority-names[PublishStore.priority - 1];
+                            color: Theme.on-surface;
+                            font-size: 16px;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                        }
+                        Image { source: Icons.drop-down; width: 24px; height: 24px; y: (parent.height - self.height) / 2; }
+                    }
+                    TouchArea {
+                        enabled: !PublishStore.busy;
+                        mouse-cursor: pointer;
+                        clicked => { priority-popup.show(); }
+                    }
+                }
+                Rectangle {
+                    x: 10px;
+                    y: -7px;
+                    width: plabel.preferred-width + 8px;
+                    height: 14px;
+                    background: Theme.surface;
+                    plabel := Text { text: T.t("publish_dialog_priority_hint"); color: Theme.on-surface-variant; font-size: 12px; }
+                }
+                priority-popup := PopupWindow {
+                    y: 56px;
+                    width: parent.width;
+                    close-policy: close-on-click-outside;
+                    Rectangle {
+                        background: Theme.dialog;
+                        border-radius: 4px;
+                        drop-shadow-blur: 8px;
+                        drop-shadow-color: #00000040;
+                        VerticalLayout {
+                            padding-top: 4px;
+                            padding-bottom: 4px;
+                            for p in [5, 4, 3, 2, 1]: PriorityRow {
+                                priority: p;
+                                label: root.priority-names[p - 1];
+                                clicked => {
+                                    PublishStore.priority = p;
+                                    priority-popup.close();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if PublishStore.chip-click: TextField {
+                label: T.t("publish_dialog_click_url_hint");
+                placeholder: T.t("publish_dialog_click_url_placeholder");
+                text <=> PublishStore.click;
+                enabled: !PublishStore.busy;
+                init => { self.focus-input(); }
+            }
+            if PublishStore.chip-email: TextField {
+                label: T.t("publish_dialog_email_hint");
+                placeholder: T.t("publish_dialog_email_placeholder");
+                text <=> PublishStore.email;
+                enabled: !PublishStore.busy;
+                init => { self.focus-input(); }
+            }
+            if PublishStore.chip-delay: TextField {
+                label: T.t("publish_dialog_delay_hint");
+                placeholder: T.t("publish_dialog_delay_placeholder");
+                text <=> PublishStore.delay;
+                enabled: !PublishStore.busy;
+                init => { self.focus-input(); }
+            }
+            if PublishStore.chip-attach-url: TextField {
+                label: T.t("publish_dialog_attach_url_hint");
+                placeholder: T.t("publish_dialog_attach_url_placeholder");
+                text <=> PublishStore.attach-url;
+                enabled: !PublishStore.busy;
+                init => { self.focus-input(); }
+            }
+            if PublishStore.chip-attach-file && PublishStore.has-file: HorizontalLayout {
+                spacing: 12px;
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 2px;
+                    Image { source: Icons.file(PublishStore.file-icon); width: 32px; height: 32px; }
+                    Text { text: PublishStore.file-size; color: Theme.on-surface-variant; font-size: 11px; horizontal-alignment: center; }
+                }
+                TextField {
+                    horizontal-stretch: 1;
+                    label: T.t("publish_dialog_attach_filename_hint");
+                    placeholder: T.t("publish_dialog_attach_filename_placeholder");
+                    text <=> PublishStore.file-name;
+                    enabled: !PublishStore.busy;
+                }
+            }
+            if PublishStore.chip-attach-url: TextField {
+                label: T.t("publish_dialog_attach_filename_hint");
+                placeholder: T.t("publish_dialog_attach_filename_placeholder");
+                text <=> PublishStore.filename;
+                enabled: !PublishStore.busy;
+            }
+            if PublishStore.chip-call: TextField {
+                label: T.t("publish_dialog_phone_call_hint");
+                placeholder: T.t("publish_dialog_phone_call_placeholder");
+                text <=> PublishStore.call;
+                enabled: !PublishStore.busy;
+                init => { self.focus-input(); }
+            }
+            Flow := Rectangle {
+                height: chips.preferred-height;
+                chips := FlexboxLayout {
+                    flex-wrap: wrap;
+                    spacing: 8px;
+                    Chip {
+                        text: T.t("publish_dialog_chip_markdown");
+                        checked <=> PublishStore.chip-markdown;
+                        enabled: !PublishStore.busy;
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_title");
+                        checked <=> PublishStore.chip-title;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => { if !c { PublishStore.msg-title = ""; } }
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_tags");
+                        checked <=> PublishStore.chip-tags;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => { if !c { PublishStore.tags = ""; } }
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_priority");
+                        checked <=> PublishStore.chip-priority;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => { if !c { PublishStore.priority = 3; } }
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_click_url");
+                        checked <=> PublishStore.chip-click;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => { if !c { PublishStore.click = ""; } }
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_email");
+                        checked <=> PublishStore.chip-email;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => { if !c { PublishStore.email = ""; } }
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_delay");
+                        checked <=> PublishStore.chip-delay;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => { if !c { PublishStore.delay = ""; } }
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_attach_url");
+                        checked <=> PublishStore.chip-attach-url;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => {
+                            if c {
+                                PublishStore.chip-attach-file = false;
+                                PublishStore.clear-file();
+                            } else {
+                                PublishStore.attach-url = "";
+                                PublishStore.filename = "";
+                            }
+                        }
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_attach_file");
+                        checked <=> PublishStore.chip-attach-file;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => {
+                            if c {
+                                PublishStore.chip-attach-url = false;
+                                PublishStore.attach-url = "";
+                                PublishStore.filename = "";
+                                PublishStore.pick-file();
+                            } else {
+                                PublishStore.clear-file();
+                            }
+                        }
+                    }
+                    Chip {
+                        text: T.t("publish_dialog_chip_phone_call");
+                        checked <=> PublishStore.chip-call;
+                        enabled: !PublishStore.busy;
+                        toggled(c) => { if !c { PublishStore.call = ""; } }
+                    }
+                }
+            }
+            if PublishStore.docs-visible: StyledText {
+                text: T.s("publish_dialog_docs_text");
+                default-color: Theme.on-surface-variant;
+                default-font-size: 12px;
+                link-color: Theme.link;
+                link-clicked(l) => { AppState.link-clicked(l); }
+            }
+            if PublishStore.error != "": ErrorRow { text: PublishStore.error; }
+        }
+    }
+}
+
+export component ImageViewer inherits Rectangle {
+    background: #000000F0;
+    FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Escape { AppState.viewer-visible = false; return accept; }
+            reject
+        }
+    }
+    Flickable {
+        content-width: max(root.width, img.width);
+        content-height: max(root.height, img.height);
+        img := Image {
+            property <float> zoom: 1;
+            source: AppState.viewer-image;
+            width: min(root.width, root.height * self.source.width / max(1, self.source.height)) * zoom;
+            height: self.width * self.source.height / max(1, self.source.width);
+            x: (parent.content-width - self.width) / 2;
+            y: (parent.content-height - self.height) / 2;
+            image-fit: contain;
+        }
+        TouchArea {
+            double-clicked => { img.zoom = img.zoom > 1 ? 1 : 2.5; }
+            scroll-event(e) => {
+                if e.modifiers.control {
+                    img.zoom = max(1, min(8, img.zoom * (e.delta-y > 0 ? 1.15 : 1 / 1.15)));
+                    return accept;
+                }
+                reject
+            }
+        }
+    }
+    IconButton {
+        x: parent.width - self.width - 8px;
+        y: 8px;
+        icon: Icons.close;
+        tint: white;
+        clicked => { AppState.viewer-visible = false; }
+    }
+}

@@ -1,1 +1,0 @@
-Lähetä ilmoituksia puhelimeesi skriptistä PUT/POST pyyntöjen avulla

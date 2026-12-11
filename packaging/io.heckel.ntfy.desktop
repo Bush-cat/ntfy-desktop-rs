@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=ntfy
+GenericName=Push notifications
+Comment=Subscribe to ntfy topics and receive push notifications
+Exec=ntfy-desktop-rs %u
+Icon=io.heckel.ntfy
+Terminal=false
+Categories=Network;InstantMessaging;
+Keywords=notifications;push;pubsub;unifiedpush;ntfy.sh;
+MimeType=x-scheme-handler/ntfy;
+StartupNotify=true
+StartupWMClass=io.heckel.ntfy
+SingleMainWindow=true

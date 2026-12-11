@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.heckel.ntfy</id>
+  <name>ntfy</name>
+  <summary>Subscribe to ntfy topics and receive push notifications</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <description>
+    <p>
+      A native Linux desktop client for ntfy (ntfy.sh), a simple HTTP-based pub-sub notification service.
+      Subscribe to topics on ntfy.sh or your own server and receive desktop notifications instantly.
+      It mirrors the ntfy Android app: message history with search, Markdown, attachments, action buttons,
+      publishing, users, custom headers, certificates, backup and restore, and a UnifiedPush distributor.
+    </p>
+  </description>
+  <developer id="top.bcat">
+    <name>Bush-cat</name>
+  </developer>
+  <launchable type="desktop-id">io.heckel.ntfy.desktop</launchable>
+  <url type="homepage">https://git.bcat.top/Bush-cat/ntfy-desktop-rs</url>
+  <provides>
+    <binary>ntfy-desktop-rs</binary>
+    <dbus type="user">org.unifiedpush.Distributor.ntfy</dbus>
+  </provides>
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

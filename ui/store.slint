@@ -1,0 +1,300 @@
+// Data models and globals shared between Rust and the UI.
+
+import { MenuEntry } from "components.slint";
+export { MenuEntry }
+
+export struct SubscriptionItem {
+    id: int,
+    name: string,
+    status: string,
+    date: string,
+    new-count: string,
+    instant: bool,
+    muted-until: bool,
+    muted-forever: bool,
+    error: bool,
+    icon: image,
+    has-icon: bool,
+    selected: bool,
+}
+
+export struct ActionButton {
+    id: string,
+    label: string,
+}
+
+export struct NotificationItem {
+    id: string,
+    date: string,
+    priority: int,
+    is-new: bool,
+    title: string,
+    message: styled-text,
+    plain-message: string,
+    tags: string,
+    icon: image,
+    has-icon: bool,
+    image: image,
+    has-image: bool,
+    has-box: bool,
+    box-icon: string,
+    box-info: string,
+    actions: [ActionButton],
+    menu: [MenuEntry],
+    selected: bool,
+}
+
+export struct PrefRow {
+    key: string,
+    // 0 = category, 1 = item, 2 = switch
+    kind: int,
+    title: string,
+    summary: string,
+    checked: bool,
+    enabled: bool,
+    icon: image,
+    has-icon: bool,
+    danger: bool,
+}
+
+export struct FormField {
+    key: string,
+    label: string,
+    placeholder: string,
+    text: string,
+    password: bool,
+    error: string,
+    enabled: bool,
+}
+
+export struct InfoRow {
+    label: string,
+    value: string,
+    mono: bool,
+}
+
+export struct ShareSuggestion {
+    label: string,
+    value: string,
+}
+
+export global AppState {
+    // "main", "detail", "settings", "share"
+    in-out property <string> page: "main";
+    in property <string> toast-text;
+    in property <string> toast-action;
+    in property <bool> toast-visible;
+    callback toast-action-clicked();
+    callback link-clicked(string);
+    callback key-pressed(string, bool, bool) -> bool;
+    // Image viewer
+    in-out property <bool> viewer-visible;
+    in property <image> viewer-image;
+}
+
+export global MainStore {
+    in property <[SubscriptionItem]> subscriptions;
+    in property <int> selection-count;
+    // 0 = on, 1 = muted forever, 2 = muted until
+    in property <int> muted-mode;
+    in property <string> muted-text;
+    in property <bool> connection-error;
+    in property <bool> show-ws-banner;
+    in property <styled-text> ws-banner-text;
+    in property <bool> show-no-network;
+    in property <bool> refreshing;
+    in property <[MenuEntry]> overflow;
+    in property <styled-text> how-to-link;
+    callback open(int);
+    callback toggle-select(int);
+    callback begin-select(int);
+    callback clear-selection();
+    callback delete-selected();
+    callback add();
+    callback refresh();
+    callback menu(string);
+    callback banner-button(int);
+}
+
+export global DetailStore {
+    in property <int> subscription-id;
+    in property <string> title;
+    in property <[NotificationItem]> items;
+    in property <int> selection-count;
+    in property <int> muted-mode;
+    in property <string> muted-text;
+    in property <bool> connection-error;
+    in-out property <bool> search-active;
+    in-out property <string> search-text;
+    in property <bool> empty;
+    in property <styled-text> how-to-example;
+    in property <bool> message-bar-enabled;
+    in-out property <string> message-bar-text;
+    in property <bool> publishing;
+    in property <bool> refreshing;
+    in property <[MenuEntry]> overflow;
+    in property <bool> unifiedpush;
+    callback back();
+    callback item-clicked(string);
+    callback item-begin-select(string);
+    callback item-menu(string, string);
+    callback item-action(string, string);
+    callback image-clicked(string);
+    callback delete-item(string);
+    callback menu(string);
+    callback search-changed(string);
+    callback publish(string);
+    callback expand(string);
+    callback refresh();
+    callback clear-selection();
+    callback delete-selected();
+    callback copy-selected();
+}
+
+export global PrefStore {
+    in property <string> title;
+    in property <[PrefRow]> rows;
+    in property <bool> back-visible: true;
+    callback back();
+    callback clicked(string);
+    callback toggled(string, bool);
+}
+
+export global Dialogs {
+    // Generic single choice list dialog
+    in-out property <bool> list-visible;
+    in property <string> list-title;
+    in property <[string]> list-entries;
+    in property <int> list-selected: -1;
+    callback list-chosen(int);
+    callback list-cancel();
+
+    // Alert / confirmation dialog
+    in-out property <bool> alert-visible;
+    in property <string> alert-title;
+    in property <string> alert-message;
+    in property <string> alert-confirm;
+    in property <string> alert-cancel;
+    in property <bool> alert-danger;
+    in property <bool> alert-mono;
+    callback alert-result(bool);
+
+    // Mute dialog
+    in-out property <bool> mute-visible;
+    callback mute-chosen(int);
+
+    // Generic form dialog (users, headers, default server, certificates)
+    in-out property <bool> form-visible;
+    in property <string> form-title;
+    in property <string> form-description;
+    in property <[FormField]> form-fields;
+    in property <[InfoRow]> form-infos;
+    in property <string> form-warning;
+    in property <string> form-banner-title;
+    in property <string> form-banner-text;
+    in property <[MenuEntry]> form-actions;
+    in property <[MenuEntry]> form-overflow;
+    in property <string> form-error;
+    in property <bool> form-back-arrow;
+    in property <bool> form-busy;
+    callback form-edited(string, string);
+    callback form-action(string);
+    callback form-close();
+
+    // Connection error dialog
+    in-out property <bool> conn-visible;
+    in property <[string]> conn-urls;
+    in-out property <string> conn-url;
+    in property <string> conn-message;
+    in property <string> conn-countdown;
+    in property <string> conn-error;
+    in property <string> conn-stack;
+    callback conn-retry();
+    callback conn-copy();
+    callback conn-close();
+    callback conn-select(string);
+}
+
+export global AddStore {
+    in-out property <bool> visible;
+    // 0 = subscribe, 1 = login
+    in property <int> page;
+    in-out property <string> topic;
+    in-out property <bool> use-another;
+    in-out property <string> base-url;
+    in property <[string]> base-urls;
+    in property <string> base-url-placeholder;
+    in property <bool> instant-visible;
+    in-out property <bool> instant;
+    in property <string> foreground-description;
+    in property <bool> foreground-visible;
+    in-out property <string> username;
+    in-out property <string> password;
+    in property <string> error;
+    in property <bool> busy;
+    in property <bool> can-submit;
+    callback changed();
+    callback submit();
+    callback close();
+}
+
+export global PublishStore {
+    in-out property <bool> visible;
+    in property <string> title;
+    in-out property <string> message;
+    in-out property <string> msg-title;
+    in-out property <string> tags;
+    in-out property <int> priority: 3;
+    in-out property <string> click;
+    in-out property <string> email;
+    in-out property <string> delay;
+    in-out property <string> attach-url;
+    in-out property <string> filename;
+    in-out property <string> call;
+    in-out property <bool> chip-markdown;
+    in-out property <bool> chip-title;
+    in-out property <bool> chip-tags;
+    in-out property <bool> chip-priority;
+    in-out property <bool> chip-click;
+    in-out property <bool> chip-email;
+    in-out property <bool> chip-delay;
+    in-out property <bool> chip-attach-url;
+    in-out property <bool> chip-attach-file;
+    in-out property <bool> chip-call;
+    in property <bool> has-file;
+    in property <string> file-size;
+    in property <string> file-icon;
+    in-out property <string> file-name;
+    in property <bool> busy;
+    in property <float> progress: -1;
+    in property <string> progress-text;
+    in property <string> error;
+    in property <bool> docs-visible;
+    callback submit();
+    callback close();
+    callback pick-file();
+    callback clear-file();
+}
+
+export global ShareStore {
+    in-out property <string> content;
+    in property <image> image;
+    in property <bool> has-image;
+    in property <bool> has-file;
+    in property <string> file-icon;
+    in property <string> file-info;
+    in-out property <string> topic;
+    in-out property <bool> use-another;
+    in-out property <string> base-url;
+    in property <[string]> base-urls;
+    in property <string> base-url-placeholder;
+    in property <[ShareSuggestion]> suggestions;
+    in property <bool> busy;
+    in property <string> error;
+    in property <bool> can-send;
+    callback changed();
+    callback suggestion-clicked(string);
+    callback send();
+    callback back();
+    callback pick-file();
+}

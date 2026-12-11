@@ -1,0 +1,483 @@
+// Notification list for one subscription, mirroring activity_detail.xml / fragment_detail_item.xml
+
+import { Theme, Icons, T } from "theme.slint";
+import { Toolbar, Fab, Ripple, IconButton, MenuEntry, TextButton, Spinner } from "components.slint";
+import { DetailStore, NotificationItem, AppState } from "store.slint";
+import { ListView } from "std-widgets.slint";
+
+component ItemMenu inherits PopupWindow {
+    in property <[MenuEntry]> entries;
+    callback chosen(string);
+    width: 200px;
+    close-policy: close-on-click-outside;
+    Rectangle {
+        background: Theme.dialog;
+        border-radius: 4px;
+        drop-shadow-blur: 8px;
+        drop-shadow-offset-y: 2px;
+        drop-shadow-color: #00000040;
+        VerticalLayout {
+            padding-top: 8px;
+            padding-bottom: 8px;
+            for e in root.entries: Ripple {
+                height: 44px;
+                clicked => {
+                    root.chosen(e.id);
+                    root.close();
+                }
+                HorizontalLayout {
+                    padding-left: 16px;
+                    padding-right: 16px;
+                    Text { text: e.title; color: Theme.on-surface; font-size: 16px; vertical-alignment: center; }
+                }
+            }
+        }
+    }
+}
+
+component NotificationCard inherits Rectangle {
+    in property <NotificationItem> item;
+    callback clicked();
+    callback long-pressed();
+    callback menu(string);
+    callback action(string);
+    callback image-clicked();
+    callback swiped();
+    property <length> drag-offset: 0px;
+
+    VerticalLayout {
+        padding-left: 6px;
+        padding-right: 6px;
+        padding-top: 3px;
+        padding-bottom: 1px;
+    wrap := Rectangle {
+    min-height: content.preferred-height;
+    card := Rectangle {
+        x: root.drag-offset;
+        width: parent.width;
+        height: parent.height;
+        border-radius: 3px;
+        background: root.item.selected ? Theme.card-selected : Theme.card;
+        drop-shadow-blur: 2px;
+        drop-shadow-offset-y: 1px;
+        drop-shadow-color: #00000030;
+        opacity: 1 - abs(root.drag-offset / root.width) * 1.2;
+        animate x { duration: root.drag-offset == 0 ? 150ms : 0ms; }
+
+        swipe := SwipeGestureHandler {
+            handle-swipe-left: true;
+            handle-swipe-right: true;
+            moved => { root.drag-offset = self.current-position.x - self.pressed-position.x; }
+            swiped => {
+                if abs(root.drag-offset) > root.width * 0.35 {
+                    root.swiped();
+                }
+                root.drag-offset = 0;
+            }
+            cancelled => { root.drag-offset = 0; }
+
+            Ripple {
+                radius: 3px;
+                clicked => { root.clicked(); }
+                right-clicked => { root.long-pressed(); }
+            }
+        }
+
+        content := VerticalLayout {
+            padding-top: 6px;
+            padding-bottom: 6px;
+            padding-right: 6px;
+            spacing: 0px;
+            HorizontalLayout {
+                spacing: 6px;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: start;
+                    spacing: 0px;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-top: 5px;
+                        spacing: 5px;
+                        alignment: start;
+                        Text {
+                            text: root.item.date;
+                            font-size: Theme.text-small;
+                            color: Theme.text-secondary;
+                            vertical-alignment: center;
+                        }
+                        if root.item.priority != 3: Image {
+                            source: Icons.priority(root.item.priority);
+                            width: 16px;
+                            height: 16px;
+                            y: (parent.height - self.height) / 2;
+                        }
+                        if root.item.is-new: Rectangle {
+                            width: 10px;
+                            height: 10px;
+                            y: (parent.height - self.height) / 2 + 1px;
+                            border-radius: 5px;
+                            background: #338574;
+                        }
+                    }
+                    if root.item.title != "": HorizontalLayout { padding-left: 12px; Text {
+                        text: root.item.title;
+                        font-size: Theme.text-medium;
+                        font-weight: 700;
+                        color: Theme.text-primary;
+                        wrap: word-wrap;
+                    } }
+                    HorizontalLayout { padding-left: 12px; msg := StyledText {
+                        text: root.item.message;
+                        default-font-size: Theme.text-medium;
+                        default-color: Theme.text-primary;
+                        link-color: Theme.link;
+                        selectable: true;
+                        selection-background-color: Theme.primary.with-alpha(0.35);
+                        link-clicked(l) => { AppState.link-clicked(l); }
+                    } }
+                }
+                if root.item.has-icon: Image {
+                    source: root.item.icon;
+                    width: 40px;
+                    height: 40px;
+                    image-fit: contain;
+                    vertical-alignment: top;
+                }
+                if root.item.menu.length > 0: Rectangle {
+                    width: 28px;
+                    VerticalLayout {
+                        alignment: start;
+                        IconButton {
+                            width: 28px;
+                            height: 26px;
+                            icon: Icons.more-horiz;
+                            tint: Theme.dark ? #AAAAAA : #555555;
+                            clicked => { menu-popup.show(); }
+                        }
+                    }
+                }
+            }
+            if root.item.has-image: Rectangle {
+                height: min(150px, (parent.width - 18px) * root.item.image.height / max(1, root.item.image.width));
+                Rectangle {
+                    x: 12px;
+                    y: 7px;
+                    width: parent.width - 18px;
+                    height: parent.height - 10px;
+                    border-radius: 5px;
+                    clip: true;
+                    Image {
+                        width: 100%;
+                        height: 100%;
+                        source: root.item.image;
+                        image-fit: cover;
+                    }
+                    TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { root.image-clicked(); }
+                    }
+                }
+            }
+            if root.item.tags != "": HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 6px;
+                Text {
+                    text: root.item.tags;
+                    font-size: Theme.text-small;
+                    color: Theme.text-secondary;
+                    wrap: word-wrap;
+                }
+            }
+            if root.item.has-box: HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 6px;
+                Ripple {
+                    min-height: box-lay.preferred-height;
+                    clicked => {
+                        if root.item.menu.length > 0 { box-popup.show(); } else { root.menu("no-options"); }
+                    }
+                    box-lay := HorizontalLayout {
+                        padding-top: 6px;
+                        padding-bottom: 4px;
+                        spacing: 5px;
+                        Image {
+                            source: Icons.file(root.item.box-icon);
+                            width: 24px;
+                            height: 24px;
+                            y: 2px;
+                        }
+                        Text {
+                            text: root.item.box-info;
+                            font-size: Theme.text-small;
+                            color: Theme.text-primary;
+                            wrap: word-wrap;
+                            horizontal-stretch: 1;
+                        }
+                    }
+                }
+            }
+            if root.item.actions.length > 0: HorizontalLayout {
+                padding-left: 4px;
+                padding-top: 4px;
+                alignment: start;
+                spacing: 0px;
+                for a in root.item.actions: TextButton {
+                    text: a.label;
+                    clicked => { root.action(a.id); }
+                }
+            }
+            Rectangle { height: 4px; }
+        }
+        menu-popup := ItemMenu {
+            x: card.width - 206px;
+            y: 28px;
+            entries: root.item.menu;
+            chosen(id) => { root.menu(id); }
+        }
+        box-popup := ItemMenu {
+            x: 12px;
+            y: card.height - 8px;
+            entries: root.item.menu;
+            chosen(id) => { root.menu(id); }
+        }
+    }
+    }
+    }
+}
+
+export component DetailPage inherits Rectangle {
+    background: Theme.detail-background;
+    property <bool> selecting: DetailStore.selection-count > 0;
+
+    VerticalLayout {
+        if !root.selecting: Toolbar {
+            title: DetailStore.search-active ? "" : DetailStore.title;
+            back: true;
+            actions: DetailStore.search-active ? [] : [
+                { id: "search", title: T.t("detail_menu_search"), icon: Icons.search, visible: true, enabled: true },
+                { id: "connection_error", title: T.t("main_menu_connection_error"), icon: Icons.warning, visible: DetailStore.connection-error, enabled: true },
+                { id: "notifications_enabled", title: T.t("detail_menu_notifications_enabled"), icon: Icons.notifications, visible: DetailStore.muted-mode == 0, enabled: true },
+                { id: "notifications_disabled_until", title: DetailStore.muted-text, icon: Icons.notifications-off-time, visible: DetailStore.muted-mode == 2, enabled: true },
+                { id: "notifications_disabled_forever", title: T.t("detail_menu_notifications_disabled_forever"), icon: Icons.notifications-off, visible: DetailStore.muted-mode == 1, enabled: true },
+            ];
+            overflow: DetailStore.search-active ? [] : DetailStore.overflow;
+            navigate => {
+                if DetailStore.search-active {
+                    DetailStore.search-active = false;
+                    DetailStore.search-text = "";
+                    DetailStore.search-changed("");
+                } else {
+                    DetailStore.back();
+                }
+            }
+            action(id) => {
+                if id == "search" {
+                    DetailStore.search-active = true;
+                    search-input.focus();
+                } else {
+                    DetailStore.menu(id);
+                }
+            }
+            Rectangle {
+                visible: DetailStore.search-active;
+                horizontal-stretch: DetailStore.search-active ? 100 : 0;
+                width: DetailStore.search-active ? self.preferred-width : 0px;
+                search-input := TextInput {
+                    text <=> DetailStore.search-text;
+                    color: Theme.on-toolbar;
+                    font-size: 18px;
+                    single-line: true;
+                    vertical-alignment: center;
+                    selection-background-color: Theme.on-toolbar.with-alpha(0.3);
+                    edited => { DetailStore.search-changed(self.text); }
+                    key-pressed(e) => {
+                        if e.text == Key.Escape {
+                            DetailStore.search-active = false;
+                            DetailStore.search-text = "";
+                            DetailStore.search-changed("");
+                            return accept;
+                        }
+                        reject
+                    }
+                }
+                if DetailStore.search-text == "": Text {
+                    x: 0;
+                    text: T.t("detail_menu_search_hint");
+                    color: Theme.on-toolbar.with-alpha(0.5);
+                    font-size: 18px;
+                    vertical-alignment: center;
+                }
+            }
+            if DetailStore.search-active && DetailStore.search-text != "": IconButton {
+                icon: Icons.close;
+                tint: Theme.on-toolbar;
+                y: (parent.height - self.height) / 2;
+                clicked => {
+                    DetailStore.search-text = "";
+                    DetailStore.search-changed("");
+                    search-input.focus();
+                }
+            }
+        }
+        if root.selecting: Toolbar {
+            title: DetailStore.selection-count;
+            close: true;
+            bg: Theme.primary;
+            fg: Theme.on-primary;
+            actions: [
+                { id: "copy", title: T.t("common_button_copy"), icon: Icons.copy, visible: true, enabled: true },
+                { id: "delete", title: T.t("detail_action_mode_menu_delete"), icon: Icons.delete, visible: true, enabled: true },
+            ];
+            navigate => { DetailStore.clear-selection(); }
+            action(id) => {
+                if id == "copy" { DetailStore.copy-selected(); } else { DetailStore.delete-selected(); }
+            }
+        }
+        if DetailStore.refreshing: Rectangle {
+            height: 48px;
+            Rectangle {
+                width: 36px;
+                height: 36px;
+                border-radius: 18px;
+                background: Theme.dialog;
+                drop-shadow-blur: 4px;
+                drop-shadow-color: #00000040;
+                Spinner { size: 22px; }
+            }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            if !DetailStore.empty: ListView {
+                for n in DetailStore.items: NotificationCard {
+                    item: n;
+                    clicked => {
+                        if root.selecting { DetailStore.item-begin-select(n.id); } else { DetailStore.item-clicked(n.id); }
+                    }
+                    long-pressed => { DetailStore.item-begin-select(n.id); }
+                    menu(id) => { DetailStore.item-menu(n.id, id); }
+                    action(id) => { DetailStore.item-action(n.id, id); }
+                    image-clicked => { DetailStore.image-clicked(n.id); }
+                    swiped => { DetailStore.delete-item(n.id); }
+                }
+            }
+            if DetailStore.empty: VerticalLayout {
+                alignment: center;
+                padding-left: 50px;
+                padding-right: 50px;
+                Image {
+                    source: Icons.sms-large;
+                    height: 48px;
+                    image-fit: contain;
+                }
+                Text {
+                    text: DetailStore.search-active && DetailStore.search-text != "" ? T.t("detail_no_search_results") : T.t("detail_no_notifications_text");
+                    font-size: Theme.text-medium;
+                    color: Theme.text-secondary;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+                if !(DetailStore.search-active && DetailStore.search-text != ""): VerticalLayout {
+                    spacing: 7px;
+                    padding-top: 20px;
+                    Text {
+                        text: T.t("detail_how_to_intro");
+                        font-size: Theme.text-small;
+                        color: Theme.text-secondary;
+                        wrap: word-wrap;
+                    }
+                    StyledText {
+                        text: DetailStore.how-to-example;
+                        default-font-size: Theme.text-small;
+                        default-color: Theme.text-secondary;
+                        selectable: true;
+                    }
+                    StyledText {
+                        text: T.s("detail_how_to_link");
+                        default-font-size: Theme.text-small;
+                        default-color: Theme.text-secondary;
+                        link-color: Theme.link;
+                        link-clicked(l) => { AppState.link-clicked(l); }
+                    }
+                }
+            }
+        }
+        if DetailStore.message-bar-enabled && !DetailStore.unifiedpush: Rectangle {
+            height: bar.preferred-height;
+            background: Theme.detail-background;
+            bar := HorizontalLayout {
+                padding-left: 8px;
+                padding-right: 8px;
+                padding-top: 6px;
+                padding-bottom: 6px;
+                spacing: 6px;
+                Rectangle {
+                    horizontal-stretch: 1;
+                    border-radius: 16px;
+                    background: Theme.background;
+                    min-height: max(48px, input.preferred-height + 24px);
+                    HorizontalLayout {
+                        padding-left: 4px;
+                        IconButton {
+                            width: 40px;
+                            height: 40px;
+                            y: (parent.height - self.height) / 2;
+                            icon: Icons.expand-less;
+                            tint: Theme.outline;
+                            tooltip: T.t("message_bar_expand_button_description");
+                            clicked => { DetailStore.expand(DetailStore.message-bar-text); }
+                        }
+                        HorizontalLayout {
+                            horizontal-stretch: 1;
+                            padding-left: 4px;
+                            padding-right: 16px;
+                            Rectangle {
+                            input := TextInput {
+                                width: 100%;
+                                height: 100%;
+                                text <=> DetailStore.message-bar-text;
+                                color: Theme.on-surface;
+                                font-size: 16px;
+                                wrap: word-wrap;
+                                single-line: false;
+                                vertical-alignment: center;
+                                enabled: !DetailStore.publishing;
+                                selection-background-color: Theme.primary.with-alpha(0.35);
+                                key-pressed(e) => {
+                                    if e.text == Key.Return && !e.modifiers.shift {
+                                        DetailStore.publish(self.text);
+                                        return accept;
+                                    }
+                                    reject
+                                }
+                            }
+                            if DetailStore.message-bar-text == "": Text {
+                                x: 0px;
+                                height: 100%;
+                                text: T.t("message_bar_hint");
+                                color: Theme.outline;
+                                font-size: 16px;
+                                vertical-alignment: center;
+                            }
+                            }
+                        }
+                    }
+                }
+                Fab {
+                    size: 48px;
+                    y: (parent.height - self.height) / 2;
+                    icon: Icons.send;
+                    tooltip: T.t("message_bar_publish_button_description");
+                    enabled: !DetailStore.publishing;
+                    clicked => { DetailStore.publish(DetailStore.message-bar-text); }
+                }
+            }
+        }
+    }
+    if (!DetailStore.message-bar-enabled || DetailStore.unifiedpush) && !root.selecting && !DetailStore.unifiedpush: Fab {
+        x: parent.width - self.width - 24px;
+        y: parent.height - self.height - 24px;
+        icon: Icons.create;
+        tooltip: T.t("detail_fab_publish_description");
+        clicked => { DetailStore.expand(""); }
+    }
+}
