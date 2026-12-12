@@ -85,6 +85,26 @@ pub struct Ui {
     language_version: RefCell<i32>,
 }
 
+/// Characters missing from Roboto fall back to the system UI / sans-serif fonts, where text fonts like DejaVu Sans
+/// cover many emojis (☀ ⚠ ⚙ ✔ ❄ …) as black outline symbols. Like Android, put the color emoji font first in that
+/// fallback chain so these look the same as in the Android app.
+fn prefer_color_emoji_font() {
+    use slint::fontique_012::fontique::GenericFamily;
+    let mut collection = slint::fontique_012::shared_collection();
+    let emoji: Vec<_> = collection.generic_families(GenericFamily::Emoji).collect();
+    if emoji.is_empty() {
+        log::debug!("No emoji font found");
+        return;
+    }
+    for generic in [GenericFamily::SystemUi, GenericFamily::SansSerif] {
+        let rest: Vec<_> = collection
+            .generic_families(generic)
+            .filter(|f| !emoji.contains(f))
+            .collect();
+        collection.set_generic_families(generic, emoji.iter().copied().chain(rest));
+    }
+}
+
 impl Ui {
     pub fn new(app: Arc<App>) -> Result<Rc<Self>, slint::PlatformError> {
         let window = MainWindow::new()?;
@@ -94,6 +114,7 @@ impl Ui {
         if let Err(e) = slint::set_xdg_app_id(crate::util::APP_ID) {
             log::warn!("Cannot set app id: {e}");
         }
+        prefer_color_emoji_font();
         let ui = Rc::new(Self {
             app,
             window,
