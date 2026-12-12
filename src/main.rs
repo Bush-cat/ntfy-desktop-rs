@@ -105,9 +105,9 @@ fn parse_args() -> Args {
 }
 
 #[zbus::proxy(
-    interface = "io.heckel.ntfy.App",
-    default_service = "io.heckel.ntfy",
-    default_path = "/io/heckel/ntfy"
+    interface = "ntfy.desktop.rs.App",
+    default_service = "ntfy.desktop.rs",
+    default_path = "/ntfy/desktop/rs"
 )]
 trait RunningApp {
     fn show(&self) -> zbus::Result<()>;

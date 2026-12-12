@@ -41,7 +41,7 @@ Only one instance runs at a time. Starting it again brings the running window to
 Keyboard shortcuts: `Ctrl+N` subscribe, `Ctrl+R` refresh, `Ctrl+F` search, `Ctrl+,` settings, `Esc` back, `Ctrl+Q` quit.
 
 ### D-Bus
-The app owns `io.heckel.ntfy` on the session bus, with the object `/io/heckel/ntfy` and the interface `io.heckel.ntfy.App`:
+The app owns `ntfy.desktop.rs` on the session bus, with the object `/ntfy/desktop/rs` and the interface `ntfy.desktop.rs.App`:
 
 - signal `MessageReceived(a{sv})`: sent for every received message if "Broadcast messages" is enabled in the settings.
   The keys are the same as in the Android app's `io.heckel.ntfy.MESSAGE_RECEIVED` broadcast.
@@ -49,7 +49,7 @@ The app owns `io.heckel.ntfy` on the session bus, with the object `/io/heckel/nt
 - method `SendMessage(a{sv})`: publishes a message (keys `base_url`, `topic`, `message`, `title`, `tags`, `priority`, `delay`)
 
 ```sh
-busctl --user call io.heckel.ntfy /io/heckel/ntfy io.heckel.ntfy.App SendMessage 'a{sv}' 2 topic s mytopic message s "Hi there"
+busctl --user call ntfy.desktop.rs /ntfy/desktop/rs ntfy.desktop.rs.App SendMessage 'a{sv}' 2 topic s mytopic message s "Hi there"
 ```
 
 ## Data

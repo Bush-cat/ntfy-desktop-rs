@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.heckel.ntfy</id>
+  <id>ntfy-desktop-rs</id>
   <name>ntfy</name>
   <summary>Subscribe to ntfy topics and receive push notifications</summary>
   <metadata_license>CC0-1.0</metadata_license>
@@ -13,10 +13,10 @@
       publishing, users, custom headers, certificates, backup and restore, and a UnifiedPush distributor.
     </p>
   </description>
-  <developer id="top.bcat">
+  <developer>
     <name>Bush-cat</name>
   </developer>
-  <launchable type="desktop-id">io.heckel.ntfy.desktop</launchable>
+  <launchable type="desktop-id">ntfy-desktop-rs.desktop</launchable>
   <url type="homepage">https://git.bcat.top/Bush-cat/ntfy-desktop-rs</url>
   <provides>
     <binary>ntfy-desktop-rs</binary>

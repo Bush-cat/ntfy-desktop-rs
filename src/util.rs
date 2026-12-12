@@ -11,7 +11,7 @@ use std::sync::LazyLock;
 
 pub const APP_BASE_URL: &str = "https://ntfy.sh";
 pub const APP_NAME: &str = "ntfy";
-pub const APP_ID: &str = "io.heckel.ntfy";
+pub const APP_ID: &str = "ntfy-desktop-rs";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const DOCS_URL: &str = "https://ntfy.sh/docs";
 pub const REPORT_BUG_URL: &str = "https://github.com/binwiederhier/ntfy/issues";

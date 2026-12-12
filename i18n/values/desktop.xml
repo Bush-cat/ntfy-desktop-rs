@@ -23,7 +23,7 @@
     <string name="settings_desktop_start_minimized_summary_disabled">The window is shown on startup</string>
     <string name="settings_desktop_notification_settings_title">System notification settings</string>
     <string name="settings_desktop_notification_settings_summary">Sounds, Do Not Disturb, and how popups are shown (desktop settings)</string>
-    <string name="settings_advanced_broadcast_summary_enabled_linux">Other programs can receive notifications via D-Bus signals (io.heckel.ntfy)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Other programs can receive notifications via D-Bus signals (ntfy.desktop.rs)</string>
     <string name="settings_advanced_broadcast_summary_disabled_linux">No D-Bus signals are sent for incoming notifications</string>
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apps can use ntfy as UnifiedPush distributor via D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apps cannot use ntfy as UnifiedPush distributor</string>

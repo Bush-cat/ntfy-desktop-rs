@@ -1,7 +1,7 @@
 //! Linux equivalent of Android broadcast intents (`msg/BroadcastService.kt`).
 //!
-//! The app owns the session bus name `io.heckel.ntfy` and exports `/io/heckel/ntfy` with the
-//! interface `io.heckel.ntfy.App`:
+//! The app owns the session bus name `ntfy.desktop.rs` and exports `/ntfy/desktop/rs` with the
+//! interface `ntfy.desktop.rs.App`:
 //!
 //! - signal `MessageReceived(a{sv} message)`: emitted for every received message (if enabled in settings),
 //!   with the same fields as the Android `io.heckel.ntfy.MESSAGE_RECEIVED` intent extras.
@@ -17,8 +17,8 @@ use std::sync::{Arc, Weak};
 use zbus::object_server::SignalEmitter;
 use zbus::zvariant::{OwnedValue, Value};
 
-pub const BUS_NAME: &str = "io.heckel.ntfy";
-pub const OBJECT_PATH: &str = "/io/heckel/ntfy";
+pub const BUS_NAME: &str = "ntfy.desktop.rs";
+pub const OBJECT_PATH: &str = "/ntfy/desktop/rs";
 
 pub struct AppInterface {
     pub app: Weak<App>,
@@ -41,7 +41,7 @@ fn get_string(params: &HashMap<String, OwnedValue>, key: &str) -> Option<String>
     None
 }
 
-#[zbus::interface(name = "io.heckel.ntfy.App")]
+#[zbus::interface(name = "ntfy.desktop.rs.App")]
 impl AppInterface {
     /// Publishes a message. Keys: base_url (default https://ntfy.sh), topic, message, title, tags, priority, delay.
     async fn send_message(&self, params: HashMap<String, OwnedValue>) -> zbus::fdo::Result<()> {

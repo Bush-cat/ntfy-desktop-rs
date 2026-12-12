@@ -108,7 +108,7 @@ fn prefer_color_emoji_font() {
 impl Ui {
     pub fn new(app: Arc<App>) -> Result<Rc<Self>, slint::PlatformError> {
         let window = MainWindow::new()?;
-        // The Wayland app_id / X11 WM_CLASS must match the desktop file (io.heckel.ntfy.desktop), otherwise the
+        // The Wayland app_id / X11 WM_CLASS must match the desktop file (ntfy-desktop-rs.desktop), otherwise the
         // compositor cannot find our icon and shows a generic one. Needs an existing Slint context and must
         // happen before the window is shown.
         if let Err(e) = slint::set_xdg_app_id(crate::util::APP_ID) {

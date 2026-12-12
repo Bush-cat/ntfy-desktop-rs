@@ -33,7 +33,7 @@ pub struct Paths {
 
 impl Paths {
     pub fn new() -> Self {
-        let dirs = directories::ProjectDirs::from("io", "heckel", "ntfy")
+        let dirs = directories::ProjectDirs::from("", "", "ntfy")
             .expect("cannot determine home directory");
         let p = Self {
             data_dir: dirs.data_dir().to_path_buf(),

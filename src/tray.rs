@@ -1,15 +1,15 @@
 //! System tray icon via the StatusNotifierItem D-Bus spec (KDE Plasma, and GNOME with the AppIndicator extension).
 //!
 //! The icon is monochrome like other tray icons: it is published as the themed icon name
-//! `io.heckel.ntfy-symbolic` (an SVG using the `ColorScheme-Text` class, which Plasma recolors to match
+//! `ntfy-desktop-rs-symbolic` (an SVG using the `ColorScheme-Text` class, which Plasma recolors to match
 //! the panel), plus a pre-rendered pixmap in the panel's text color as fallback for hosts that do not
 //! look up icon names (or when the icon is not installed, e.g. when running from the build directory).
 
 use ksni::TrayMethods;
 use std::sync::Arc;
 
-pub const ICON_NAME: &str = "io.heckel.ntfy-symbolic";
-const SYMBOLIC_SVG: &str = include_str!("../packaging/icons/io.heckel.ntfy-symbolic.svg");
+pub const ICON_NAME: &str = "ntfy-desktop-rs-symbolic";
+const SYMBOLIC_SVG: &str = include_str!("../packaging/icons/ntfy-desktop-rs-symbolic.svg");
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TrayEvent {
@@ -156,7 +156,7 @@ fn render_symbolic(size: u32, rgb: [u8; 3]) -> Option<ksni::Icon> {
     })
 }
 
-/// Directory containing `hicolor/.../io.heckel.ntfy-symbolic.svg`, so the icon name also resolves when
+/// Directory containing `hicolor/.../ntfy-desktop-rs-symbolic.svg`, so the icon name also resolves when
 /// running uninstalled. Writes the embedded SVG into the cache directory.
 fn theme_path(cache_dir: &std::path::Path) -> String {
     let dir = cache_dir.join("icons-theme");
