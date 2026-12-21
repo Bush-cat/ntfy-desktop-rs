@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Opdater</string>
+    <string name="share_pick_file">Vedhæft fil …</string>
+    <string name="main_menu_quit">Afslut</string>
+    <string name="main_menu_report_desktop_bug_title">Anmeld fejl i desktop-appen</string>
+
+    <string name="tray_show">Vis ntfy</string>
+    <string name="tray_mute">Slå notifikationer fra</string>
+    <string name="tray_unmute">Genoptag notifikationer</string>
+    <string name="tray_tooltip_new">Nye notifikationer: %1$d</string>
+
+    <string name="settings_desktop_header">Skrivebord</string>
+    <string name="settings_desktop_close_to_tray_title">Kør videre i systembakken</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Når vinduet lukkes, kører ntfy videre i baggrunden, så notifikationer bliver ved med at komme</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Når vinduet lukkes, afsluttes ntfy; der modtages ingen notifikationer</string>
+    <string name="settings_desktop_autostart_title">Start ved login</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy starter automatisk (minimeret til systembakken), når du logger ind</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy starter ikke automatisk</string>
+    <string name="settings_desktop_start_minimized_title">Start minimeret</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Vinduet er skjult ved opstart; åbn det fra ikonet i systembakken</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Vinduet vises ved opstart</string>
+    <string name="settings_desktop_notification_settings_title">Systemets notifikationsindstillinger</string>
+    <string name="settings_desktop_notification_settings_summary">Lyde, Forstyr ikke og visning af pop op-vinduer (skrivebordsindstillinger)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Andre programmer kan modtage notifikationer via D-Bus-signaler (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Der sendes ingen D-Bus-signaler for indgående notifikationer</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apps kan bruge ntfy som UnifiedPush-distributør via D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apps kan ikke bruge ntfy som UnifiedPush-distributør</string>
+    <string name="settings_backup_restore_file_filter">ntfy-backup</string>
+
+    <string name="detail_settings_icon_choose_title">Vælg ikon</string>
+    <string name="file_dialog_images">Billeder</string>
+    <string name="file_dialog_all_files">Alle filer</string>
+    <string name="file_dialog_certificates">Certifikater</string>
+    <string name="file_dialog_pkcs12">PKCS#12-filer</string>
+
+    <string name="error_dbus_unavailable">Kan ikke oprette forbindelse til sessionsbussen. Skrivebordsnotifikationer, UnifiedPush og broadcasts er ikke tilgængelige.</string>
+</resources>

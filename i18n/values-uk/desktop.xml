@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Оновити</string>
+    <string name="share_pick_file">Додати файл …</string>
+    <string name="main_menu_quit">Вийти</string>
+    <string name="main_menu_report_desktop_bug_title">Повідомити про помилку настільної версії</string>
+
+    <string name="tray_show">Показати ntfy</string>
+    <string name="tray_mute">Вимкнути сповіщення</string>
+    <string name="tray_unmute">Відновити сповіщення</string>
+    <string name="tray_tooltip_new">Нових сповіщень: %1$d</string>
+
+    <string name="settings_desktop_header">Робочий стіл</string>
+    <string name="settings_desktop_close_to_tray_title">Працювати в системному треї</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Після закриття вікна ntfy працює у фоні, тож сповіщення й далі надходять</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Закриття вікна завершує роботу ntfy; сповіщення не надходитимуть</string>
+    <string name="settings_desktop_autostart_title">Запуск під час входу</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy запускається автоматично (згорнутим у трей) під час входу в систему</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy не запускається автоматично</string>
+    <string name="settings_desktop_start_minimized_title">Запускати згорнутим</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Вікно приховане під час запуску; відкрийте його через значок у треї</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Вікно показується під час запуску</string>
+    <string name="settings_desktop_notification_settings_title">Системні налаштування сповіщень</string>
+    <string name="settings_desktop_notification_settings_summary">Звуки, режим «Не турбувати» та показ спливаючих вікон (налаштування робочого столу)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Інші програми можуть отримувати сповіщення через сигнали D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Сигнали D-Bus для вхідних сповіщень не надсилаються</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Програми можуть використовувати ntfy як дистриб\'ютора UnifiedPush через D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Програми не можуть використовувати ntfy як дистриб\'ютора UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Резервна копія ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Вибрати значок</string>
+    <string name="file_dialog_images">Зображення</string>
+    <string name="file_dialog_all_files">Усі файли</string>
+    <string name="file_dialog_certificates">Сертифікати</string>
+    <string name="file_dialog_pkcs12">Файли PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Не вдається під\'єднатися до сеансової шини. Сповіщення робочого столу, UnifiedPush і трансляції недоступні.</string>
+</resources>

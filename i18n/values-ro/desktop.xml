@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Reîmprospătează</string>
+    <string name="share_pick_file">Atașează fișier …</string>
+    <string name="main_menu_quit">Ieși</string>
+    <string name="main_menu_report_desktop_bug_title">Raportează o problemă a aplicației desktop</string>
+
+    <string name="tray_show">Afișează ntfy</string>
+    <string name="tray_mute">Oprește notificările</string>
+    <string name="tray_unmute">Reia notificările</string>
+    <string name="tray_tooltip_new">Notificări noi: %1$d</string>
+
+    <string name="settings_desktop_header">Desktop</string>
+    <string name="settings_desktop_close_to_tray_title">Rulează în continuare în bara de sistem</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Închiderea ferestrei lasă ntfy să ruleze în fundal, astfel încât notificările continuă să sosească</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Închiderea ferestrei oprește ntfy; nu se vor primi notificări</string>
+    <string name="settings_desktop_autostart_title">Pornește la autentificare</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy pornește automat (minimizat în bara de sistem) când vă autentificați</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy nu pornește automat</string>
+    <string name="settings_desktop_start_minimized_title">Pornește minimizat</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Fereastra este ascunsă la pornire; deschideți-o din pictograma din bara de sistem</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Fereastra este afișată la pornire</string>
+    <string name="settings_desktop_notification_settings_title">Setări de notificare ale sistemului</string>
+    <string name="settings_desktop_notification_settings_summary">Sunete, Nu deranja și modul de afișare a ferestrelor pop-up (setări desktop)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Alte programe pot primi notificări prin semnale D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Nu se trimit semnale D-Bus pentru notificările primite</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplicațiile pot folosi ntfy ca distribuitor UnifiedPush prin D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplicațiile nu pot folosi ntfy ca distribuitor UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Backup ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Alege pictograma</string>
+    <string name="file_dialog_images">Imagini</string>
+    <string name="file_dialog_all_files">Toate fișierele</string>
+    <string name="file_dialog_certificates">Certificate</string>
+    <string name="file_dialog_pkcs12">Fișiere PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Nu se poate conecta la magistrala de sesiune. Notificările desktop, UnifiedPush și difuzările nu sunt disponibile.</string>
+</resources>

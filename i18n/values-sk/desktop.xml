@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Obnoviť</string>
+    <string name="share_pick_file">Pripojiť súbor …</string>
+    <string name="main_menu_quit">Ukončiť</string>
+    <string name="main_menu_report_desktop_bug_title">Nahlás chybu desktopovej aplikácie</string>
+
+    <string name="tray_show">Zobraziť ntfy</string>
+    <string name="tray_mute">Stlmiť oznámenia</string>
+    <string name="tray_unmute">Obnoviť oznámenia</string>
+    <string name="tray_tooltip_new">Nové oznámenia: %1$d</string>
+
+    <string name="settings_desktop_header">Pracovná plocha</string>
+    <string name="settings_desktop_close_to_tray_title">Bežať v systémovej lište</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Po zatvorení okna ntfy naďalej beží na pozadí, takže oznámenia stále prichádzajú</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Zatvorením okna sa ntfy ukončí; nebudú sa prijímať žiadne oznámenia</string>
+    <string name="settings_desktop_autostart_title">Spustiť po prihlásení</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy sa po prihlásení spustí automaticky (minimalizované do lišty)</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy sa nespúšťa automaticky</string>
+    <string name="settings_desktop_start_minimized_title">Spúšťať minimalizovane</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Okno je po spustení skryté; otvorte ho ikonou v lište</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Okno sa po spustení zobrazí</string>
+    <string name="settings_desktop_notification_settings_title">Systémové nastavenia oznámení</string>
+    <string name="settings_desktop_notification_settings_summary">Zvuky, režim Nerušiť a zobrazovanie vyskakovacích okien (nastavenia prostredia)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Ostatné programy môžu prijímať oznámenia cez signály D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Pre prichádzajúce oznámenia sa neposielajú žiadne signály D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikácie môžu používať ntfy ako distribútor UnifiedPush cez D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikácie nemôžu používať ntfy ako distribútor UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Záloha ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Vybrať ikonu</string>
+    <string name="file_dialog_images">Obrázky</string>
+    <string name="file_dialog_all_files">Všetky súbory</string>
+    <string name="file_dialog_certificates">Certifikáty</string>
+    <string name="file_dialog_pkcs12">Súbory PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Nedá sa pripojiť k zbernici relácie. Oznámenia na ploche, UnifiedPush a vysielanie nie sú k dispozícii.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Ανανέωση</string>
+    <string name="share_pick_file">Επισύναψη αρχείου …</string>
+    <string name="main_menu_quit">Έξοδος</string>
+    <string name="main_menu_report_desktop_bug_title">Αναφέρετε ένα σφάλμα της εφαρμογής υπολογιστή</string>
+
+    <string name="tray_show">Εμφάνιση του ntfy</string>
+    <string name="tray_mute">Σίγαση ειδοποιήσεων</string>
+    <string name="tray_unmute">Συνέχιση ειδοποιήσεων</string>
+    <string name="tray_tooltip_new">Νέες ειδοποιήσεις: %1$d</string>
+
+    <string name="settings_desktop_header">Επιφάνεια εργασίας</string>
+    <string name="settings_desktop_close_to_tray_title">Παραμονή στο πλαίσιο συστήματος</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Το κλείσιμο του παραθύρου αφήνει το ntfy να εκτελείται στο παρασκήνιο, ώστε να συνεχίζουν να φτάνουν ειδοποιήσεις</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Το κλείσιμο του παραθύρου τερματίζει το ntfy· δεν θα λαμβάνονται ειδοποιήσεις</string>
+    <string name="settings_desktop_autostart_title">Εκκίνηση κατά τη σύνδεση</string>
+    <string name="settings_desktop_autostart_summary_enabled">Το ntfy ξεκινά αυτόματα (ελαχιστοποιημένο στο πλαίσιο συστήματος) όταν συνδέεστε</string>
+    <string name="settings_desktop_autostart_summary_disabled">Το ntfy δεν ξεκινά αυτόματα</string>
+    <string name="settings_desktop_start_minimized_title">Ελαχιστοποιημένη εκκίνηση</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Το παράθυρο είναι κρυφό κατά την εκκίνηση· ανοίξτε το από το εικονίδιο στο πλαίσιο συστήματος</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Το παράθυρο εμφανίζεται κατά την εκκίνηση</string>
+    <string name="settings_desktop_notification_settings_title">Ρυθμίσεις ειδοποιήσεων συστήματος</string>
+    <string name="settings_desktop_notification_settings_summary">Ήχοι, «Μην ενοχλείτε» και εμφάνιση αναδυόμενων (ρυθμίσεις επιφάνειας εργασίας)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Άλλα προγράμματα μπορούν να λαμβάνουν ειδοποιήσεις μέσω σημάτων D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Δεν αποστέλλονται σήματα D-Bus για τις εισερχόμενες ειδοποιήσεις</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Οι εφαρμογές μπορούν να χρησιμοποιούν το ntfy ως διανομέα UnifiedPush μέσω D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Οι εφαρμογές δεν μπορούν να χρησιμοποιούν το ntfy ως διανομέα UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Αντίγραφο ασφαλείας ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Επιλογή εικονιδίου</string>
+    <string name="file_dialog_images">Εικόνες</string>
+    <string name="file_dialog_all_files">Όλα τα αρχεία</string>
+    <string name="file_dialog_certificates">Πιστοποιητικά</string>
+    <string name="file_dialog_pkcs12">Αρχεία PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Δεν είναι δυνατή η σύνδεση στον δίαυλο συνεδρίας. Οι ειδοποιήσεις επιφάνειας εργασίας, το UnifiedPush και οι εκπομπές δεν είναι διαθέσιμα.</string>
+</resources>

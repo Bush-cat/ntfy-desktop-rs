@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Päivitä</string>
+    <string name="share_pick_file">Liitä tiedosto …</string>
+    <string name="main_menu_quit">Lopeta</string>
+    <string name="main_menu_report_desktop_bug_title">Raportoi työpöytäsovelluksen bugista</string>
+
+    <string name="tray_show">Näytä ntfy</string>
+    <string name="tray_mute">Hiljennä ilmoitukset</string>
+    <string name="tray_unmute">Jatka ilmoituksia</string>
+    <string name="tray_tooltip_new">Uusia ilmoituksia: %1$d</string>
+
+    <string name="settings_desktop_header">Työpöytä</string>
+    <string name="settings_desktop_close_to_tray_title">Pidä käynnissä ilmaisinalueella</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Ikkunan sulkeminen jättää ntfy:n käyntiin taustalle, joten ilmoitukset saapuvat edelleen</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Ikkunan sulkeminen lopettaa ntfy:n; ilmoituksia ei vastaanoteta</string>
+    <string name="settings_desktop_autostart_title">Käynnistä kirjautuessa</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy käynnistyy automaattisesti (pienennettynä ilmaisinalueelle), kun kirjaudut sisään</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy ei käynnisty automaattisesti</string>
+    <string name="settings_desktop_start_minimized_title">Käynnistä pienennettynä</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Ikkuna on piilotettu käynnistettäessä; avaa se ilmaisinalueen kuvakkeesta</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Ikkuna näytetään käynnistettäessä</string>
+    <string name="settings_desktop_notification_settings_title">Järjestelmän ilmoitusasetukset</string>
+    <string name="settings_desktop_notification_settings_summary">Äänet, Älä häiritse ja ponnahdusikkunoiden näyttäminen (työpöydän asetukset)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Muut ohjelmat voivat vastaanottaa ilmoituksia D-Bus-signaaleina (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Saapuvista ilmoituksista ei lähetetä D-Bus-signaaleja</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Sovellukset voivat käyttää ntfy:tä UnifiedPush-jakelijana D-Busin kautta</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Sovellukset eivät voi käyttää ntfy:tä UnifiedPush-jakelijana</string>
+    <string name="settings_backup_restore_file_filter">ntfy-varmuuskopio</string>
+
+    <string name="detail_settings_icon_choose_title">Valitse kuvake</string>
+    <string name="file_dialog_images">Kuvat</string>
+    <string name="file_dialog_all_files">Kaikki tiedostot</string>
+    <string name="file_dialog_certificates">Varmenteet</string>
+    <string name="file_dialog_pkcs12">PKCS#12-tiedostot</string>
+
+    <string name="error_dbus_unavailable">Istuntoväylään ei saada yhteyttä. Työpöytäilmoitukset, UnifiedPush ja lähetykset eivät ole käytettävissä.</string>
+</resources>

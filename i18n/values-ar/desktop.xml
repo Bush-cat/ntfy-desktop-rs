@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">تحديث</string>
+    <string name="share_pick_file">إرفاق ملف …</string>
+    <string name="main_menu_quit">خروج</string>
+    <string name="main_menu_report_desktop_bug_title">التبليغ عن خطأ في تطبيق سطح المكتب</string>
+
+    <string name="tray_show">إظهار ntfy</string>
+    <string name="tray_mute">كتم الإشعارات</string>
+    <string name="tray_unmute">استئناف الإشعارات</string>
+    <string name="tray_tooltip_new">إشعارات جديدة: %1$d</string>
+
+    <string name="settings_desktop_header">سطح المكتب</string>
+    <string name="settings_desktop_close_to_tray_title">الاستمرار في العمل في علبة النظام</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">إغلاق النافذة يُبقي ntfy قيد التشغيل في الخلفية، فتستمر الإشعارات في الوصول</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">إغلاق النافذة يُنهي ntfy؛ لن تصل أي إشعارات</string>
+    <string name="settings_desktop_autostart_title">التشغيل عند تسجيل الدخول</string>
+    <string name="settings_desktop_autostart_summary_enabled">يبدأ ntfy تلقائيًا (مصغّرًا في العلبة) عند تسجيل الدخول</string>
+    <string name="settings_desktop_autostart_summary_disabled">لا يبدأ ntfy تلقائيًا</string>
+    <string name="settings_desktop_start_minimized_title">التشغيل مصغّرًا</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">تُخفى النافذة عند بدء التشغيل؛ افتحها من أيقونة العلبة</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">تظهر النافذة عند بدء التشغيل</string>
+    <string name="settings_desktop_notification_settings_title">إعدادات إشعارات النظام</string>
+    <string name="settings_desktop_notification_settings_summary">الأصوات و«عدم الإزعاج» وطريقة عرض النوافذ المنبثقة (إعدادات سطح المكتب)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">يمكن للبرامج الأخرى استلام الإشعارات عبر إشارات D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">لا تُرسَل إشارات D-Bus عند وصول الإشعارات</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">يمكن للتطبيقات استخدام ntfy كموزّع UnifiedPush عبر D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">لا يمكن للتطبيقات استخدام ntfy كموزّع UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">نسخة احتياطية من ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">اختيار أيقونة</string>
+    <string name="file_dialog_images">الصور</string>
+    <string name="file_dialog_all_files">كل الملفات</string>
+    <string name="file_dialog_certificates">الشهادات</string>
+    <string name="file_dialog_pkcs12">ملفات PKCS#12</string>
+
+    <string name="error_dbus_unavailable">تعذّر الاتصال بناقل الجلسة. إشعارات سطح المكتب وUnifiedPush والبث غير متاحة.</string>
+</resources>

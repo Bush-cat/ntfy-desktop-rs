@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">רענון</string>
+    <string name="share_pick_file">צירוף קובץ …</string>
+    <string name="main_menu_quit">יציאה</string>
+    <string name="main_menu_report_desktop_bug_title">דיווח על תקלה ביישומון שולחן העבודה</string>
+
+    <string name="tray_show">הצגת ntfy</string>
+    <string name="tray_mute">השתקת התראות</string>
+    <string name="tray_unmute">חידוש התראות</string>
+    <string name="tray_tooltip_new">התראות חדשות: %1$d</string>
+
+    <string name="settings_desktop_header">שולחן עבודה</string>
+    <string name="settings_desktop_close_to_tray_title">המשך פעולה במגש המערכת</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">סגירת החלון משאירה את ntfy פועל ברקע, כך שהתראות ממשיכות להגיע</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">סגירת החלון סוגרת את ntfy; לא יתקבלו התראות</string>
+    <string name="settings_desktop_autostart_title">הפעלה עם הכניסה למערכת</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy מופעל אוטומטית (ממוזער למגש) עם הכניסה למערכת</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy לא מופעל אוטומטית</string>
+    <string name="settings_desktop_start_minimized_title">הפעלה ממוזערת</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">החלון מוסתר בהפעלה; אפשר לפתוח אותו מסמל המגש</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">החלון מוצג בהפעלה</string>
+    <string name="settings_desktop_notification_settings_title">הגדרות התראות של המערכת</string>
+    <string name="settings_desktop_notification_settings_summary">צלילים, ״נא לא להפריע״ ואופן הצגת החלונות הקופצים (הגדרות שולחן העבודה)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">תוכניות אחרות יכולות לקבל התראות דרך אותות D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">לא נשלחים אותות D-Bus עבור התראות נכנסות</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">יישומונים יכולים להשתמש ב־ntfy כמפיץ UnifiedPush דרך D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">יישומונים לא יכולים להשתמש ב־ntfy כמפיץ UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">גיבוי ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">בחירת סמל</string>
+    <string name="file_dialog_images">תמונות</string>
+    <string name="file_dialog_all_files">כל הקבצים</string>
+    <string name="file_dialog_certificates">אישורים</string>
+    <string name="file_dialog_pkcs12">קובצי PKCS#12</string>
+
+    <string name="error_dbus_unavailable">לא ניתן להתחבר לאפיק ההפעלה (session bus). התראות שולחן עבודה, UnifiedPush ושידורים אינם זמינים.</string>
+</resources>

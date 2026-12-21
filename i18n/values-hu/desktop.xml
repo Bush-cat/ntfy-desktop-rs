@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Frissítés</string>
+    <string name="share_pick_file">Fájl csatolása …</string>
+    <string name="main_menu_quit">Kilépés</string>
+    <string name="main_menu_report_desktop_bug_title">Asztali alkalmazás hibájának jelentése</string>
+
+    <string name="tray_show">Az ntfy megjelenítése</string>
+    <string name="tray_mute">Értesítések némítása</string>
+    <string name="tray_unmute">Értesítések folytatása</string>
+    <string name="tray_tooltip_new">Új értesítések: %1$d</string>
+
+    <string name="settings_desktop_header">Asztal</string>
+    <string name="settings_desktop_close_to_tray_title">Futás a rendszertálcán</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Az ablak bezárása után az ntfy a háttérben fut tovább, így az értesítések továbbra is megérkeznek</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Az ablak bezárásakor az ntfy kilép; nem érkeznek értesítések</string>
+    <string name="settings_desktop_autostart_title">Indítás bejelentkezéskor</string>
+    <string name="settings_desktop_autostart_summary_enabled">Az ntfy bejelentkezéskor automatikusan elindul (a tálcára kicsinyítve)</string>
+    <string name="settings_desktop_autostart_summary_disabled">Az ntfy nem indul el automatikusan</string>
+    <string name="settings_desktop_start_minimized_title">Indítás kicsinyítve</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Az ablak indításkor rejtve marad; a tálcaikonról nyitható meg</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Az ablak indításkor megjelenik</string>
+    <string name="settings_desktop_notification_settings_title">Rendszerértesítési beállítások</string>
+    <string name="settings_desktop_notification_settings_summary">Hangok, Ne zavarjanak és a felugró ablakok megjelenítése (asztali beállítások)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Más programok D-Bus jeleken keresztül fogadhatják az értesítéseket (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Beérkező értesítésekkor nem küld D-Bus jeleket</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Az alkalmazások D-Buson keresztül használhatják az ntfy-t UnifiedPush-terjesztőként</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Az alkalmazások nem használhatják az ntfy-t UnifiedPush-terjesztőként</string>
+    <string name="settings_backup_restore_file_filter">ntfy biztonsági mentés</string>
+
+    <string name="detail_settings_icon_choose_title">Ikon kiválasztása</string>
+    <string name="file_dialog_images">Képek</string>
+    <string name="file_dialog_all_files">Minden fájl</string>
+    <string name="file_dialog_certificates">Tanúsítványok</string>
+    <string name="file_dialog_pkcs12">PKCS#12-fájlok</string>
+
+    <string name="error_dbus_unavailable">Nem sikerült csatlakozni a munkamenetbuszhoz. Az asztali értesítések, az UnifiedPush és a sugárzások nem érhetők el.</string>
+</resources>

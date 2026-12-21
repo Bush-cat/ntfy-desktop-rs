@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Atsvaidzināt</string>
+    <string name="share_pick_file">Pievienot failu …</string>
+    <string name="main_menu_quit">Iziet</string>
+    <string name="main_menu_report_desktop_bug_title">Ziņot par darbvirsmas lietotnes kļūdu</string>
+
+    <string name="tray_show">Rādīt ntfy</string>
+    <string name="tray_mute">Apklusināt paziņojumus</string>
+    <string name="tray_unmute">Atsākt paziņojumus</string>
+    <string name="tray_tooltip_new">Jauni paziņojumi: %1$d</string>
+
+    <string name="settings_desktop_header">Darbvirsma</string>
+    <string name="settings_desktop_close_to_tray_title">Darboties sistēmas teknē</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Aizverot logu, ntfy turpina darboties fonā, tāpēc paziņojumi turpina pienākt</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Aizverot logu, ntfy tiek aizvērts; paziņojumi netiks saņemti</string>
+    <string name="settings_desktop_autostart_title">Palaist pēc pieteikšanās</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy palaižas automātiski (minimizēts teknē), kad piesakāties</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy nepalaižas automātiski</string>
+    <string name="settings_desktop_start_minimized_title">Palaist minimizētu</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Palaižot logs ir paslēpts; atveriet to no teknes ikonas</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Palaižot logs tiek parādīts</string>
+    <string name="settings_desktop_notification_settings_title">Sistēmas paziņojumu iestatījumi</string>
+    <string name="settings_desktop_notification_settings_summary">Skaņas, „Netraucēt” un uznirstošo logu rādīšana (darbvirsmas iestatījumi)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Citas programmas var saņemt paziņojumus ar D-Bus signāliem (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Par ienākošajiem paziņojumiem D-Bus signāli netiek sūtīti</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Lietotnes var izmantot ntfy kā UnifiedPush izplatītāju, izmantojot D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Lietotnes nevar izmantot ntfy kā UnifiedPush izplatītāju</string>
+    <string name="settings_backup_restore_file_filter">ntfy rezerves kopija</string>
+
+    <string name="detail_settings_icon_choose_title">Izvēlēties ikonu</string>
+    <string name="file_dialog_images">Attēli</string>
+    <string name="file_dialog_all_files">Visi faili</string>
+    <string name="file_dialog_certificates">Sertifikāti</string>
+    <string name="file_dialog_pkcs12">PKCS#12 faili</string>
+
+    <string name="error_dbus_unavailable">Nevar izveidot savienojumu ar sesijas kopni. Darbvirsmas paziņojumi, UnifiedPush un apraides nav pieejamas.</string>
+</resources>

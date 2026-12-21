@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">بازخوانی</string>
+    <string name="share_pick_file">پیوست فایل …</string>
+    <string name="main_menu_quit">خروج</string>
+    <string name="main_menu_report_desktop_bug_title">گزارش نقص فنی برنامه دسکتاپ</string>
+
+    <string name="tray_show">نمایش ntfy</string>
+    <string name="tray_mute">بی‌صدا کردن اطلاعیه‌ها</string>
+    <string name="tray_unmute">ازسرگیری اطلاعیه‌ها</string>
+    <string name="tray_tooltip_new">%1$d اطلاعیه جدید</string>
+
+    <string name="settings_desktop_header">دسکتاپ</string>
+    <string name="settings_desktop_close_to_tray_title">اجرا در سینی سیستم</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">با بستن پنجره، ntfy در پس‌زمینه اجرا می‌ماند و اطلاعیه‌ها همچنان دریافت می‌شوند</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">با بستن پنجره، ntfy بسته می‌شود؛ هیچ اطلاعیه‌ای دریافت نخواهد شد</string>
+    <string name="settings_desktop_autostart_title">اجرا هنگام ورود به سیستم</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy هنگام ورود به سیستم به‌طور خودکار (کوچک‌شده در سینی) اجرا می‌شود</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy به‌طور خودکار اجرا نمی‌شود</string>
+    <string name="settings_desktop_start_minimized_title">اجرا به‌صورت کوچک‌شده</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">پنجره هنگام اجرا پنهان است؛ آن را از نماد سینی باز کنید</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">پنجره هنگام اجرا نمایش داده می‌شود</string>
+    <string name="settings_desktop_notification_settings_title">تنظیمات اطلاعیه‌های سیستم</string>
+    <string name="settings_desktop_notification_settings_summary">صداها، مزاحم نشوید و نحوه نمایش پنجره‌های بازشو (تنظیمات دسکتاپ)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">برنامه‌های دیگر می‌توانند اطلاعیه‌ها را از طریق سیگنال‌های D-Bus دریافت کنند (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">برای اطلاعیه‌های دریافتی هیچ سیگنال D-Bus ارسال نمی‌شود</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">برنامه‌ها می‌توانند از طریق D-Bus از ntfy به‌عنوان توزیع‌کننده UnifiedPush استفاده کنند</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">برنامه‌ها نمی‌توانند از ntfy به‌عنوان توزیع‌کننده UnifiedPush استفاده کنند</string>
+    <string name="settings_backup_restore_file_filter">پشتیبان ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">انتخاب نماد</string>
+    <string name="file_dialog_images">تصاویر</string>
+    <string name="file_dialog_all_files">همه فایل‌ها</string>
+    <string name="file_dialog_certificates">گواهی‌ها</string>
+    <string name="file_dialog_pkcs12">فایل‌های PKCS#12</string>
+
+    <string name="error_dbus_unavailable">اتصال به گذرگاه نشست (session bus) ممکن نیست. اطلاعیه‌های دسکتاپ، UnifiedPush و پخش همگانی در دسترس نیستند.</string>
+</resources>

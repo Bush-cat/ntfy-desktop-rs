@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Actualizar</string>
+    <string name="share_pick_file">Anexar ficheiro …</string>
+    <string name="main_menu_quit">Saír</string>
+    <string name="main_menu_report_desktop_bug_title">Informar dun fallo da app de escritorio</string>
+
+    <string name="tray_show">Mostrar ntfy</string>
+    <string name="tray_mute">Acalar notificacións</string>
+    <string name="tray_unmute">Retomar notificacións</string>
+    <string name="tray_tooltip_new">%1$d notificación(s) nova(s)</string>
+
+    <string name="settings_desktop_header">Escritorio</string>
+    <string name="settings_desktop_close_to_tray_title">Manter en execución na bandexa do sistema</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Ao pechar a xanela, ntfy segue en execución en segundo plano e as notificacións seguen chegando</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Ao pechar a xanela péchase ntfy; non se recibirán notificacións</string>
+    <string name="settings_desktop_autostart_title">Iniciar ao acceder á sesión</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy iníciase automaticamente (minimizado na bandexa) ao acceder á sesión</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy non se inicia automaticamente</string>
+    <string name="settings_desktop_start_minimized_title">Iniciar minimizado</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">A xanela agóchase ao iniciar; ábrea desde a icona da bandexa</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">A xanela móstrase ao iniciar</string>
+    <string name="settings_desktop_notification_settings_title">Axustes de notificacións do sistema</string>
+    <string name="settings_desktop_notification_settings_summary">Sons, Non molestar e como se mostran as xanelas emerxentes (axustes do escritorio)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Outros programas poden recibir notificacións mediante sinais D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Non se envían sinais D-Bus para as notificacións entrantes</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">As app poden usar ntfy como distribuidora UnifiedPush mediante D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">As app non poden usar ntfy como distribuidora UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Copia de ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Escoller icona</string>
+    <string name="file_dialog_images">Imaxes</string>
+    <string name="file_dialog_all_files">Todos os ficheiros</string>
+    <string name="file_dialog_certificates">Certificados</string>
+    <string name="file_dialog_pkcs12">Ficheiros PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Non se pode conectar ao bus da sesión. As notificacións de escritorio, UnifiedPush e as difusións non están dispoñibles.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Ѡбнови́ти</string>
+    <string name="share_pick_file">Приложи́ти фа́йлъ …</string>
+    <string name="main_menu_quit">Изы́ти</string>
+    <string name="main_menu_report_desktop_bug_title">Сообщи́ти ѡ погрѣ́шности насто́льнагѡ прило́женїѧ</string>
+
+    <string name="tray_show">Показа́ти ntfy</string>
+    <string name="tray_mute">Заглѹши́ти ѹвѣдомле́нїѧ</string>
+    <string name="tray_unmute">Возобнови́ти ѹвѣдомле́нїѧ</string>
+    <string name="tray_tooltip_new">Но́выхъ ѹвѣдомле́нїй: %1$d</string>
+
+    <string name="settings_desktop_header">Рабо́чїй сто́лъ</string>
+    <string name="settings_desktop_close_to_tray_title">Пребыва́ти въ систе́мномъ тре́е</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">По затворе́нїи ѻкна̀ ntfy дѣ́йствуетъ въ фо́нѣ, и ѹвѣдомле́нїѧ прихо́дѧтъ</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Затворе́нїе ѻкна̀ прекраща́етъ ntfy; ѹвѣдомле́нїѧ не прїи́мѹтсѧ</string>
+    <string name="settings_desktop_autostart_title">Запѹска́ти при вхо́дѣ</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy запѹска́етсѧ са́мъ (сокры́тъ въ тре́е) при вхо́дѣ въ систе́мѹ</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy не запѹска́етсѧ са́мъ</string>
+    <string name="settings_desktop_start_minimized_title">Запѹска́ти сокры́тымъ</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Ѻкно̀ сокры́то при запѹ́скѣ; ѿверзи́ его̀ чрезъ зна́чокъ въ тре́е</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Ѻкно̀ явлѧ́етсѧ при запѹ́скѣ</string>
+    <string name="settings_desktop_notification_settings_title">Систе́мныѧ настро́йки ѹвѣдомле́нїй</string>
+    <string name="settings_desktop_notification_settings_summary">Звѹ́ки, «Не безпоко́ити» и ѡ́бразъ всплыва́ющихъ ѻ́конъ (настро́йки рабо́чагѡ стола̀)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">И҆ны́ѧ програ́ммы мо́гѹтъ прїима́ти ѹвѣдомле́нїѧ чрезъ сїгна́лы D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Сїгна́лы D-Bus ѡ входѧ́щихъ ѹвѣдомле́нїѧхъ не посыла́ютсѧ</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Прило́женїѧ мо́гѹтъ ѹпотреблѧ́ти ntfy ꙗ́кѡ распространи́телѧ UnifiedPush чрезъ D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Прило́женїѧ не мо́гѹтъ ѹпотреблѧ́ти ntfy ꙗ́кѡ распространи́телѧ UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Запа́снаѧ ко́пїѧ ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Избра́ти ико́нѹ</string>
+    <string name="file_dialog_images">Изѡбраже́нїѧ</string>
+    <string name="file_dialog_all_files">Всѣ̀ фа́йлы</string>
+    <string name="file_dialog_certificates">Сертифика́ты</string>
+    <string name="file_dialog_pkcs12">Фа́йлы PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Не мо́жно соедини́тисѧ съ се́ссїйною ши́ною. Ѹвѣдомле́нїѧ рабо́чагѡ стола̀, UnifiedPush и вѣща́нїѧ не досту́пны.</string>
+</resources>

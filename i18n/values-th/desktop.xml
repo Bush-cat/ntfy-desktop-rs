@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">รีเฟรช</string>
+    <string name="share_pick_file">แนบไฟล์ …</string>
+    <string name="main_menu_quit">ออก</string>
+    <string name="main_menu_report_desktop_bug_title">รายงานปัญหา(Bug) ของแอปเดสก์ท็อป</string>
+
+    <string name="tray_show">แสดง ntfy</string>
+    <string name="tray_mute">ปิดเสียงการแจ้งเตือน</string>
+    <string name="tray_unmute">เปิดการแจ้งเตือนต่อ</string>
+    <string name="tray_tooltip_new">การแจ้งเตือนใหม่ %1$d รายการ</string>
+
+    <string name="settings_desktop_header">เดสก์ท็อป</string>
+    <string name="settings_desktop_close_to_tray_title">ทำงานต่อในถาดระบบ</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">เมื่อปิดหน้าต่าง ntfy จะยังทำงานอยู่เบื้องหลัง จึงยังคงได้รับการแจ้งเตือน</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">เมื่อปิดหน้าต่าง ntfy จะปิดตัวลง และจะไม่ได้รับการแจ้งเตือนใดๆ</string>
+    <string name="settings_desktop_autostart_title">เริ่มเมื่อเข้าสู่ระบบ</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy จะเริ่มโดยอัตโนมัติ (ย่อไว้ที่ถาด) เมื่อคุณเข้าสู่ระบบ</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy จะไม่เริ่มโดยอัตโนมัติ</string>
+    <string name="settings_desktop_start_minimized_title">เริ่มแบบย่อหน้าต่าง</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">หน้าต่างจะถูกซ่อนเมื่อเริ่มต้น เปิดได้จากไอคอนในถาด</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">หน้าต่างจะแสดงเมื่อเริ่มต้น</string>
+    <string name="settings_desktop_notification_settings_title">การตั้งค่าการแจ้งเตือนของระบบ</string>
+    <string name="settings_desktop_notification_settings_summary">เสียง ห้ามรบกวน และรูปแบบการแสดงป๊อปอัป (การตั้งค่าเดสก์ท็อป)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">โปรแกรมอื่นสามารถรับการแจ้งเตือนผ่านสัญญาณ D-Bus ได้ (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">จะไม่ส่งสัญญาณ D-Bus สำหรับการแจ้งเตือนที่เข้ามา</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">แอปสามารถใช้ ntfy เป็นตัวกระจาย UnifiedPush ผ่าน D-Bus ได้</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">แอปไม่สามารถใช้ ntfy เป็นตัวกระจาย UnifiedPush ได้</string>
+    <string name="settings_backup_restore_file_filter">ข้อมูลสำรอง ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">เลือกไอคอน</string>
+    <string name="file_dialog_images">รูปภาพ</string>
+    <string name="file_dialog_all_files">ไฟล์ทั้งหมด</string>
+    <string name="file_dialog_certificates">ใบรับรอง</string>
+    <string name="file_dialog_pkcs12">ไฟล์ PKCS#12</string>
+
+    <string name="error_dbus_unavailable">ไม่สามารถเชื่อมต่อกับ session bus ได้ การแจ้งเตือนบนเดสก์ท็อป UnifiedPush และการกระจายข้อความจะใช้งานไม่ได้</string>
+</resources>

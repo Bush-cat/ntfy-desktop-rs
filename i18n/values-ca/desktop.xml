@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Actualitza</string>
+    <string name="share_pick_file">Adjunta un fitxer …</string>
+    <string name="main_menu_quit">Surt</string>
+    <string name="main_menu_report_desktop_bug_title">Informa d\'un problema de l\'aplicació d\'escriptori</string>
+
+    <string name="tray_show">Mostra ntfy</string>
+    <string name="tray_mute">Silencia les notificacions</string>
+    <string name="tray_unmute">Reprèn les notificacions</string>
+    <string name="tray_tooltip_new">Notificacions noves: %1$d</string>
+
+    <string name="settings_desktop_header">Escriptori</string>
+    <string name="settings_desktop_close_to_tray_title">Mantén en execució a la safata del sistema</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">En tancar la finestra, ntfy continua en segon pla i les notificacions continuen arribant</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">En tancar la finestra es tanca ntfy; no es rebrà cap notificació</string>
+    <string name="settings_desktop_autostart_title">Inicia en iniciar la sessió</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy s\'inicia automàticament (minimitzat a la safata) en iniciar la sessió</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy no s\'inicia automàticament</string>
+    <string name="settings_desktop_start_minimized_title">Inicia minimitzat</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">La finestra s\'amaga en iniciar; obre-la des de la icona de la safata</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">La finestra es mostra en iniciar</string>
+    <string name="settings_desktop_notification_settings_title">Configuració de notificacions del sistema</string>
+    <string name="settings_desktop_notification_settings_summary">Sons, No molestis i com es mostren les finestres emergents (configuració de l\'escriptori)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Altres programes poden rebre notificacions mitjançant senyals D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">No s\'envien senyals D-Bus per a les notificacions entrants</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Les aplicacions poden fer servir ntfy com a distribuidor de UnifiedPush mitjançant D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Les aplicacions no poden fer servir ntfy com a distribuidor de UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Còpia de seguretat de ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Tria una icona</string>
+    <string name="file_dialog_images">Imatges</string>
+    <string name="file_dialog_all_files">Tots els fitxers</string>
+    <string name="file_dialog_certificates">Certificats</string>
+    <string name="file_dialog_pkcs12">Fitxers PKCS#12</string>
+
+    <string name="error_dbus_unavailable">No es pot connectar al bus de sessió. Les notificacions d\'escriptori, UnifiedPush i els missatges de difusió no estan disponibles.</string>
+</resources>

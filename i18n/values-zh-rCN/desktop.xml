@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">刷新</string>
+    <string name="share_pick_file">附加文件 …</string>
+    <string name="main_menu_quit">退出</string>
+    <string name="main_menu_report_desktop_bug_title">桌面应用 Bug 报告</string>
+
+    <string name="tray_show">显示 ntfy</string>
+    <string name="tray_mute">暂停通知</string>
+    <string name="tray_unmute">恢复通知</string>
+    <string name="tray_tooltip_new">%1$d 条新通知</string>
+
+    <string name="settings_desktop_header">桌面</string>
+    <string name="settings_desktop_close_to_tray_title">在系统托盘中保持运行</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">关闭窗口后 ntfy 仍在后台运行，可继续接收通知</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">关闭窗口将退出 ntfy，不会再收到通知</string>
+    <string name="settings_desktop_autostart_title">登录时启动</string>
+    <string name="settings_desktop_autostart_summary_enabled">登录时自动启动 ntfy（最小化到托盘）</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy 不会自动启动</string>
+    <string name="settings_desktop_start_minimized_title">启动时最小化</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">启动时隐藏窗口；可通过托盘图标打开</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">启动时显示窗口</string>
+    <string name="settings_desktop_notification_settings_title">系统通知设置</string>
+    <string name="settings_desktop_notification_settings_summary">声音、请勿打扰以及弹窗显示方式（桌面设置）</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">允许其他程序通过 D-Bus 信号（ntfy.desktop.rs）接收通知</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">收到通知时不发送 D-Bus 信号</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">应用可通过 D-Bus 将 ntfy 用作 UnifiedPush 分发器</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">应用无法将 ntfy 用作 UnifiedPush 分发器</string>
+    <string name="settings_backup_restore_file_filter">ntfy 备份</string>
+
+    <string name="detail_settings_icon_choose_title">选择图标</string>
+    <string name="file_dialog_images">图片</string>
+    <string name="file_dialog_all_files">所有文件</string>
+    <string name="file_dialog_certificates">证书</string>
+    <string name="file_dialog_pkcs12">PKCS#12 文件</string>
+
+    <string name="error_dbus_unavailable">无法连接到会话总线。桌面通知、UnifiedPush 和广播均不可用。</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Hlaziya</string>
+    <string name="share_pick_file">Qhoboshela ifayile …</string>
+    <string name="main_menu_quit">Phuma</string>
+    <string name="main_menu_report_desktop_bug_title">Xela impazamo ye-app yedesktop</string>
+
+    <string name="tray_show">Bonisa i-ntfy</string>
+    <string name="tray_mute">Thulisa izaziso</string>
+    <string name="tray_unmute">Qhubeka nezaziso</string>
+    <string name="tray_tooltip_new">Izaziso ezitsha: %1$d</string>
+
+    <string name="settings_desktop_header">Idesktop</string>
+    <string name="settings_desktop_close_to_tray_title">Qhubeka usebenza kwi-tray yesistim</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Ukuvala ifestile kugcina i-ntfy isebenza ngasemva, ngoko izaziso ziqhubeka zifika</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Ukuvala ifestile kuvala i-ntfy; akukho zaziso ziya kufunyanwa</string>
+    <string name="settings_desktop_autostart_title">Qalisa xa ungena</string>
+    <string name="settings_desktop_autostart_summary_enabled">I-ntfy iqala ngokuzenzekelayo (incitshisiwe kwi-tray) xa ungena</string>
+    <string name="settings_desktop_autostart_summary_disabled">I-ntfy ayiqali ngokuzenzekelayo</string>
+    <string name="settings_desktop_start_minimized_title">Qalisa incitshisiwe</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Ifestile ifihlwa ekuqaleni; yivule nge-icon ye-tray</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Ifestile iyaboniswa ekuqaleni</string>
+    <string name="settings_desktop_notification_settings_title">Iisetingi zezaziso zesistim</string>
+    <string name="settings_desktop_notification_settings_summary">Izandi, Musa Ukuphazamisa, nendlela ezibonakala ngayo ii-popup (iisetingi zedesktop)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Ezinye iinkqubo zinokufumana izaziso ngemiqondiso ye-D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Akukho miqondiso ye-D-Bus ithunyelwayo kwizaziso ezingenayo</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Ii-app zinokusebenzisa i-ntfy njengomsasazi we-UnifiedPush nge-D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Ii-app azinakusebenzisa i-ntfy njengomsasazi we-UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Ugcino lwe-ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Khetha i-icon</string>
+    <string name="file_dialog_images">Imifanekiso</string>
+    <string name="file_dialog_all_files">Zonke iifayile</string>
+    <string name="file_dialog_certificates">Izatifikethi</string>
+    <string name="file_dialog_pkcs12">Iifayile ze-PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Ayikwazi ukudibana nebhasi yeseshoni. Izaziso zedesktop, i-UnifiedPush nosasazo azifumaneki.</string>
+</resources>

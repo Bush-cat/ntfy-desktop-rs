@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Aktualigi</string>
+    <string name="share_pick_file">Kunsendi dosieron …</string>
+    <string name="main_menu_quit">Eliri</string>
+    <string name="main_menu_report_desktop_bug_title">Raporti cimon de la labortabla aplikaĵo</string>
+
+    <string name="tray_show">Montri ntfy</string>
+    <string name="tray_mute">Silentigi sciigojn</string>
+    <string name="tray_unmute">Rekomenci sciigojn</string>
+    <string name="tray_tooltip_new">Novaj sciigoj: %1$d</string>
+
+    <string name="settings_desktop_header">Labortablo</string>
+    <string name="settings_desktop_close_to_tray_title">Daŭre ruli en la sistempleto</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Post fermo de la fenestro ntfy daŭre ruliĝas fone, do sciigoj plu alvenas</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Fermo de la fenestro ĉesigas ntfy; neniuj sciigoj estos ricevataj</string>
+    <string name="settings_desktop_autostart_title">Lanĉi ĉe ensaluto</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy aŭtomate lanĉiĝas (minimumigita en la sistempleto) kiam vi ensalutas</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy ne lanĉiĝas aŭtomate</string>
+    <string name="settings_desktop_start_minimized_title">Lanĉi minimumigite</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">La fenestro estas kaŝita ĉe lanĉo; malfermu ĝin per la piktogramo en la sistempleto</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">La fenestro estas montrata ĉe lanĉo</string>
+    <string name="settings_desktop_notification_settings_title">Sistemaj agordoj de sciigoj</string>
+    <string name="settings_desktop_notification_settings_summary">Sonoj, Ne ĝenu kaj kiel ŝprucfenestroj aperas (labortablaj agordoj)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Aliaj programoj povas ricevi sciigojn per D-Bus-signaloj (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Neniuj D-Bus-signaloj estas sendataj por envenantaj sciigoj</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikaĵoj povas uzi ntfy kiel UnifiedPush-distribuilon per D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikaĵoj ne povas uzi ntfy kiel UnifiedPush-distribuilon</string>
+    <string name="settings_backup_restore_file_filter">ntfy-savkopio</string>
+
+    <string name="detail_settings_icon_choose_title">Elekti piktogramon</string>
+    <string name="file_dialog_images">Bildoj</string>
+    <string name="file_dialog_all_files">Ĉiuj dosieroj</string>
+    <string name="file_dialog_certificates">Atestiloj</string>
+    <string name="file_dialog_pkcs12">PKCS#12-dosieroj</string>
+
+    <string name="error_dbus_unavailable">Ne eblas konektiĝi al la seanca buso. Labortablaj sciigoj, UnifiedPush kaj elsendoj ne disponeblas.</string>
+</resources>

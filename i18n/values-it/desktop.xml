@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Aggiorna</string>
+    <string name="share_pick_file">Allega file …</string>
+    <string name="main_menu_quit">Esci</string>
+    <string name="main_menu_report_desktop_bug_title">Segnala un problema dell\'app desktop</string>
+
+    <string name="tray_show">Mostra ntfy</string>
+    <string name="tray_mute">Disattiva le notifiche</string>
+    <string name="tray_unmute">Riattiva le notifiche</string>
+    <string name="tray_tooltip_new">Nuove notifiche: %1$d</string>
+
+    <string name="settings_desktop_header">Desktop</string>
+    <string name="settings_desktop_close_to_tray_title">Mantieni attivo nell\'area di notifica</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Chiudendo la finestra ntfy resta attivo in background e le notifiche continuano ad arrivare</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Chiudendo la finestra ntfy viene chiuso; non verrà ricevuta alcuna notifica</string>
+    <string name="settings_desktop_autostart_title">Avvia all\'accesso</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy si avvia automaticamente (ridotto a icona nell\'area di notifica) all\'accesso</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy non si avvia automaticamente</string>
+    <string name="settings_desktop_start_minimized_title">Avvia ridotto a icona</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">La finestra è nascosta all\'avvio; aprila dall\'icona nell\'area di notifica</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">La finestra viene mostrata all\'avvio</string>
+    <string name="settings_desktop_notification_settings_title">Impostazioni di notifica di sistema</string>
+    <string name="settings_desktop_notification_settings_summary">Suoni, Non disturbare e visualizzazione dei popup (impostazioni del desktop)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Altri programmi possono ricevere le notifiche tramite segnali D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Nessun segnale D-Bus viene inviato per le notifiche in ingresso</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Le app possono usare ntfy come distributore UnifiedPush tramite D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Le app non possono usare ntfy come distributore UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Backup di ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Scegli icona</string>
+    <string name="file_dialog_images">Immagini</string>
+    <string name="file_dialog_all_files">Tutti i file</string>
+    <string name="file_dialog_certificates">Certificati</string>
+    <string name="file_dialog_pkcs12">File PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Impossibile connettersi al bus di sessione. Notifiche desktop, UnifiedPush e broadcast non sono disponibili.</string>
+</resources>

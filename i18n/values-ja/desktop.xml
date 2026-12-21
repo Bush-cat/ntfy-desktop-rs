@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">更新</string>
+    <string name="share_pick_file">ファイルを添付 …</string>
+    <string name="main_menu_quit">終了</string>
+    <string name="main_menu_report_desktop_bug_title">デスクトップアプリのバグを報告</string>
+
+    <string name="tray_show">ntfyを表示</string>
+    <string name="tray_mute">通知をミュート</string>
+    <string name="tray_unmute">通知を再開</string>
+    <string name="tray_tooltip_new">新しい通知 %1$d件</string>
+
+    <string name="settings_desktop_header">デスクトップ</string>
+    <string name="settings_desktop_close_to_tray_title">システムトレイで実行を継続</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">ウィンドウを閉じてもntfyはバックグラウンドで動作し、通知を受信し続けます</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">ウィンドウを閉じるとntfyは終了し、通知を受信しなくなります</string>
+    <string name="settings_desktop_autostart_title">ログイン時に起動</string>
+    <string name="settings_desktop_autostart_summary_enabled">ログイン時にntfyを自動的に起動します (トレイに最小化)</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfyは自動的に起動しません</string>
+    <string name="settings_desktop_start_minimized_title">最小化して起動</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">起動時にウィンドウを表示しません。トレイアイコンから開いてください</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">起動時にウィンドウを表示します</string>
+    <string name="settings_desktop_notification_settings_title">システムの通知設定</string>
+    <string name="settings_desktop_notification_settings_summary">サウンド、おやすみモード、ポップアップの表示方法 (デスクトップの設定)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">他のプログラムはD-Busシグナル (ntfy.desktop.rs) で通知を受信できます</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">受信した通知のD-Busシグナルを送信しません</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">アプリはD-Bus経由でntfyをUnifiedPushディストリビュータとして利用できます</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">アプリはntfyをUnifiedPushディストリビュータとして利用できません</string>
+    <string name="settings_backup_restore_file_filter">ntfyバックアップ</string>
+
+    <string name="detail_settings_icon_choose_title">アイコンを選択</string>
+    <string name="file_dialog_images">画像</string>
+    <string name="file_dialog_all_files">全てのファイル</string>
+    <string name="file_dialog_certificates">証明書</string>
+    <string name="file_dialog_pkcs12">PKCS#12ファイル</string>
+
+    <string name="error_dbus_unavailable">セッションバスに接続できません。デスクトップ通知、UnifiedPush、ブロードキャストは利用できません。</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Vernieuwen</string>
+    <string name="share_pick_file">Bestand bijvoegen …</string>
+    <string name="main_menu_quit">Afsluiten</string>
+    <string name="main_menu_report_desktop_bug_title">Een fout in de desktop-app melden</string>
+
+    <string name="tray_show">ntfy tonen</string>
+    <string name="tray_mute">Meldingen dempen</string>
+    <string name="tray_unmute">Meldingen hervatten</string>
+    <string name="tray_tooltip_new">%1$d nieuwe melding(en)</string>
+
+    <string name="settings_desktop_header">Desktop</string>
+    <string name="settings_desktop_close_to_tray_title">Actief blijven in systeemvak</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Na het sluiten van het venster blijft ntfy op de achtergrond actief, zodat meldingen blijven binnenkomen</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Het sluiten van het venster sluit ntfy af; er worden geen meldingen ontvangen</string>
+    <string name="settings_desktop_autostart_title">Starten bij inloggen</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy start automatisch (geminimaliseerd in het systeemvak) wanneer je inlogt</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy start niet automatisch</string>
+    <string name="settings_desktop_start_minimized_title">Geminimaliseerd starten</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Het venster is verborgen bij het opstarten; open het via het icoon in het systeemvak</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Het venster wordt getoond bij het opstarten</string>
+    <string name="settings_desktop_notification_settings_title">Systeeminstellingen voor meldingen</string>
+    <string name="settings_desktop_notification_settings_summary">Geluiden, Niet storen en hoe pop-ups worden getoond (desktopinstellingen)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Andere programma\'s kunnen meldingen ontvangen via D-Bus-signalen (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Er worden geen D-Bus-signalen verstuurd voor inkomende meldingen</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apps kunnen ntfy via D-Bus als UnifiedPush-distributeur gebruiken</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apps kunnen ntfy niet als UnifiedPush-distributeur gebruiken</string>
+    <string name="settings_backup_restore_file_filter">ntfy-back-up</string>
+
+    <string name="detail_settings_icon_choose_title">Icoon kiezen</string>
+    <string name="file_dialog_images">Afbeeldingen</string>
+    <string name="file_dialog_all_files">Alle bestanden</string>
+    <string name="file_dialog_certificates">Certificaten</string>
+    <string name="file_dialog_pkcs12">PKCS#12-bestanden</string>
+
+    <string name="error_dbus_unavailable">Kan geen verbinding maken met de sessiebus. Desktopmeldingen, UnifiedPush en broadcasts zijn niet beschikbaar.</string>
+</resources>

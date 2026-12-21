@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Osveži</string>
+    <string name="share_pick_file">Pripni datoteko …</string>
+    <string name="main_menu_quit">Izhod</string>
+    <string name="main_menu_report_desktop_bug_title">Prijavi napako v namizni aplikaciji</string>
+
+    <string name="tray_show">Prikaži ntfy</string>
+    <string name="tray_mute">Utišaj obvestila</string>
+    <string name="tray_unmute">Znova vklopi obvestila</string>
+    <string name="tray_tooltip_new">Nova obvestila: %1$d</string>
+
+    <string name="settings_desktop_header">Namizje</string>
+    <string name="settings_desktop_close_to_tray_title">Ostani v sistemski vrstici</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Ob zaprtju okna ntfy še naprej teče v ozadju, zato obvestila še vedno prihajajo</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Zaprtje okna konča ntfy; obvestila ne bodo prejeta</string>
+    <string name="settings_desktop_autostart_title">Zaženi ob prijavi</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy se ob prijavi samodejno zažene (pomanjšan v sistemsko vrstico)</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy se ne zažene samodejno</string>
+    <string name="settings_desktop_start_minimized_title">Zaženi pomanjšano</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Okno je ob zagonu skrito; odprete ga z ikono v sistemski vrstici</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Okno je ob zagonu prikazano</string>
+    <string name="settings_desktop_notification_settings_title">Sistemske nastavitve obvestil</string>
+    <string name="settings_desktop_notification_settings_summary">Zvoki, način Ne moti in prikaz pojavnih oken (nastavitve namizja)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Drugi programi lahko prejemajo obvestila prek signalov D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Za dohodna obvestila se signali D-Bus ne pošiljajo</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikacije lahko uporabljajo ntfy kot distributerja UnifiedPush prek D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikacije ne morejo uporabljati ntfy kot distributerja UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Varnostna kopija ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Izberi ikono</string>
+    <string name="file_dialog_images">Slike</string>
+    <string name="file_dialog_all_files">Vse datoteke</string>
+    <string name="file_dialog_certificates">Potrdila</string>
+    <string name="file_dialog_pkcs12">Datoteke PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Povezava s sejnim vodilom ni mogoča. Namizna obvestila, UnifiedPush in oddajanja niso na voljo.</string>
+</resources>

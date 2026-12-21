@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Aktualisiere</string>
+    <string name="share_pick_file">Datei aahänke …</string>
+    <string name="main_menu_quit">Beände</string>
+    <string name="main_menu_report_desktop_bug_title">Fähler vo dr Desktop-App mäude</string>
+
+    <string name="tray_show">ntfy aazeige</string>
+    <string name="tray_mute">Benachrichtigunge stummschalte</string>
+    <string name="tray_unmute">Benachrichtigunge wieder aaschalte</string>
+    <string name="tray_tooltip_new">%1$d nöii Benachrichtigung(e)</string>
+
+    <string name="settings_desktop_header">Desktop</string>
+    <string name="settings_desktop_close_to_tray_title">Im System-Tray wiiterlaufe</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Wenn s Fänschter zuegmacht wird, lauft ntfy im Hintergrund wiiter, so chömed wiiterhin Benachrichtigunge aa</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Wenn s Fänschter zuegmacht wird, wird ntfy beändet; es chömed kei Benachrichtigunge meh aa</string>
+    <string name="settings_desktop_autostart_title">Bim Aamälde starte</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy startet automatisch (minimiert im Tray), wenn du di aamäldsch</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy startet nid automatisch</string>
+    <string name="settings_desktop_start_minimized_title">Minimiert starte</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">S Fänschter isch bim Start versteckt; mach s übers Tray-Icon uf</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">S Fänschter wird bim Start aazeigt</string>
+    <string name="settings_desktop_notification_settings_title">System-Benachrichtigungsihstellige</string>
+    <string name="settings_desktop_notification_settings_summary">Tön, „Bitte nid störe“ und wie Pop-ups aazeigt wärde (Desktop-Ihstellige)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Anderi Programm chönd Benachrichtigunge über D-Bus-Signal empfange (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Für iigehendi Benachrichtigunge wärde kei D-Bus-Signal gschickt</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apps chönd ntfy über D-Bus als UnifiedPush-Distributor bruuche</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apps chönd ntfy nid als UnifiedPush-Distributor bruuche</string>
+    <string name="settings_backup_restore_file_filter">ntfy-Sicherig</string>
+
+    <string name="detail_settings_icon_choose_title">Icon uswähle</string>
+    <string name="file_dialog_images">Bilder</string>
+    <string name="file_dialog_all_files">Alli Dateie</string>
+    <string name="file_dialog_certificates">Zertifikat</string>
+    <string name="file_dialog_pkcs12">PKCS#12-Dateie</string>
+
+    <string name="error_dbus_unavailable">Kei Verbindig zum Session-Bus müglich. Desktop-Benachrichtigunge, UnifiedPush und Broadcasts sind nid verfüegbar.</string>
+</resources>

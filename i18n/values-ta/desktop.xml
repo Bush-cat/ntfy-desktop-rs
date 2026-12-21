@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">புதுப்பி</string>
+    <string name="share_pick_file">கோப்பை இணை …</string>
+    <string name="main_menu_quit">வெளியேறு</string>
+    <string name="main_menu_report_desktop_bug_title">டெஸ்க்டாப் பயன்பாட்டுப் பிழையைப் புகாரளிக்கவும்</string>
+
+    <string name="tray_show">ntfy-ஐக் காட்டு</string>
+    <string name="tray_mute">அறிவிப்புகளை முடக்கு</string>
+    <string name="tray_unmute">அறிவிப்புகளை மீண்டும் தொடங்கு</string>
+    <string name="tray_tooltip_new">புதிய அறிவிப்புகள்: %1$d</string>
+
+    <string name="settings_desktop_header">டெஸ்க்டாப்</string>
+    <string name="settings_desktop_close_to_tray_title">கணினித் தட்டில் இயங்கட்டும்</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">சாளரத்தை மூடினாலும் ntfy பின்னணியில் இயங்கும், எனவே அறிவிப்புகள் தொடர்ந்து வரும்</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">சாளரத்தை மூடினால் ntfy வெளியேறும்; அறிவிப்புகள் எதுவும் பெறப்படாது</string>
+    <string name="settings_desktop_autostart_title">உள்நுழையும்போது தொடங்கு</string>
+    <string name="settings_desktop_autostart_summary_enabled">நீங்கள் உள்நுழையும்போது ntfy தானாகவே (தட்டுக்குச் சிறிதாக்கப்பட்டு) தொடங்கும்</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy தானாகத் தொடங்காது</string>
+    <string name="settings_desktop_start_minimized_title">சிறிதாக்கித் தொடங்கு</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">தொடக்கத்தில் சாளரம் மறைக்கப்படும்; தட்டு ஐகானிலிருந்து அதைத் திறக்கவும்</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">தொடக்கத்தில் சாளரம் காட்டப்படும்</string>
+    <string name="settings_desktop_notification_settings_title">கணினி அறிவிப்பு அமைப்புகள்</string>
+    <string name="settings_desktop_notification_settings_summary">ஒலிகள், தொந்தரவு செய்ய வேண்டாம், பாப்அப்கள் காட்டப்படும் விதம் (டெஸ்க்டாப் அமைப்புகள்)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">பிற நிரல்கள் D-Bus சமிக்ஞைகள் வழியாக அறிவிப்புகளைப் பெறலாம் (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">உள்வரும் அறிவிப்புகளுக்கு D-Bus சமிக்ஞைகள் எதுவும் அனுப்பப்படாது</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">பயன்பாடுகள் D-Bus வழியாக ntfy-ஐ UnifiedPush விநியோகஸ்தராகப் பயன்படுத்தலாம்</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">பயன்பாடுகள் ntfy-ஐ UnifiedPush விநியோகஸ்தராகப் பயன்படுத்த முடியாது</string>
+    <string name="settings_backup_restore_file_filter">ntfy காப்புப்பிரதி</string>
+
+    <string name="detail_settings_icon_choose_title">ஐகானைத் தேர்ந்தெடு</string>
+    <string name="file_dialog_images">படங்கள்</string>
+    <string name="file_dialog_all_files">அனைத்து கோப்புகளும்</string>
+    <string name="file_dialog_certificates">சான்றிதழ்கள்</string>
+    <string name="file_dialog_pkcs12">PKCS#12 கோப்புகள்</string>
+
+    <string name="error_dbus_unavailable">அமர்வு பஸ்ஸுடன் இணைக்க முடியவில்லை. டெஸ்க்டாப் அறிவிப்புகள், UnifiedPush மற்றும் ஒளிபரப்புகள் கிடைக்கவில்லை.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">새로고침</string>
+    <string name="share_pick_file">파일 첨부 …</string>
+    <string name="main_menu_quit">종료</string>
+    <string name="main_menu_report_desktop_bug_title">데스크톱 앱 버그 제보</string>
+
+    <string name="tray_show">ntfy 보기</string>
+    <string name="tray_mute">알림 음소거</string>
+    <string name="tray_unmute">알림 음소거 해제</string>
+    <string name="tray_tooltip_new">새 알림 %1$d개</string>
+
+    <string name="settings_desktop_header">데스크톱</string>
+    <string name="settings_desktop_close_to_tray_title">시스템 트레이에서 계속 실행</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">창을 닫아도 ntfy가 백그라운드에서 계속 실행되어 알림을 계속 받습니다</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">창을 닫으면 ntfy가 종료되어 알림을 받지 않습니다</string>
+    <string name="settings_desktop_autostart_title">로그인 시 시작</string>
+    <string name="settings_desktop_autostart_summary_enabled">로그인하면 ntfy가 자동으로 시작됩니다 (트레이로 최소화)</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy가 자동으로 시작되지 않습니다</string>
+    <string name="settings_desktop_start_minimized_title">최소화 상태로 시작</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">시작 시 창이 숨겨집니다. 트레이 아이콘에서 열 수 있습니다</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">시작 시 창이 표시됩니다</string>
+    <string name="settings_desktop_notification_settings_title">시스템 알림 설정</string>
+    <string name="settings_desktop_notification_settings_summary">소리, 방해 금지 모드, 팝업 표시 방식 (데스크톱 설정)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">다른 프로그램이 D-Bus 신호(ntfy.desktop.rs)로 알림을 받을 수 있습니다</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">수신 알림에 대해 D-Bus 신호를 보내지 않습니다</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">앱이 D-Bus를 통해 ntfy를 UnifiedPush 배포자로 사용할 수 있습니다</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">앱이 ntfy를 UnifiedPush 배포자로 사용할 수 없습니다</string>
+    <string name="settings_backup_restore_file_filter">ntfy 백업</string>
+
+    <string name="detail_settings_icon_choose_title">아이콘 선택</string>
+    <string name="file_dialog_images">이미지</string>
+    <string name="file_dialog_all_files">모든 파일</string>
+    <string name="file_dialog_certificates">인증서</string>
+    <string name="file_dialog_pkcs12">PKCS#12 파일</string>
+
+    <string name="error_dbus_unavailable">세션 버스에 연결할 수 없습니다. 데스크톱 알림, UnifiedPush 및 브로드캐스트를 사용할 수 없습니다.</string>
+</resources>

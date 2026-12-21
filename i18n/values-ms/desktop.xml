@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Muat semula</string>
+    <string name="share_pick_file">Lampirkan fail …</string>
+    <string name="main_menu_quit">Keluar</string>
+    <string name="main_menu_report_desktop_bug_title">Aduan Kerosakan Aplikasi Desktop</string>
+
+    <string name="tray_show">Tunjukkan ntfy</string>
+    <string name="tray_mute">Senyapkan notifikasi</string>
+    <string name="tray_unmute">Sambung semula notifikasi</string>
+    <string name="tray_tooltip_new">%1$d notifikasi baharu</string>
+
+    <string name="settings_desktop_header">Desktop</string>
+    <string name="settings_desktop_close_to_tray_title">Terus berjalan dalam dulang sistem</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Menutup tetingkap mengekalkan ntfy berjalan di latar belakang, jadi notifikasi terus diterima</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Menutup tetingkap akan menamatkan ntfy; tiada notifikasi akan diterima</string>
+    <string name="settings_desktop_autostart_title">Mula semasa log masuk</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy bermula secara automatik (diminimumkan ke dulang) apabila anda log masuk</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy tidak bermula secara automatik</string>
+    <string name="settings_desktop_start_minimized_title">Mula dalam keadaan diminimumkan</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Tetingkap disembunyikan semasa dimulakan; buka melalui ikon dulang</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Tetingkap ditunjukkan semasa dimulakan</string>
+    <string name="settings_desktop_notification_settings_title">Tetapan notifikasi sistem</string>
+    <string name="settings_desktop_notification_settings_summary">Bunyi, Jangan Ganggu dan cara pop timbul dipaparkan (tetapan desktop)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Program lain boleh menerima notifikasi melalui isyarat D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Tiada isyarat D-Bus dihantar untuk notifikasi masuk</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikasi boleh menggunakan ntfy sebagai pengedar UnifiedPush melalui D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikasi tidak boleh menggunakan ntfy sebagai pengedar UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Sandaran ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Pilih ikon</string>
+    <string name="file_dialog_images">Imej</string>
+    <string name="file_dialog_all_files">Semua fail</string>
+    <string name="file_dialog_certificates">Sijil</string>
+    <string name="file_dialog_pkcs12">Fail PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Tidak dapat menyambung ke bas sesi. Notifikasi desktop, UnifiedPush dan siaran tidak tersedia.</string>
+</resources>

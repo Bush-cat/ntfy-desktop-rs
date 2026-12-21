@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Verfris</string>
+    <string name="share_pick_file">Heg lêer aan …</string>
+    <string name="main_menu_quit">Sluit af</string>
+    <string name="main_menu_report_desktop_bug_title">Rapporteer \'n fout in die rekenaartoep</string>
+
+    <string name="tray_show">Wys ntfy</string>
+    <string name="tray_mute">Demp kennisgewings</string>
+    <string name="tray_unmute">Hervat kennisgewings</string>
+    <string name="tray_tooltip_new">%1$d nuwe kennisgewing(s)</string>
+
+    <string name="settings_desktop_header">Rekenaar</string>
+    <string name="settings_desktop_close_to_tray_title">Hou aan loop in die stelselbalk</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">As die venster gesluit word, loop ntfy in die agtergrond voort, sodat kennisgewings steeds aankom</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">As die venster gesluit word, sluit ntfy af; geen kennisgewings sal ontvang word nie</string>
+    <string name="settings_desktop_autostart_title">Begin by aanmelding</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy begin outomaties (geminimeer na die stelselbalk) wanneer jy aanmeld</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy begin nie outomaties nie</string>
+    <string name="settings_desktop_start_minimized_title">Begin geminimeer</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Die venster is versteek by opstart; maak dit oop via die stelselbalk-ikoon</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Die venster word by opstart gewys</string>
+    <string name="settings_desktop_notification_settings_title">Stelselkennisgewing-instellings</string>
+    <string name="settings_desktop_notification_settings_summary">Klanke, Moenie steur nie, en hoe opspringers gewys word (rekenaarinstellings)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Ander programme kan kennisgewings via D-Bus-seine ontvang (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Geen D-Bus-seine word vir inkomende kennisgewings gestuur nie</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Toepassings kan ntfy via D-Bus as UnifiedPush-verspreider gebruik</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Toepassings kan nie ntfy as UnifiedPush-verspreider gebruik nie</string>
+    <string name="settings_backup_restore_file_filter">ntfy-rugsteun</string>
+
+    <string name="detail_settings_icon_choose_title">Kies ikoon</string>
+    <string name="file_dialog_images">Prente</string>
+    <string name="file_dialog_all_files">Alle lêers</string>
+    <string name="file_dialog_certificates">Sertifikate</string>
+    <string name="file_dialog_pkcs12">PKCS#12-lêers</string>
+
+    <string name="error_dbus_unavailable">Kan nie aan die sessiebus koppel nie. Rekenaarkennisgewings, UnifiedPush en uitsendings is nie beskikbaar nie.</string>
+</resources>

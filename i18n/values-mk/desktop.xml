@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Освежи</string>
+    <string name="share_pick_file">Прикачи датотека …</string>
+    <string name="main_menu_quit">Излез</string>
+    <string name="main_menu_report_desktop_bug_title">Пријави грешка во десктоп апликацијата</string>
+
+    <string name="tray_show">Прикажи ntfy</string>
+    <string name="tray_mute">Стишај ги известувањата</string>
+    <string name="tray_unmute">Врати ги известувањата</string>
+    <string name="tray_tooltip_new">Нови известувања: %1$d</string>
+
+    <string name="settings_desktop_header">Работна површина</string>
+    <string name="settings_desktop_close_to_tray_title">Остани во системската лента</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Затворањето на прозорецот го остава ntfy да работи во позадина, па известувањата продолжуваат да пристигнуваат</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Затворањето на прозорецот го исклучува ntfy; нема да се примаат известувања</string>
+    <string name="settings_desktop_autostart_title">Стартувај при најава</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy се стартува автоматски (минимизиран во лентата) кога ќе се најавите</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy не се стартува автоматски</string>
+    <string name="settings_desktop_start_minimized_title">Стартувај минимизирано</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Прозорецот е скриен при стартување; отворете го од иконата во лентата</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Прозорецот се прикажува при стартување</string>
+    <string name="settings_desktop_notification_settings_title">Системски поставки за известувања</string>
+    <string name="settings_desktop_notification_settings_summary">Звуци, „Не вознемирувај“ и приказ на скокачките прозорци (поставки на работната површина)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Други програми можат да примаат известувања преку D-Bus сигнали (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Не се испраќаат D-Bus сигнали за дојдовните известувања</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Апликациите можат да го користат ntfy како UnifiedPush дистрибутер преку D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Апликациите не можат да го користат ntfy како UnifiedPush дистрибутер</string>
+    <string name="settings_backup_restore_file_filter">Резервна копија на ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Избери икона</string>
+    <string name="file_dialog_images">Слики</string>
+    <string name="file_dialog_all_files">Сите датотеки</string>
+    <string name="file_dialog_certificates">Сертификати</string>
+    <string name="file_dialog_pkcs12">PKCS#12 датотеки</string>
+
+    <string name="error_dbus_unavailable">Не може да се поврзе со сесиската магистрала. Известувањата на работната површина, UnifiedPush и емитувањата не се достапни.</string>
+</resources>

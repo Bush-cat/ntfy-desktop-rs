@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">रीफ़्रेश करें</string>
+    <string name="share_pick_file">फ़ाइल संलग्न करें …</string>
+    <string name="main_menu_quit">बाहर निकलें</string>
+    <string name="main_menu_report_desktop_bug_title">डेस्कटॉप ऐप की खराबी रिपोर्ट करें</string>
+
+    <string name="tray_show">ntfy दिखाएं</string>
+    <string name="tray_mute">सूचनाएं मौन करें</string>
+    <string name="tray_unmute">सूचनाएं फिर से शुरू करें</string>
+    <string name="tray_tooltip_new">नई सूचनाएं: %1$d</string>
+
+    <string name="settings_desktop_header">डेस्कटॉप</string>
+    <string name="settings_desktop_close_to_tray_title">सिस्टम ट्रे में चलता रहे</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">विंडो बंद करने पर ntfy बैकग्राउंड में चलता रहता है, ताकि सूचनाएं आती रहें</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">विंडो बंद करने पर ntfy बंद हो जाता है; कोई सूचना नहीं मिलेगी</string>
+    <string name="settings_desktop_autostart_title">लॉगिन पर शुरू करें</string>
+    <string name="settings_desktop_autostart_summary_enabled">लॉगिन करने पर ntfy अपने आप (ट्रे में छोटा होकर) शुरू होता है</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy अपने आप शुरू नहीं होता</string>
+    <string name="settings_desktop_start_minimized_title">छोटा करके शुरू करें</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">शुरू होने पर विंडो छिपी रहती है; इसे ट्रे आइकन से खोलें</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">शुरू होने पर विंडो दिखाई जाती है</string>
+    <string name="settings_desktop_notification_settings_title">सिस्टम सूचना सेटिंग्स</string>
+    <string name="settings_desktop_notification_settings_summary">ध्वनियां, परेशान न करें, और पॉपअप कैसे दिखें (डेस्कटॉप सेटिंग्स)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">अन्य प्रोग्राम D-Bus सिग्नल के ज़रिए सूचनाएं पा सकते हैं (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">आने वाली सूचनाओं के लिए कोई D-Bus सिग्नल नहीं भेजा जाता</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">ऐप्स D-Bus के ज़रिए ntfy को UnifiedPush डिस्ट्रीब्यूटर के रूप में इस्तेमाल कर सकते हैं</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">ऐप्स ntfy को UnifiedPush डिस्ट्रीब्यूटर के रूप में इस्तेमाल नहीं कर सकते</string>
+    <string name="settings_backup_restore_file_filter">ntfy बैकअप</string>
+
+    <string name="detail_settings_icon_choose_title">आइकन चुनें</string>
+    <string name="file_dialog_images">चित्र</string>
+    <string name="file_dialog_all_files">सभी फ़ाइलें</string>
+    <string name="file_dialog_certificates">प्रमाणपत्र</string>
+    <string name="file_dialog_pkcs12">PKCS#12 फ़ाइलें</string>
+
+    <string name="error_dbus_unavailable">सेशन बस से कनेक्ट नहीं हो सका। डेस्कटॉप सूचनाएं, UnifiedPush और ब्रॉडकास्ट उपलब्ध नहीं हैं।</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Làm mới</string>
+    <string name="share_pick_file">Đính kèm tệp …</string>
+    <string name="main_menu_quit">Thoát</string>
+    <string name="main_menu_report_desktop_bug_title">Báo lỗi ứng dụng máy tính</string>
+
+    <string name="tray_show">Hiện ntfy</string>
+    <string name="tray_mute">Tắt thông báo</string>
+    <string name="tray_unmute">Bật lại thông báo</string>
+    <string name="tray_tooltip_new">%1$d thông báo mới</string>
+
+    <string name="settings_desktop_header">Máy tính</string>
+    <string name="settings_desktop_close_to_tray_title">Chạy trong khay hệ thống</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Khi đóng cửa sổ, ntfy vẫn chạy nền nên vẫn nhận được thông báo</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Đóng cửa sổ sẽ thoát ntfy; sẽ không nhận được thông báo nào</string>
+    <string name="settings_desktop_autostart_title">Khởi động khi đăng nhập</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy tự khởi động (thu nhỏ vào khay) khi bạn đăng nhập</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy không tự khởi động</string>
+    <string name="settings_desktop_start_minimized_title">Khởi động thu nhỏ</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Cửa sổ được ẩn khi khởi động; mở bằng biểu tượng ở khay</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Cửa sổ được hiển thị khi khởi động</string>
+    <string name="settings_desktop_notification_settings_title">Cài đặt thông báo hệ thống</string>
+    <string name="settings_desktop_notification_settings_summary">Âm thanh, Không làm phiền và cách hiển thị popup (cài đặt máy tính)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Chương trình khác có thể nhận thông báo qua tín hiệu D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Không gửi tín hiệu D-Bus nào cho thông báo đến</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Ứng dụng có thể dùng ntfy làm nhà phân phối UnifiedPush qua D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Ứng dụng không thể dùng ntfy làm nhà phân phối UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Bản sao lưu ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Chọn biểu tượng</string>
+    <string name="file_dialog_images">Hình ảnh</string>
+    <string name="file_dialog_all_files">Tất cả tệp</string>
+    <string name="file_dialog_certificates">Chứng chỉ</string>
+    <string name="file_dialog_pkcs12">Tệp PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Không thể kết nối với session bus. Thông báo trên máy tính, UnifiedPush và broadcast không khả dụng.</string>
+</resources>

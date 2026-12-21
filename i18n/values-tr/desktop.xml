@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Yenile</string>
+    <string name="share_pick_file">Dosya ekle …</string>
+    <string name="main_menu_quit">Çık</string>
+    <string name="main_menu_report_desktop_bug_title">Masaüstü uygulaması hatası bildir</string>
+
+    <string name="tray_show">ntfy\'yi göster</string>
+    <string name="tray_mute">Bildirimleri sessize al</string>
+    <string name="tray_unmute">Bildirimleri devam ettir</string>
+    <string name="tray_tooltip_new">%1$d yeni bildirim</string>
+
+    <string name="settings_desktop_header">Masaüstü</string>
+    <string name="settings_desktop_close_to_tray_title">Sistem tepsisinde çalışmaya devam et</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Pencere kapatıldığında ntfy arka planda çalışmaya devam eder, böylece bildirimler gelmeye devam eder</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Pencereyi kapatmak ntfy uygulamasını sonlandırır; bildirim alınmaz</string>
+    <string name="settings_desktop_autostart_title">Oturum açıldığında başlat</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy, oturum açtığınızda otomatik olarak (tepsiye küçültülmüş şekilde) başlar</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy otomatik olarak başlamaz</string>
+    <string name="settings_desktop_start_minimized_title">Küçültülmüş başlat</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Pencere başlangıçta gizlenir; tepsi simgesinden açabilirsiniz</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Pencere başlangıçta gösterilir</string>
+    <string name="settings_desktop_notification_settings_title">Sistem bildirim ayarları</string>
+    <string name="settings_desktop_notification_settings_summary">Sesler, Rahatsız Etmeyin ve açılır pencerelerin gösterimi (masaüstü ayarları)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Diğer programlar bildirimleri D-Bus sinyalleri aracılığıyla alabilir (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Gelen bildirimler için D-Bus sinyali gönderilmez</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Uygulamalar ntfy\'yi D-Bus üzerinden UnifiedPush dağıtıcısı olarak kullanabilir</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Uygulamalar ntfy\'yi UnifiedPush dağıtıcısı olarak kullanamaz</string>
+    <string name="settings_backup_restore_file_filter">ntfy yedeği</string>
+
+    <string name="detail_settings_icon_choose_title">Simge seç</string>
+    <string name="file_dialog_images">Resimler</string>
+    <string name="file_dialog_all_files">Tüm dosyalar</string>
+    <string name="file_dialog_certificates">Sertifikalar</string>
+    <string name="file_dialog_pkcs12">PKCS#12 dosyaları</string>
+
+    <string name="error_dbus_unavailable">Oturum veri yoluna bağlanılamıyor. Masaüstü bildirimleri, UnifiedPush ve genel yayınlar kullanılamıyor.</string>
+</resources>

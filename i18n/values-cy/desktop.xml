@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Adnewyddu</string>
+    <string name="share_pick_file">Atodi ffeil …</string>
+    <string name="main_menu_quit">Gadael</string>
+    <string name="main_menu_report_desktop_bug_title">Adrodd am wall yn yr ap bwrdd gwaith</string>
+
+    <string name="tray_show">Dangos ntfy</string>
+    <string name="tray_mute">Tewi hysbysiadau</string>
+    <string name="tray_unmute">Ailddechrau hysbysiadau</string>
+    <string name="tray_tooltip_new">Hysbysiadau newydd: %1$d</string>
+
+    <string name="settings_desktop_header">Bwrdd gwaith</string>
+    <string name="settings_desktop_close_to_tray_title">Parhau i redeg yn yr hambwrdd system</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Mae cau\'r ffenestr yn cadw ntfy i redeg yn y cefndir, felly bydd hysbysiadau\'n parhau i gyrraedd</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Mae cau\'r ffenestr yn gadael ntfy; ni fydd hysbysiadau\'n cael eu derbyn</string>
+    <string name="settings_desktop_autostart_title">Cychwyn wrth fewngofnodi</string>
+    <string name="settings_desktop_autostart_summary_enabled">Mae ntfy yn cychwyn yn awtomatig (wedi\'i leihau i\'r hambwrdd) pan fyddwch yn mewngofnodi</string>
+    <string name="settings_desktop_autostart_summary_disabled">Nid yw ntfy yn cychwyn yn awtomatig</string>
+    <string name="settings_desktop_start_minimized_title">Cychwyn wedi\'i leihau</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Mae\'r ffenestr wedi\'i chuddio wrth gychwyn; agorwch hi o eicon yr hambwrdd</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Mae\'r ffenestr yn cael ei dangos wrth gychwyn</string>
+    <string name="settings_desktop_notification_settings_title">Gosodiadau hysbysu\'r system</string>
+    <string name="settings_desktop_notification_settings_summary">Seiniau, Peidiwch ag Aflonyddu, a sut mae ffenestri naid yn cael eu dangos (gosodiadau\'r bwrdd gwaith)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Gall rhaglenni eraill dderbyn hysbysiadau drwy signalau D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Ni chaiff signalau D-Bus eu hanfon ar gyfer hysbysiadau sy\'n cyrraedd</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Gall apiau ddefnyddio ntfy fel dosbarthwr UnifiedPush drwy D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Ni all apiau ddefnyddio ntfy fel dosbarthwr UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Copi wrth gefn ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Dewis eicon</string>
+    <string name="file_dialog_images">Delweddau</string>
+    <string name="file_dialog_all_files">Pob ffeil</string>
+    <string name="file_dialog_certificates">Tystysgrifau</string>
+    <string name="file_dialog_pkcs12">Ffeiliau PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Methu cysylltu â bws y sesiwn. Nid yw hysbysiadau bwrdd gwaith, UnifiedPush a darllediadau ar gael.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Atualizar</string>
+    <string name="share_pick_file">Anexar arquivo …</string>
+    <string name="main_menu_quit">Sair</string>
+    <string name="main_menu_report_desktop_bug_title">Relatar um problema do app para desktop</string>
+
+    <string name="tray_show">Mostrar ntfy</string>
+    <string name="tray_mute">Silenciar notificações</string>
+    <string name="tray_unmute">Retomar notificações</string>
+    <string name="tray_tooltip_new">%1$d nova(s) notificação(ões)</string>
+
+    <string name="settings_desktop_header">Desktop</string>
+    <string name="settings_desktop_close_to_tray_title">Continuar em execução na bandeja do sistema</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Fechar a janela mantém o ntfy em execução em segundo plano, para que as notificações continuem chegando</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Fechar a janela encerra o ntfy; nenhuma notificação será recebida</string>
+    <string name="settings_desktop_autostart_title">Iniciar ao fazer login</string>
+    <string name="settings_desktop_autostart_summary_enabled">O ntfy inicia automaticamente (minimizado na bandeja) quando você faz login</string>
+    <string name="settings_desktop_autostart_summary_disabled">O ntfy não inicia automaticamente</string>
+    <string name="settings_desktop_start_minimized_title">Iniciar minimizado</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">A janela fica oculta na inicialização; abra-a pelo ícone da bandeja</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">A janela é exibida na inicialização</string>
+    <string name="settings_desktop_notification_settings_title">Configurações de notificação do sistema</string>
+    <string name="settings_desktop_notification_settings_summary">Sons, Não perturbe e como os pop-ups são exibidos (configurações do desktop)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Outros programas podem receber notificações via sinais D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Nenhum sinal D-Bus é enviado para notificações recebidas</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apps podem usar o ntfy como distribuidor UnifiedPush via D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apps não podem usar o ntfy como distribuidor UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Backup do ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Escolher ícone</string>
+    <string name="file_dialog_images">Imagens</string>
+    <string name="file_dialog_all_files">Todos os arquivos</string>
+    <string name="file_dialog_certificates">Certificados</string>
+    <string name="file_dialog_pkcs12">Arquivos PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Não foi possível conectar ao barramento de sessão. Notificações do desktop, UnifiedPush e transmissões não estão disponíveis.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Osvježi</string>
+    <string name="share_pick_file">Priloži datoteku …</string>
+    <string name="main_menu_quit">Izlaz</string>
+    <string name="main_menu_report_desktop_bug_title">Prijavi grešku u desktop aplikaciji</string>
+
+    <string name="tray_show">Prikaži ntfy</string>
+    <string name="tray_mute">Priguši obavijesti</string>
+    <string name="tray_unmute">Ponovno uključi obavijesti</string>
+    <string name="tray_tooltip_new">Novih obavijesti: %1$d</string>
+
+    <string name="settings_desktop_header">Radna površina</string>
+    <string name="settings_desktop_close_to_tray_title">Nastavi raditi u traci sustava</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Zatvaranjem prozora ntfy nastavlja raditi u pozadini, pa obavijesti i dalje stižu</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Zatvaranjem prozora ntfy se gasi; obavijesti se neće primati</string>
+    <string name="settings_desktop_autostart_title">Pokreni pri prijavi</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy se automatski pokreće (minimiziran u traku) pri prijavi</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy se ne pokreće automatski</string>
+    <string name="settings_desktop_start_minimized_title">Pokreni minimizirano</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Prozor je skriven pri pokretanju; otvori ga putem ikone u traci</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Prozor se prikazuje pri pokretanju</string>
+    <string name="settings_desktop_notification_settings_title">Postavke obavijesti sustava</string>
+    <string name="settings_desktop_notification_settings_summary">Zvukovi, način Ne ometaj i prikaz skočnih prozora (postavke radne površine)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Drugi programi mogu primati obavijesti putem D-Bus signala (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Za dolazne obavijesti ne šalju se D-Bus signali</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikacije mogu koristiti ntfy kao UnifiedPush distributera putem D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikacije ne mogu koristiti ntfy kao UnifiedPush distributera</string>
+    <string name="settings_backup_restore_file_filter">Sigurnosna kopija ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Odaberi ikonu</string>
+    <string name="file_dialog_images">Slike</string>
+    <string name="file_dialog_all_files">Sve datoteke</string>
+    <string name="file_dialog_certificates">Certifikati</string>
+    <string name="file_dialog_pkcs12">PKCS#12 datoteke</string>
+
+    <string name="error_dbus_unavailable">Nije moguće povezati se sa sabirnicom sesije. Obavijesti na radnoj površini, UnifiedPush i emitiranja nisu dostupni.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Odśwież</string>
+    <string name="share_pick_file">Załącz plik …</string>
+    <string name="main_menu_quit">Zakończ</string>
+    <string name="main_menu_report_desktop_bug_title">Zgłoś błąd aplikacji desktopowej</string>
+
+    <string name="tray_show">Pokaż ntfy</string>
+    <string name="tray_mute">Wycisz powiadomienia</string>
+    <string name="tray_unmute">Wznów powiadomienia</string>
+    <string name="tray_tooltip_new">Nowe powiadomienia: %1$d</string>
+
+    <string name="settings_desktop_header">Pulpit</string>
+    <string name="settings_desktop_close_to_tray_title">Działaj w zasobniku systemowym</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Zamknięcie okna pozostawia ntfy działający w tle, więc powiadomienia nadal docierają</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Zamknięcie okna kończy działanie ntfy; powiadomienia nie będą odbierane</string>
+    <string name="settings_desktop_autostart_title">Uruchamiaj po zalogowaniu</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy uruchamia się automatycznie (zminimalizowany do zasobnika) po zalogowaniu</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy nie uruchamia się automatycznie</string>
+    <string name="settings_desktop_start_minimized_title">Uruchamiaj zminimalizowany</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Okno jest ukryte po uruchomieniu; otwórz je ikoną w zasobniku</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Okno jest wyświetlane po uruchomieniu</string>
+    <string name="settings_desktop_notification_settings_title">Systemowe ustawienia powiadomień</string>
+    <string name="settings_desktop_notification_settings_summary">Dźwięki, tryb Nie przeszkadzać i sposób wyświetlania okienek (ustawienia pulpitu)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Inne programy mogą odbierać powiadomienia przez sygnały D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Dla przychodzących powiadomień nie są wysyłane sygnały D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikacje mogą używać ntfy jako dystrybutora UnifiedPush przez D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikacje nie mogą używać ntfy jako dystrybutora UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Kopia zapasowa ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Wybierz ikonę</string>
+    <string name="file_dialog_images">Obrazy</string>
+    <string name="file_dialog_all_files">Wszystkie pliki</string>
+    <string name="file_dialog_certificates">Certyfikaty</string>
+    <string name="file_dialog_pkcs12">Pliki PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Nie można połączyć się z magistralą sesji. Powiadomienia pulpitu, UnifiedPush i transmisje są niedostępne.</string>
+</resources>

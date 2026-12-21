@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Oppdater</string>
+    <string name="share_pick_file">Legg ved fil …</string>
+    <string name="main_menu_quit">Avslutt</string>
+    <string name="main_menu_report_desktop_bug_title">Rapporter en feil i skrivebordsappen</string>
+
+    <string name="tray_show">Vis ntfy</string>
+    <string name="tray_mute">Skru av varsler</string>
+    <string name="tray_unmute">Gjenoppta varsler</string>
+    <string name="tray_tooltip_new">Nye varsler: %1$d</string>
+
+    <string name="settings_desktop_header">Skrivebord</string>
+    <string name="settings_desktop_close_to_tray_title">Fortsett å kjøre i systemkurven</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Når vinduet lukkes, fortsetter ntfy å kjøre i bakgrunnen, slik at varsler fortsatt kommer frem</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Når vinduet lukkes, avsluttes ntfy; ingen varsler blir mottatt</string>
+    <string name="settings_desktop_autostart_title">Start ved innlogging</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy starter automatisk (minimert til systemkurven) når du logger inn</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy starter ikke automatisk</string>
+    <string name="settings_desktop_start_minimized_title">Start minimert</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Vinduet er skjult ved oppstart; åpne det fra ikonet i systemkurven</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Vinduet vises ved oppstart</string>
+    <string name="settings_desktop_notification_settings_title">Systemets varslingsinnstillinger</string>
+    <string name="settings_desktop_notification_settings_summary">Lyder, Ikke forstyrr og hvordan popup-vinduer vises (skrivebordsinnstillinger)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Andre programmer kan motta varsler via D-Bus-signaler (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Ingen D-Bus-signaler sendes for innkommende varsler</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apper kan bruke ntfy som UnifiedPush-distributør via D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apper kan ikke bruke ntfy som UnifiedPush-distributør</string>
+    <string name="settings_backup_restore_file_filter">ntfy-sikkerhetskopi</string>
+
+    <string name="detail_settings_icon_choose_title">Velg ikon</string>
+    <string name="file_dialog_images">Bilder</string>
+    <string name="file_dialog_all_files">Alle filer</string>
+    <string name="file_dialog_certificates">Sertifikater</string>
+    <string name="file_dialog_pkcs12">PKCS#12-filer</string>
+
+    <string name="error_dbus_unavailable">Kan ikke koble til øktbussen. Skrivebordsvarsler, UnifiedPush og kringkastinger er ikke tilgjengelige.</string>
+</resources>

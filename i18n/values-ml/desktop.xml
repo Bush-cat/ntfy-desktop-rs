@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">പുതുക്കുക</string>
+    <string name="share_pick_file">ഫയൽ അറ്റാച്ച് ചെയ്യുക …</string>
+    <string name="main_menu_quit">പുറത്തുകടക്കുക</string>
+    <string name="main_menu_report_desktop_bug_title">ഡെസ്ക്ടോപ്പ് ആപ്പിലെ ബഗ് റിപ്പോർട്ട് ചെയ്യുക</string>
+
+    <string name="tray_show">ntfy കാണിക്കുക</string>
+    <string name="tray_mute">അറിയിപ്പുകൾ നിശബ്ദമാക്കുക</string>
+    <string name="tray_unmute">അറിയിപ്പുകൾ പുനരാരംഭിക്കുക</string>
+    <string name="tray_tooltip_new">പുതിയ അറിയിപ്പുകൾ: %1$d</string>
+
+    <string name="settings_desktop_header">ഡെസ്ക്ടോപ്പ്</string>
+    <string name="settings_desktop_close_to_tray_title">സിസ്റ്റം ട്രേയിൽ പ്രവർത്തിപ്പിക്കുക</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">വിൻഡോ അടച്ചാലും ntfy പശ്ചാത്തലത്തിൽ പ്രവർത്തിക്കും, അതിനാൽ അറിയിപ്പുകൾ ലഭിച്ചുകൊണ്ടിരിക്കും</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">വിൻഡോ അടച്ചാൽ ntfy അവസാനിക്കും; അറിയിപ്പുകളൊന്നും ലഭിക്കില്ല</string>
+    <string name="settings_desktop_autostart_title">ലോഗിൻ ചെയ്യുമ്പോൾ ആരംഭിക്കുക</string>
+    <string name="settings_desktop_autostart_summary_enabled">നിങ്ങൾ ലോഗിൻ ചെയ്യുമ്പോൾ ntfy സ്വയമേവ (ട്രേയിലേക്ക് ചെറുതാക്കി) ആരംഭിക്കും</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy സ്വയമേവ ആരംഭിക്കില്ല</string>
+    <string name="settings_desktop_start_minimized_title">ചെറുതാക്കി ആരംഭിക്കുക</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">ആരംഭിക്കുമ്പോൾ വിൻഡോ മറച്ചിരിക്കും; ട്രേ ഐക്കണിൽ നിന്ന് അത് തുറക്കുക</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">ആരംഭിക്കുമ്പോൾ വിൻഡോ കാണിക്കും</string>
+    <string name="settings_desktop_notification_settings_title">സിസ്റ്റം അറിയിപ്പ് ക്രമീകരണങ്ങൾ</string>
+    <string name="settings_desktop_notification_settings_summary">ശബ്ദങ്ങൾ, ശല്യപ്പെടുത്തരുത്, പോപ്പ്അപ്പുകൾ കാണിക്കുന്ന രീതി (ഡെസ്ക്ടോപ്പ് ക്രമീകരണങ്ങൾ)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">മറ്റ് പ്രോഗ്രാമുകൾക്ക് D-Bus സിഗ്നലുകൾ വഴി അറിയിപ്പുകൾ ലഭിക്കും (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">വരുന്ന അറിയിപ്പുകൾക്ക് D-Bus സിഗ്നലുകളൊന്നും അയയ്ക്കില്ല</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">ആപ്പുകൾക്ക് D-Bus വഴി ntfy-യെ UnifiedPush ഡിസ്ട്രിബ്യൂട്ടറായി ഉപയോഗിക്കാം</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">ആപ്പുകൾക്ക് ntfy-യെ UnifiedPush ഡിസ്ട്രിബ്യൂട്ടറായി ഉപയോഗിക്കാനാവില്ല</string>
+    <string name="settings_backup_restore_file_filter">ntfy ബാക്കപ്പ്</string>
+
+    <string name="detail_settings_icon_choose_title">ഐക്കൺ തിരഞ്ഞെടുക്കുക</string>
+    <string name="file_dialog_images">ചിത്രങ്ങൾ</string>
+    <string name="file_dialog_all_files">എല്ലാ ഫയലുകളും</string>
+    <string name="file_dialog_certificates">സർട്ടിഫിക്കറ്റുകൾ</string>
+    <string name="file_dialog_pkcs12">PKCS#12 ഫയലുകൾ</string>
+
+    <string name="error_dbus_unavailable">സെഷൻ ബസിലേക്ക് കണക്റ്റ് ചെയ്യാനാകുന്നില്ല. ഡെസ്ക്ടോപ്പ് അറിയിപ്പുകൾ, UnifiedPush, ബ്രോഡ്കാസ്റ്റുകൾ എന്നിവ ലഭ്യമല്ല.</string>
+</resources>

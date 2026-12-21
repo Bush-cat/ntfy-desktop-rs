@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Atualizar</string>
+    <string name="share_pick_file">Anexar ficheiro …</string>
+    <string name="main_menu_quit">Sair</string>
+    <string name="main_menu_report_desktop_bug_title">Reportar um problema da aplicação para computador</string>
+
+    <string name="tray_show">Mostrar ntfy</string>
+    <string name="tray_mute">Silenciar notificações</string>
+    <string name="tray_unmute">Retomar notificações</string>
+    <string name="tray_tooltip_new">%1$d notificação(ões) nova(s)</string>
+
+    <string name="settings_desktop_header">Ambiente de trabalho</string>
+    <string name="settings_desktop_close_to_tray_title">Manter em execução na bandeja do sistema</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Fechar a janela mantém o ntfy em execução em segundo plano, para que as notificações continuem a chegar</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Fechar a janela encerra o ntfy; não serão recebidas notificações</string>
+    <string name="settings_desktop_autostart_title">Iniciar ao iniciar sessão</string>
+    <string name="settings_desktop_autostart_summary_enabled">O ntfy inicia automaticamente (minimizado na bandeja) ao iniciar sessão</string>
+    <string name="settings_desktop_autostart_summary_disabled">O ntfy não inicia automaticamente</string>
+    <string name="settings_desktop_start_minimized_title">Iniciar minimizado</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">A janela fica oculta no arranque; abra-a a partir do ícone na bandeja</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">A janela é mostrada no arranque</string>
+    <string name="settings_desktop_notification_settings_title">Configurações de notificações do sistema</string>
+    <string name="settings_desktop_notification_settings_summary">Sons, Não incomodar e como são mostrados os pop-ups (configurações do ambiente de trabalho)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Outros programas podem receber notificações através de sinais D-Bus (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Não são enviados sinais D-Bus para as notificações recebidas</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">As aplicações podem usar o ntfy como distribuidora UnifiedPush através de D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">As aplicações não podem usar o ntfy como distribuidora UnifiedPush</string>
+    <string name="settings_backup_restore_file_filter">Cópia de segurança do ntfy</string>
+
+    <string name="detail_settings_icon_choose_title">Escolher ícone</string>
+    <string name="file_dialog_images">Imagens</string>
+    <string name="file_dialog_all_files">Todos os ficheiros</string>
+    <string name="file_dialog_certificates">Certificados</string>
+    <string name="file_dialog_pkcs12">Ficheiros PKCS#12</string>
+
+    <string name="error_dbus_unavailable">Não foi possível ligar ao bus de sessão. As notificações do ambiente de trabalho, o UnifiedPush e as transmissões não estão disponíveis.</string>
+</resources>

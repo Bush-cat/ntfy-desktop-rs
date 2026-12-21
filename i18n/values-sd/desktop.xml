@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">تازو ڪريو</string>
+    <string name="share_pick_file">فائل منسلڪ ڪريو …</string>
+    <string name="main_menu_quit">بند ڪريو</string>
+    <string name="main_menu_report_desktop_bug_title">ڊيسڪٽاپ ايپ جي خرابي جي رپورٽ ڪريو</string>
+
+    <string name="tray_show">ntfy ڏيکاريو</string>
+    <string name="tray_mute">اطلاع خاموش ڪريو</string>
+    <string name="tray_unmute">اطلاع ٻيهر شروع ڪريو</string>
+    <string name="tray_tooltip_new">%1$d نوان اطلاع</string>
+
+    <string name="settings_desktop_header">ڊيسڪٽاپ</string>
+    <string name="settings_desktop_close_to_tray_title">سسٽم ٽري ۾ هلندو رهي</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">ونڊو بند ڪرڻ سان ntfy پس منظر ۾ هلندو رهندو، تنهنڪري اطلاع ايندا رهندا</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">ونڊو بند ڪرڻ سان ntfy بند ٿي ويندو؛ ڪو به اطلاع نه ملندو</string>
+    <string name="settings_desktop_autostart_title">لاگ ان تي شروع ڪريو</string>
+    <string name="settings_desktop_autostart_summary_enabled">جڏهن توهان لاگ ان ٿيو ٿا ته ntfy پاڻمرادو شروع ٿئي ٿو (ٽري ۾ ننڍو ٿيل)</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy پاڻمرادو شروع نٿو ٿئي</string>
+    <string name="settings_desktop_start_minimized_title">ننڍو ڪري شروع ڪريو</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">شروع ٿيڻ تي ونڊو لڪيل رهي ٿي؛ ان کي ٽري آئڪن مان کوليو</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">شروع ٿيڻ تي ونڊو ڏيکاري وڃي ٿي</string>
+    <string name="settings_desktop_notification_settings_title">سسٽم اطلاع جون سيٽنگون</string>
+    <string name="settings_desktop_notification_settings_summary">آواز، تنگ نه ڪريو، ۽ پاپ اپ ڪيئن ڏيکاريا وڃن (ڊيسڪٽاپ سيٽنگون)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">ٻيا پروگرام D-Bus سگنلن ذريعي اطلاع حاصل ڪري سگهن ٿا (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">ايندڙ اطلاعن لاءِ ڪو به D-Bus سگنل نه موڪليو ويندو</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">ايپس D-Bus ذريعي ntfy کي UnifiedPush ڊسٽريبيوٽر طور استعمال ڪري سگهن ٿيون</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">ايپس ntfy کي UnifiedPush ڊسٽريبيوٽر طور استعمال نٿيون ڪري سگهن</string>
+    <string name="settings_backup_restore_file_filter">ntfy بيڪ اپ</string>
+
+    <string name="detail_settings_icon_choose_title">آئڪن چونڊيو</string>
+    <string name="file_dialog_images">تصويرون</string>
+    <string name="file_dialog_all_files">سڀ فائلون</string>
+    <string name="file_dialog_certificates">سرٽيفڪيٽ</string>
+    <string name="file_dialog_pkcs12">PKCS#12 فائلون</string>
+
+    <string name="error_dbus_unavailable">سيشن بس سان ڳنڍجي نٿو سگهجي. ڊيسڪٽاپ اطلاع، UnifiedPush ۽ براڊڪاسٽ دستياب نه آهن.</string>
+</resources>

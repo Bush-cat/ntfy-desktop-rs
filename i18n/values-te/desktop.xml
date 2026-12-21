@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">రిఫ్రెష్ చేయి</string>
+    <string name="share_pick_file">ఫైల్ జోడించు …</string>
+    <string name="main_menu_quit">నిష్క్రమించు</string>
+    <string name="main_menu_report_desktop_bug_title">డెస్క్‌టాప్ యాప్ బగ్‌ను నివేదించు</string>
+
+    <string name="tray_show">ntfy చూపించు</string>
+    <string name="tray_mute">నోటిఫికేషన్‌లను మ్యూట్ చేయి</string>
+    <string name="tray_unmute">నోటిఫికేషన్‌లను పునఃప్రారంభించు</string>
+    <string name="tray_tooltip_new">కొత్త నోటిఫికేషన్‌లు: %1$d</string>
+
+    <string name="settings_desktop_header">డెస్క్‌టాప్</string>
+    <string name="settings_desktop_close_to_tray_title">సిస్టమ్ ట్రేలో నడుస్తూ ఉంచు</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">విండోను మూసివేసినా ntfy నేపథ్యంలో నడుస్తుంది, కాబట్టి నోటిఫికేషన్‌లు వస్తూనే ఉంటాయి</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">విండోను మూసివేస్తే ntfy నిష్క్రమిస్తుంది; నోటిఫికేషన్‌లు ఏవీ అందవు</string>
+    <string name="settings_desktop_autostart_title">లాగిన్ అయినప్పుడు ప్రారంభించు</string>
+    <string name="settings_desktop_autostart_summary_enabled">మీరు లాగిన్ అయినప్పుడు ntfy ఆటోమేటిక్‌గా (ట్రేకి కనిష్ఠీకరించబడి) ప్రారంభమవుతుంది</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy ఆటోమేటిక్‌గా ప్రారంభం కాదు</string>
+    <string name="settings_desktop_start_minimized_title">కనిష్ఠీకరించి ప్రారంభించు</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">ప్రారంభంలో విండో దాచబడుతుంది; ట్రే ఐకాన్ నుండి దాన్ని తెరవండి</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">ప్రారంభంలో విండో చూపబడుతుంది</string>
+    <string name="settings_desktop_notification_settings_title">సిస్టమ్ నోటిఫికేషన్ సెట్టింగ్‌లు</string>
+    <string name="settings_desktop_notification_settings_summary">శబ్దాలు, అంతరాయం కలిగించవద్దు, పాపప్‌లు ఎలా చూపబడతాయి (డెస్క్‌టాప్ సెట్టింగ్‌లు)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">ఇతర ప్రోగ్రామ్‌లు D-Bus సిగ్నల్‌ల ద్వారా నోటిఫికేషన్‌లను పొందవచ్చు (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">వచ్చే నోటిఫికేషన్‌ల కోసం D-Bus సిగ్నల్‌లు ఏవీ పంపబడవు</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">యాప్‌లు D-Bus ద్వారా ntfyని UnifiedPush డిస్ట్రిబ్యూటర్‌గా ఉపయోగించవచ్చు</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">యాప్‌లు ntfyని UnifiedPush డిస్ట్రిబ్యూటర్‌గా ఉపయోగించలేవు</string>
+    <string name="settings_backup_restore_file_filter">ntfy బ్యాకప్</string>
+
+    <string name="detail_settings_icon_choose_title">ఐకాన్ ఎంచుకో</string>
+    <string name="file_dialog_images">చిత్రాలు</string>
+    <string name="file_dialog_all_files">అన్ని ఫైల్‌లు</string>
+    <string name="file_dialog_certificates">సర్టిఫికెట్‌లు</string>
+    <string name="file_dialog_pkcs12">PKCS#12 ఫైల్‌లు</string>
+
+    <string name="error_dbus_unavailable">సెషన్ బస్‌కు కనెక్ట్ కాలేకపోయింది. డెస్క్‌టాప్ నోటిఫికేషన్‌లు, UnifiedPush మరియు బ్రాడ్‌కాస్ట్‌లు అందుబాటులో లేవు.</string>
+</resources>

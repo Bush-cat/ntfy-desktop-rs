@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Uppdatera</string>
+    <string name="share_pick_file">Bifoga fil …</string>
+    <string name="main_menu_quit">Avsluta</string>
+    <string name="main_menu_report_desktop_bug_title">Rapportera ett fel i skrivbordsappen</string>
+
+    <string name="tray_show">Visa ntfy</string>
+    <string name="tray_mute">Tysta notiser</string>
+    <string name="tray_unmute">Återuppta notiser</string>
+    <string name="tray_tooltip_new">Nya notiser: %1$d</string>
+
+    <string name="settings_desktop_header">Skrivbord</string>
+    <string name="settings_desktop_close_to_tray_title">Fortsätt köra i systemfältet</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">När fönstret stängs fortsätter ntfy att köra i bakgrunden, så att notiser fortsätter komma in</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">När fönstret stängs avslutas ntfy; inga notiser tas emot</string>
+    <string name="settings_desktop_autostart_title">Starta vid inloggning</string>
+    <string name="settings_desktop_autostart_summary_enabled">ntfy startar automatiskt (minimerad till systemfältet) när du loggar in</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy startar inte automatiskt</string>
+    <string name="settings_desktop_start_minimized_title">Starta minimerad</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Fönstret döljs vid start; öppna det via ikonen i systemfältet</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Fönstret visas vid start</string>
+    <string name="settings_desktop_notification_settings_title">Systemets notisinställningar</string>
+    <string name="settings_desktop_notification_settings_summary">Ljud, Stör inte och hur popup-fönster visas (skrivbordsinställningar)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Andra program kan ta emot notiser via D-Bus-signaler (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Inga D-Bus-signaler skickas för inkommande notiser</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Appar kan använda ntfy som UnifiedPush-distributör via D-Bus</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Appar kan inte använda ntfy som UnifiedPush-distributör</string>
+    <string name="settings_backup_restore_file_filter">ntfy-säkerhetskopia</string>
+
+    <string name="detail_settings_icon_choose_title">Välj ikon</string>
+    <string name="file_dialog_images">Bilder</string>
+    <string name="file_dialog_all_files">Alla filer</string>
+    <string name="file_dialog_certificates">Certifikat</string>
+    <string name="file_dialog_pkcs12">PKCS#12-filer</string>
+
+    <string name="error_dbus_unavailable">Kan inte ansluta till sessionsbussen. Skrivbordsnotiser, UnifiedPush och sändningar är inte tillgängliga.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings that only exist in the Linux desktop app. -->
+<resources>
+    <string name="main_menu_refresh">Yangilash</string>
+    <string name="share_pick_file">Fayl biriktirish …</string>
+    <string name="main_menu_quit">Chiqish</string>
+    <string name="main_menu_report_desktop_bug_title">Ish stoli ilovasidagi xatolik haqida xabar berish</string>
+
+    <string name="tray_show">ntfy-ni ko‘rsatish</string>
+    <string name="tray_mute">Bildirishnomalar ovozini o‘chirish</string>
+    <string name="tray_unmute">Bildirishnomalarni davom ettirish</string>
+    <string name="tray_tooltip_new">Yangi bildirishnomalar: %1$d</string>
+
+    <string name="settings_desktop_header">Ish stoli</string>
+    <string name="settings_desktop_close_to_tray_title">Tizim tokchasida ishlashda davom etish</string>
+    <string name="settings_desktop_close_to_tray_summary_enabled">Oyna yopilganda ntfy fonda ishlashda davom etadi, shuning uchun bildirishnomalar kelaveradi</string>
+    <string name="settings_desktop_close_to_tray_summary_disabled">Oyna yopilganda ntfy ishini tugatadi; bildirishnomalar qabul qilinmaydi</string>
+    <string name="settings_desktop_autostart_title">Tizimga kirishda ishga tushirish</string>
+    <string name="settings_desktop_autostart_summary_enabled">Tizimga kirganingizda ntfy avtomatik ishga tushadi (tokchaga yig‘ilgan holda)</string>
+    <string name="settings_desktop_autostart_summary_disabled">ntfy avtomatik ishga tushmaydi</string>
+    <string name="settings_desktop_start_minimized_title">Yig‘ilgan holda ishga tushirish</string>
+    <string name="settings_desktop_start_minimized_summary_enabled">Ishga tushganda oyna yashiriladi; uni tokchadagi belgidan oching</string>
+    <string name="settings_desktop_start_minimized_summary_disabled">Ishga tushganda oyna ko‘rsatiladi</string>
+    <string name="settings_desktop_notification_settings_title">Tizim bildirishnoma sozlamalari</string>
+    <string name="settings_desktop_notification_settings_summary">Tovushlar, “Bezovta qilinmasin” va qalqib chiquvchi oynalar ko‘rinishi (ish stoli sozlamalari)</string>
+    <string name="settings_advanced_broadcast_summary_enabled_linux">Boshqa dasturlar bildirishnomalarni D-Bus signallari orqali qabul qilishi mumkin (ntfy.desktop.rs)</string>
+    <string name="settings_advanced_broadcast_summary_disabled_linux">Kiruvchi bildirishnomalar uchun D-Bus signallari yuborilmaydi</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled_linux">Ilovalar D-Bus orqali ntfy-dan UnifiedPush distribyutori sifatida foydalanishi mumkin</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled_linux">Ilovalar ntfy-dan UnifiedPush distribyutori sifatida foydalana olmaydi</string>
+    <string name="settings_backup_restore_file_filter">ntfy zaxira nusxasi</string>
+
+    <string name="detail_settings_icon_choose_title">Belgini tanlash</string>
+    <string name="file_dialog_images">Rasmlar</string>
+    <string name="file_dialog_all_files">Barcha fayllar</string>
+    <string name="file_dialog_certificates">Sertifikatlar</string>
+    <string name="file_dialog_pkcs12">PKCS#12 fayllari</string>
+
+    <string name="error_dbus_unavailable">Seans shinasiga ulanib bo‘lmadi. Ish stoli bildirishnomalari, UnifiedPush va translyatsiyalar mavjud emas.</string>
+</resources>
