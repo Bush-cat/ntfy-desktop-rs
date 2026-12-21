@@ -9,3 +9,8 @@
 
 # Mac files
 .DS_Store
+
+# makepkg build files
+/packaging/aur/*
+!/packaging/aur/PKGBUILD
+!/packaging/aur/.SRCINFO

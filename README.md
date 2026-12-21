@@ -25,6 +25,12 @@ chmod +x ntfy-desktop-rs-*.AppImage
 ./ntfy-desktop-rs-*.AppImage
 ```
 
+On Arch Linux, build the package from [packaging/aur](packaging/aur/PKGBUILD):
+
+```sh
+cd packaging/aur && makepkg -si
+```
+
 Or build it from source (Rust 1.95+):
 
 ```sh
