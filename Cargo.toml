@@ -1,6 +1,6 @@
 [package]
 name = "ntfy-desktop-rs"
-version = "1.25.2"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 description = "Desktop client for ntfy (https://ntfy.sh): subscribe to topics and receive push notifications"

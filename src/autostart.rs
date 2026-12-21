@@ -18,8 +18,11 @@ pub fn set_enabled(enabled: bool) -> anyhow::Result<()> {
     let file =
         autostart_file().ok_or_else(|| anyhow::anyhow!("cannot determine config directory"))?;
     if enabled {
-        // Prefer the installed command so the entry survives package upgrades; fall back to this binary
-        let exec = if std::path::Path::new("/usr/bin/ntfy-desktop-rs").exists() {
+        // In an AppImage the binary lives in a temporary mount, so start the AppImage file itself. Otherwise prefer
+        // the installed command so the entry survives package upgrades, and fall back to this binary.
+        let exec = if let Some(appimage) = std::env::var_os("APPIMAGE") {
+            appimage.to_string_lossy().to_string()
+        } else if std::path::Path::new("/usr/bin/ntfy-desktop-rs").exists() {
             "/usr/bin/ntfy-desktop-rs".to_string()
         } else {
             std::env::current_exe()?.to_string_lossy().to_string()

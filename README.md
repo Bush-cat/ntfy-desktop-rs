@@ -17,7 +17,15 @@ topics on ntfy.sh or your own server, get desktop notifications, read the messag
 - All translations of the Android app
 
 ## Install
-Build it from source (Rust 1.95+):
+Download the AppImage for your architecture (x86_64 or aarch64) from the
+[releases](https://github.com/Bush-cat/ntfy-desktop-rs/releases), make it executable and run it:
+
+```sh
+chmod +x ntfy-desktop-rs-*.AppImage
+./ntfy-desktop-rs-*.AppImage
+```
+
+Or build it from source (Rust 1.95+):
 
 ```sh
 cargo build --release
@@ -62,6 +70,14 @@ Set `NTFY_LOG=debug` to see debug output.
 ## Development
 Run the tests with `cargo test`. The translations in `i18n/` come from the Android app; strings that only exist in the
 desktop app are in `i18n/values/desktop.xml`.
+
+Pushing a version tag builds the AppImages and creates a GitHub release with the commits since the previous tag:
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+To build an AppImage locally: `cargo build --release && packaging/appimage/build.sh`.
 
 ## Credits
 [ntfy](https://github.com/binwiederhier/ntfy) was created by [Philipp C. Heckel](https://heckel.io). This app is based on the
