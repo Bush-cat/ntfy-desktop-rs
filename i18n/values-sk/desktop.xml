@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikácie môžu používať ntfy ako distribútor UnifiedPush cez D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikácie nemôžu používať ntfy ako distribútor UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">Záloha ntfy</string>
+    <string name="detail_test_message_desktop">Toto je testovacie oznámenie z ntfy-desktop-rs. Má úroveň priority %1$d. Ak pošlete ďalšie, môže vyzerať inak.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Ikona odberu (kliknutím na ňu ho odstránite)</string>
 
     <string name="detail_settings_icon_choose_title">Vybrať ikonu</string>
     <string name="file_dialog_images">Obrázky</string>

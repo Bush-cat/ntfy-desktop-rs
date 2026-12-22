@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">앱이 D-Bus를 통해 ntfy를 UnifiedPush 배포자로 사용할 수 있습니다</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">앱이 ntfy를 UnifiedPush 배포자로 사용할 수 없습니다</string>
     <string name="settings_backup_restore_file_filter">ntfy 백업</string>
+    <string name="detail_test_message_desktop">이것은 ntfy-desktop-rs에서 보낸 시험용 알림입니다. 우선순위는 %1$d입니다. 다시 알림을 보낸다면 다르게 보일 수 있습니다.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">구독 아이콘 (클릭해서 제거)</string>
 
     <string name="detail_settings_icon_choose_title">아이콘 선택</string>
     <string name="file_dialog_images">이미지</string>

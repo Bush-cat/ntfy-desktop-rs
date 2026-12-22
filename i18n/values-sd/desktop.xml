@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">ايپس D-Bus ذريعي ntfy کي UnifiedPush ڊسٽريبيوٽر طور استعمال ڪري سگهن ٿيون</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">ايپس ntfy کي UnifiedPush ڊسٽريبيوٽر طور استعمال نٿيون ڪري سگهن</string>
     <string name="settings_backup_restore_file_filter">ntfy بيڪ اپ</string>
+    <string name="detail_test_message_desktop">هي ntfy-desktop-rs کان هڪ آزمائشي اطلاع آهي. ان جي ترجيح جو درجو %1$d آهي. جيڪڏهن توهان ٻيو موڪليو، ته اهو مختلف نظر اچي سگهي ٿو.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">رڪنيت آئڪن (هٽائڻ لاءِ ڪلڪ ڪريو)</string>
 
     <string name="detail_settings_icon_choose_title">آئڪن چونڊيو</string>
     <string name="file_dialog_images">تصويرون</string>

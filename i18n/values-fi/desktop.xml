@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Sovellukset voivat käyttää ntfy:tä UnifiedPush-jakelijana D-Busin kautta</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Sovellukset eivät voi käyttää ntfy:tä UnifiedPush-jakelijana</string>
     <string name="settings_backup_restore_file_filter">ntfy-varmuuskopio</string>
+    <string name="detail_test_message_desktop">Tämä on testi-ilmoitus ntfy-desktop-rs-sovelluksesta. Sillä on prioriteettitaso %1$d. Jos lähetät toisen, se voi näyttää erilaiselta.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Kuvake (napsauta poistaaksesi)</string>
 
     <string name="detail_settings_icon_choose_title">Valitse kuvake</string>
     <string name="file_dialog_images">Kuvat</string>

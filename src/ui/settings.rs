@@ -436,10 +436,7 @@ fn main_rows(ui: &Ui) -> Vec<PrefRow> {
     rows.push(item(
         "Version",
         tr("settings_about_version_title"),
-        trf(
-            "settings_about_version_format",
-            &[&VERSION, &"ntfy-desktop-rs"],
-        ),
+        format!("ntfy-desktop-rs {VERSION}"),
     ));
     rows
 }
@@ -705,10 +702,7 @@ fn clicked_main(ui: &Rc<Ui>, key: &str) {
             ui.toast(tr("settings_advanced_clear_logs_deleted_toast"));
         }
         "Version" => {
-            let v = trf(
-                "settings_about_version_format",
-                &[&VERSION, &"ntfy-desktop-rs"],
-            );
+            let v = format!("ntfy-desktop-rs {VERSION}");
             super::copy_to_clipboard(&v);
             ui.toast(tr("common_copied_to_clipboard"));
         }
@@ -900,7 +894,7 @@ fn subscription_rows(ui: &Ui, s: &Subscription) -> Vec<PrefRow> {
                 has_icon: true,
                 ..item(
                     "SubscriptionIconRemove",
-                    tr("detail_settings_appearance_icon_remove_title"),
+                    tr("detail_settings_appearance_icon_remove_title_desktop"),
                     tr("detail_settings_appearance_icon_remove_summary"),
                 )
             }),

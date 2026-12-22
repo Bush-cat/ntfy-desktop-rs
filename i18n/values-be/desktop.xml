@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Праграмы могуць выкарыстоўваць ntfy як дыстрыб\'ютар UnifiedPush праз D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Праграмы не могуць выкарыстоўваць ntfy як дыстрыб\'ютар UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">Рэзервовая копія ntfy</string>
+    <string name="detail_test_message_desktop">Гэта тэставае апавяшчэнне ад ntfy-desktop-rs. Яно мае ўзровень прыярытэту %1$d. Калі вы адправіце яшчэ адно, яно можа выглядаць інакш.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Значок падпіскі (націсніце, каб выдаліць)</string>
 
     <string name="detail_settings_icon_choose_title">Выбраць значок</string>
     <string name="file_dialog_images">Выявы</string>

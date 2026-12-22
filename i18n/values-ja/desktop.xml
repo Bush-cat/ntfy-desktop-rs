@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">アプリはD-Bus経由でntfyをUnifiedPushディストリビュータとして利用できます</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">アプリはntfyをUnifiedPushディストリビュータとして利用できません</string>
     <string name="settings_backup_restore_file_filter">ntfyバックアップ</string>
+    <string name="detail_test_message_desktop">これはntfy-desktop-rsからのテスト通知です。優先度は%1$dです。もう一通送ると見た目が変わります。</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">購読アイコン (クリックして削除)</string>
 
     <string name="detail_settings_icon_choose_title">アイコンを選択</string>
     <string name="file_dialog_images">画像</string>

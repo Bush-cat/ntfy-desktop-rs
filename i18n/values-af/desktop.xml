@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Toepassings kan ntfy via D-Bus as UnifiedPush-verspreider gebruik</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Toepassings kan nie ntfy as UnifiedPush-verspreider gebruik nie</string>
     <string name="settings_backup_restore_file_filter">ntfy-rugsteun</string>
+    <string name="detail_test_message_desktop">Dit is \'n toetskennisgewing van ntfy-desktop-rs. Dit het prioriteitsvlak %1$d. As jy nog een stuur, kan dit anders lyk.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Intekening-ikoon (klik om te verwyder)</string>
 
     <string name="detail_settings_icon_choose_title">Kies ikoon</string>
     <string name="file_dialog_images">Prente</string>

@@ -723,7 +723,7 @@ fn send_test(ui: &Rc<Ui>, sub: &Subscription) {
     } else {
         String::new()
     };
-    let message = trf("detail_test_message", &[&priority]);
+    let message = trf("detail_test_message_desktop", &[&priority]);
     let p = crate::api::PublishParams {
         message,
         title,

@@ -8,7 +8,7 @@ use std::time::Duration;
 
 pub fn user_agent() -> String {
     format!(
-        "ntfy/{} (ntfy-desktop-rs; Linux; {})",
+        "ntfy-desktop-rs/{} (Linux; {})",
         crate::util::VERSION,
         std::env::consts::ARCH
     )

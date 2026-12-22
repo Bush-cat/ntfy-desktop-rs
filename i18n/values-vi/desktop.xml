@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Ứng dụng có thể dùng ntfy làm nhà phân phối UnifiedPush qua D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Ứng dụng không thể dùng ntfy làm nhà phân phối UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">Bản sao lưu ntfy</string>
+    <string name="detail_test_message_desktop">Thông báo thử nghiệm từ ntfy-desktop-rs. Mức ưu tiên %1$d. Gửi thêm có thể khác.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Biểu tượng chủ đề (Nhấp để xóa)</string>
 
     <string name="detail_settings_icon_choose_title">Chọn biểu tượng</string>
     <string name="file_dialog_images">Hình ảnh</string>

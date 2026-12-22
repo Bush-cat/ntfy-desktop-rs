@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Rakendused saavad D-Busi kaudu kasutada ntfy\'d UnifiedPushi levitajana</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Rakendused ei saa kasutada ntfy\'d UnifiedPushi levitajana</string>
     <string name="settings_backup_restore_file_filter">ntfy varukoopia</string>
+    <string name="detail_test_message_desktop">See on testteavitus rakendusest ntfy-desktop-rs. Tema prioriteet on %1$d. Järgmine saadetud katse võib näha välja teistmoodi.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Tellimuste ikoon (eemaldamiseks klõpsa)</string>
 
     <string name="detail_settings_icon_choose_title">Vali ikoon</string>
     <string name="file_dialog_images">Pildid</string>

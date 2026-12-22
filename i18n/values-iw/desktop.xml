@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">יישומונים יכולים להשתמש ב־ntfy כמפיץ UnifiedPush דרך D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">יישומונים לא יכולים להשתמש ב־ntfy כמפיץ UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">גיבוי ntfy</string>
+    <string name="detail_test_message_desktop">זאת התראת בדיקה מ־ntfy-desktop-rs. רמת העדיפות שלו היא %1$d. אם תישלח התראה נוספת היא עשויה להיראות אחרת.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">סמל מינוי (לחיצה להסרה)</string>
 
     <string name="detail_settings_icon_choose_title">בחירת סמל</string>
     <string name="file_dialog_images">תמונות</string>

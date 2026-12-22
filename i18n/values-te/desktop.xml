@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">యాప్‌లు D-Bus ద్వారా ntfyని UnifiedPush డిస్ట్రిబ్యూటర్‌గా ఉపయోగించవచ్చు</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">యాప్‌లు ntfyని UnifiedPush డిస్ట్రిబ్యూటర్‌గా ఉపయోగించలేవు</string>
     <string name="settings_backup_restore_file_filter">ntfy బ్యాకప్</string>
+    <string name="detail_test_message_desktop">ఇది ntfy-desktop-rs నుండి వచ్చిన పరీక్ష నోటిఫికేషన్. దీనికి స్థాయి %1$d ప్రాధాన్యత ఉంది. మీరు మరొకటి పంపితే, అది వేరేలా కనిపించవచ్చు.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">సబ్‌స్క్రిప్షన్ ఐకాన్ (తీసివేయడానికి క్లిక్ చేయండి)</string>
 
     <string name="detail_settings_icon_choose_title">ఐకాన్ ఎంచుకో</string>
     <string name="file_dialog_images">చిత్రాలు</string>

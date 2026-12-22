@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Lietotnes var izmantot ntfy kā UnifiedPush izplatītāju, izmantojot D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Lietotnes nevar izmantot ntfy kā UnifiedPush izplatītāju</string>
     <string name="settings_backup_restore_file_filter">ntfy rezerves kopija</string>
+    <string name="detail_test_message_desktop">Šis ir testa paziņojums no ntfy-desktop-rs. Tā prioritātes līmenis ir %1$d. Ja nosūtīsiet vēl vienu, tas var izskatīties citādi.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Abonementa ikona (noklikšķiniet, lai noņemtu)</string>
 
     <string name="detail_settings_icon_choose_title">Izvēlēties ikonu</string>
     <string name="file_dialog_images">Attēli</string>

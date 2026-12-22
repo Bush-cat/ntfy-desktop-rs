@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">應用程式可透過 D-Bus 使用 ntfy 分送 UnifiedPush 通知</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">應用程式無法使用 ntfy 分送 UnifiedPush 通知</string>
     <string name="settings_backup_restore_file_filter">ntfy 備份</string>
+    <string name="detail_test_message_desktop">這是 ntfy-desktop-rs 傳送的測試通知。優先順序為 %1$d。如果你再傳送一則訊息，顯示方式可能會不同。</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">訂閱圖示（按一下可刪除）</string>
 
     <string name="detail_settings_icon_choose_title">選擇圖示</string>
     <string name="file_dialog_images">圖片</string>

@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">แอปสามารถใช้ ntfy เป็นตัวกระจาย UnifiedPush ผ่าน D-Bus ได้</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">แอปไม่สามารถใช้ ntfy เป็นตัวกระจาย UnifiedPush ได้</string>
     <string name="settings_backup_restore_file_filter">ข้อมูลสำรอง ntfy</string>
+    <string name="detail_test_message_desktop">นี่คือการแจ้งเตือนทดสอบจาก ntfy-desktop-rs มีลำดับความสำคัญระดับ %1$d หากคุณส่งอีกครั้ง อาจแสดงผลต่างออกไป</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">ไอคอนการสมัครรับ (คลิกเพื่อลบ)</string>
 
     <string name="detail_settings_icon_choose_title">เลือกไอคอน</string>
     <string name="file_dialog_images">รูปภาพ</string>

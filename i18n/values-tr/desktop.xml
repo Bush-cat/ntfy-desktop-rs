@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Uygulamalar ntfy\'yi D-Bus üzerinden UnifiedPush dağıtıcısı olarak kullanabilir</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Uygulamalar ntfy\'yi UnifiedPush dağıtıcısı olarak kullanamaz</string>
     <string name="settings_backup_restore_file_filter">ntfy yedeği</string>
+    <string name="detail_test_message_desktop">Bu, ntfy-desktop-rs uygulamasından bir test bildirimidir. %1$d seviyesinde önceliğe sahiptir. Başka bir tane gönderirseniz, farklı görünebilir.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Abonelik simgesi (kaldırmak için tıklayın)</string>
 
     <string name="detail_settings_icon_choose_title">Simge seç</string>
     <string name="file_dialog_images">Resimler</string>

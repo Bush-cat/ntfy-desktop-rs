@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikacije lahko uporabljajo ntfy kot distributerja UnifiedPush prek D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikacije ne morejo uporabljati ntfy kot distributerja UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">Varnostna kopija ntfy</string>
+    <string name="detail_test_message_desktop">To je preizkusno obvestilo iz ntfy-desktop-rs. Ima prioriteto stopnje %1$d. Če pošljete še eno, je lahko videti drugače.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Ikona naročnine (kliknite za odstranitev)</string>
 
     <string name="detail_settings_icon_choose_title">Izberi ikono</string>
     <string name="file_dialog_images">Slike</string>

@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">يمكن للتطبيقات استخدام ntfy كموزّع UnifiedPush عبر D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">لا يمكن للتطبيقات استخدام ntfy كموزّع UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">نسخة احتياطية من ntfy</string>
+    <string name="detail_test_message_desktop">هذا إشعار اختباري من ntfy-desktop-rs. له مستوى أولوية %1$d. إذا أرسلت إشعارًا آخر، فقد يبدو مختلفًا.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">أيقونة الاشتراك (انقر للإزالة)</string>
 
     <string name="detail_settings_icon_choose_title">اختيار أيقونة</string>
     <string name="file_dialog_images">الصور</string>

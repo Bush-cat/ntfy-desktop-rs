@@ -9,7 +9,7 @@
     <p>
       A native Linux desktop client for ntfy (ntfy.sh), a simple HTTP-based pub-sub notification service.
       Subscribe to topics on ntfy.sh or your own server and receive desktop notifications instantly.
-      It mirrors the ntfy Android app: message history with search, Markdown, attachments, action buttons,
+      It is a port of the ntfy Android app, with message history with search, Markdown, attachments, action buttons,
       publishing, users, custom headers, certificates, backup and restore, and a UnifiedPush distributor.
     </p>
   </description>

@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">ആപ്പുകൾക്ക് D-Bus വഴി ntfy-യെ UnifiedPush ഡിസ്ട്രിബ്യൂട്ടറായി ഉപയോഗിക്കാം</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">ആപ്പുകൾക്ക് ntfy-യെ UnifiedPush ഡിസ്ട്രിബ്യൂട്ടറായി ഉപയോഗിക്കാനാവില്ല</string>
     <string name="settings_backup_restore_file_filter">ntfy ബാക്കപ്പ്</string>
+    <string name="detail_test_message_desktop">ഇത് ntfy-desktop-rs-ൽ നിന്നുള്ള ഒരു പരീക്ഷണ അറിയിപ്പാണ്. ഇതിന് ലെവൽ %1$d മുൻഗണനയുണ്ട്. നിങ്ങൾ മറ്റൊന്ന് അയച്ചാൽ, അത് വ്യത്യസ്തമായി കാണപ്പെട്ടേക്കാം.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">സബ്‌സ്ക്രിപ്ഷൻ ഐക്കൺ (നീക്കം ചെയ്യാൻ ക്ലിക്ക് ചെയ്യുക)</string>
 
     <string name="detail_settings_icon_choose_title">ഐക്കൺ തിരഞ്ഞെടുക്കുക</string>
     <string name="file_dialog_images">ചിത്രങ്ങൾ</string>

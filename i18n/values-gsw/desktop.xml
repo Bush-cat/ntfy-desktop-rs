@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apps chönd ntfy über D-Bus als UnifiedPush-Distributor bruuche</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apps chönd ntfy nid als UnifiedPush-Distributor bruuche</string>
     <string name="settings_backup_restore_file_filter">ntfy-Sicherig</string>
+    <string name="detail_test_message_desktop">Das isch e Test-Benachrichtigung vo ntfy-desktop-rs. Si hät d Priorität %1$d. Wenn du e nöii schicksch, gseht si villicht andersch us.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Abo-Icon (aaklicke zum Entferne)</string>
 
     <string name="detail_settings_icon_choose_title">Icon uswähle</string>
     <string name="file_dialog_images">Bilder</string>

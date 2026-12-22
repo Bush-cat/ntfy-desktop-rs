@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">برنامه‌ها می‌توانند از طریق D-Bus از ntfy به‌عنوان توزیع‌کننده UnifiedPush استفاده کنند</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">برنامه‌ها نمی‌توانند از ntfy به‌عنوان توزیع‌کننده UnifiedPush استفاده کنند</string>
     <string name="settings_backup_restore_file_filter">پشتیبان ntfy</string>
+    <string name="detail_test_message_desktop">این یک اطلاعیه آزمایشی از ntfy-desktop-rs است. اولویت آن در سطح %1$d است. اگر اطلاعیه دیگری بفرستید، ممکن است متفاوت به نظر برسد.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">نماد اشتراک (برای حذف کلیک کنید)</string>
 
     <string name="detail_settings_icon_choose_title">انتخاب نماد</string>
     <string name="file_dialog_images">تصاویر</string>

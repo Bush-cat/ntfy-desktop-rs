@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apps kunnen ntfy via D-Bus als UnifiedPush-distributeur gebruiken</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apps kunnen ntfy niet als UnifiedPush-distributeur gebruiken</string>
     <string name="settings_backup_restore_file_filter">ntfy-back-up</string>
+    <string name="detail_test_message_desktop">Dit is een testnotificatie van ntfy-desktop-rs. De prioriteit is level %1$d. Als je een andere notificatie stuurt, kan die er anders uit zien.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Abonnementen icoon (klik om te verwijderen)</string>
 
     <string name="detail_settings_icon_choose_title">Icoon kiezen</string>
     <string name="file_dialog_images">Afbeeldingen</string>

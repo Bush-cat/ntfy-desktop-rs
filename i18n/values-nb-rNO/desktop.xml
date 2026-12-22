@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apper kan bruke ntfy som UnifiedPush-distributør via D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apper kan ikke bruke ntfy som UnifiedPush-distributør</string>
     <string name="settings_backup_restore_file_filter">ntfy-sikkerhetskopi</string>
+    <string name="detail_test_message_desktop">Dette er et testvarsel fra ntfy-desktop-rs. Den har en nivå %1$d prioritet. Hvis du sender en annen, kan den se annerledes ut.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Abonnement-ikon (klikk for å fjerne)</string>
 
     <string name="detail_settings_icon_choose_title">Velg ikon</string>
     <string name="file_dialog_images">Bilder</string>

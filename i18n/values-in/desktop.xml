@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikasi dapat menggunakan ntfy sebagai distributor UnifiedPush melalui D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikasi tidak dapat menggunakan ntfy sebagai distributor UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">Cadangan ntfy</string>
+    <string name="detail_test_message_desktop">Ini adalah notifikasi uji coba dari ntfy-desktop-rs. Ini memiliki tingkat prioritas %1$d. Jika Anda kirim yang lain, itu mungkin kelihatan berbeda.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Ikon langganan (klik untuk menghapus)</string>
 
     <string name="detail_settings_icon_choose_title">Pilih ikon</string>
     <string name="file_dialog_images">Gambar</string>

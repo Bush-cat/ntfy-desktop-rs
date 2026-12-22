@@ -290,7 +290,7 @@ pub fn get_formatted(repository: &Repository, scrubbed: bool) -> String {
     let session = std::env::var("XDG_SESSION_TYPE").unwrap_or_default();
     format!(
         "This is a log of ntfy-desktop-rs. The log shows up to 1,000 entries.\n{scrub_line}\nDevice info:\n--\n\
-         ntfy: {} (ntfy-desktop-rs)\nOS: {os}\nKernel: {kernel}\nDesktop: {desktop} ({session})\nArch: {}\n\n--\nSettings:\n{settings}\n\nLogs\n--\n\n{}",
+         ntfy-desktop-rs: {}\nOS: {os}\nKernel: {kernel}\nDesktop: {desktop} ({session})\nArch: {}\n\n--\nSettings:\n{settings}\n\nLogs\n--\n\n{}",
         crate::util::VERSION,
         std::env::consts::ARCH,
         logs.join("\n")

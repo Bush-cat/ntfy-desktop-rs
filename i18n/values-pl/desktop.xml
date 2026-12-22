@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Aplikacje mogą używać ntfy jako dystrybutora UnifiedPush przez D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Aplikacje nie mogą używać ntfy jako dystrybutora UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">Kopia zapasowa ntfy</string>
+    <string name="detail_test_message_desktop">To jest testowe powiadomienie z ntfy-desktop-rs. Ma ono priorytet na poziomie %1$d. Jeśli wyślesz kolejne, może ono wyglądać inaczej.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Ikona subskrypcji (kliknij, aby usunąć)</string>
 
     <string name="detail_settings_icon_choose_title">Wybierz ikonę</string>
     <string name="file_dialog_images">Obrazy</string>

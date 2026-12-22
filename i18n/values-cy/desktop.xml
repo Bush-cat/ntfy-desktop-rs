@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Gall apiau ddefnyddio ntfy fel dosbarthwr UnifiedPush drwy D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Ni all apiau ddefnyddio ntfy fel dosbarthwr UnifiedPush</string>
     <string name="settings_backup_restore_file_filter">Copi wrth gefn ntfy</string>
+    <string name="detail_test_message_desktop">Hysbysiad prawf o ntfy-desktop-rs yw hwn. Mae ganddo flaenoriaeth lefel %1$d. Os anfonwch un arall, gall edrych yn wahanol.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Eicon tanysgrifiad (cliciwch i\'w dynnu)</string>
 
     <string name="detail_settings_icon_choose_title">Dewis eicon</string>
     <string name="file_dialog_images">Delweddau</string>

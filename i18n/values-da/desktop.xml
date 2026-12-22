@@ -28,6 +28,8 @@
     <string name="settings_advanced_unifiedpush_summary_enabled_linux">Apps kan bruge ntfy som UnifiedPush-distributør via D-Bus</string>
     <string name="settings_advanced_unifiedpush_summary_disabled_linux">Apps kan ikke bruge ntfy som UnifiedPush-distributør</string>
     <string name="settings_backup_restore_file_filter">ntfy-backup</string>
+    <string name="detail_test_message_desktop">Dette er en test notifikation fra ntfy-desktop-rs. Den har prioritets niveau %1$d. Hvis du sender en anden, kan den se anderledes ud.</string>
+    <string name="detail_settings_appearance_icon_remove_title_desktop">Abonnementsikon (klik for at fjerne)</string>
 
     <string name="detail_settings_icon_choose_title">Vælg ikon</string>
     <string name="file_dialog_images">Billeder</string>
