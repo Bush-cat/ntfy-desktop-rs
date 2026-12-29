@@ -435,6 +435,9 @@ fn main() {
         });
     }
     runtime.block_on(service.stop());
+    let _ = runtime.block_on(async {
+        tokio::time::timeout(Duration::from_secs(1), app.notifier.cancel_all()).await
+    });
     ui::UI.with(|u| u.borrow_mut().take());
     // zbus objects must be dropped inside the tokio runtime context
     let _guard = runtime.enter();

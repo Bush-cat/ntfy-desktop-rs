@@ -172,7 +172,14 @@ impl Notifier {
             .copied()
             .unwrap_or(0);
         let mut hints: HashMap<&str, Value<'_>> = HashMap::new();
-        hints.insert("urgency", Value::U8(popup.urgency as u8));
+        // Plasma < 6.9 shows critical popups during Do Not Disturb even if popups are disabled for the app, and
+        // these cannot be closed anymore (https://bugs.kde.org/show_bug.cgi?id=519592)
+        let urgency = if popup.urgency == Urgency::Critical && plasma_popups_disabled() {
+            Urgency::Normal
+        } else {
+            popup.urgency
+        };
+        hints.insert("urgency", Value::U8(urgency as u8));
         hints.insert("desktop-entry", Value::from(crate::util::APP_ID));
         if popup.silent {
             hints.insert("suppress-sound", Value::Bool(true));
@@ -232,6 +239,14 @@ impl Notifier {
             let _ = proxy.close_notification(id).await;
         }
     }
+
+    /// Closes all popups that are still open.
+    pub async fn cancel_all(&self) {
+        let keys: Vec<i64> = self.state.lock().by_key.keys().copied().collect();
+        for key in keys {
+            self.cancel(key).await;
+        }
+    }
 }
 
 impl Default for Notifier {
@@ -240,8 +255,41 @@ impl Default for Notifier {
     }
 }
 
+/// Whether "Show popups" is turned off for ntfy in Plasma's notification settings.
+fn plasma_popups_disabled() -> bool {
+    directories::BaseDirs::new()
+        .and_then(|d| std::fs::read_to_string(d.config_dir().join("plasmanotifyrc")).ok())
+        .is_some_and(|c| popups_disabled_in(&c))
+}
+
+fn popups_disabled_in(config: &str) -> bool {
+    let group = format!("[Applications][{}]", crate::util::APP_ID);
+    config
+        .lines()
+        .map(str::trim)
+        .skip_while(|l| *l != group)
+        .skip(1)
+        .take_while(|l| !l.starts_with('['))
+        .any(|l| l == "ShowPopups=false")
+}
+
 fn escape_markup(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn plasma_popup_setting() {
+        let off = "[Applications][ntfy-desktop-rs]\nSeen=true\nShowPopups=false\n";
+        let other =
+            "[Applications][ntfy-desktop-rs]\nSeen=true\n\n[Applications][zen]\nShowPopups=false\n";
+        assert!(popups_disabled_in(off));
+        assert!(!popups_disabled_in(other));
+        assert!(!popups_disabled_in(""));
+    }
 }
